@@ -368,7 +368,8 @@ def datos_web_js(cat: dict) -> tuple[str, dict[str, Path]]:
             img["ruta_web"] = f"fichas/imagenes/{origen.name}"
         elif img:
             img["ruta_web"] = None
-    crudo = CATALOGO.read_bytes()
+    # Huella sobre el contenido con saltos LF (como lo guarda Git): igual en Windows (CRLF) y en Linux/macOS (LF).
+    crudo = CATALOGO.read_bytes().replace(b"\r\n", b"\n")
     cuerpo = json.dumps(web, ensure_ascii=False, indent=1)
     js = ("/* ═══ AIRI · Catálogo de fichas de especies (GENERADO, no editar) ═══\n"
           "   Origen: especies/datos/catalogo_inicial.json · generador: especies/herramientas/generar_fichas.py\n"
@@ -413,6 +414,11 @@ def sincronizar_web(cat: dict, comprobar: bool) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    desconocidos = [a for a in argv if a != "--comprobar"]
+    if desconocidos:  # antes, cualquier argumento (p. ej. --help) regeneraba los archivos
+        print(__doc__)
+        print("Argumento no reconocido:", " ".join(desconocidos))
+        return 2
     comprobar = "--comprobar" in argv
     cat = json.loads(CATALOGO.read_text(encoding="utf-8"))
     errores = validar(cat)
