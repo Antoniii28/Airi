@@ -72,7 +72,7 @@ def arrancar(dist=None, **variables):
 def copia_crlf(destino):
     """Copia interfaz/ e identidad-visual/ con saltos CRLF (como una copia de Git en Windows) y la prepara."""
     import shutil
-    for d in ("interfaz", "identidad-visual"):
+    for d in ("interfaz", "identidad-visual", "compatibilidad"):
         shutil.copytree(RAIZ / d, destino / d)
     for f in (destino / "interfaz").rglob("*"):
         if f.suffix in (".html", ".js", ".css"):

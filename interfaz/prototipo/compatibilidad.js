@@ -1,9 +1,17 @@
 /* Presentación de ejemplos y comparación de especies · Interfaz de Paola
    La evaluación real se delega a AIRICompatibilidad; esta pantalla no contiene reglas biológicas. */
 (() => {
-  const base="https://raw.githubusercontent.com/Antoniii28/Airi/equipo/yair-compatibilidad/compatibilidad/ejemplos/";
-  const moduloUrl="https://raw.githubusercontent.com/Antoniii28/Airi/equipo/yair-compatibilidad/compatibilidad/airi-compatibilidad.js";
-  const catalogoUrl="https://raw.githubusercontent.com/Antoniii28/Airi/equipo/brayan-fichas-especies/especies/datos/catalogo_inicial.json";
+  /* Versión candidata (integración): todo se carga de archivos locales y versionados, sin ramas remotas de GitHub.
+     - Módulo de Yair: ../../compatibilidad/airi-compatibilidad.js (cargado en index.html; aquí solo como respaldo).
+     - Catálogo: window.AIRIFichasDatos, generado desde especies/datos/catalogo_inicial.json (fichas de Brayan).
+     - Ejemplos: window.AIRICompatEjemplos (compatibilidad/ejemplos/airi-compat-ejemplos.js), funciona también con file://. */
+  const moduloUrl="../../compatibilidad/airi-compatibilidad.js";
+  function leerEjemplo(file){
+    const datos=window.AIRICompatEjemplos;
+    if(!datos)return Promise.reject(new Error("No se cargaron los ejemplos de compatibilidad (airi-compat-ejemplos.js)."));
+    const json=datos[file];
+    return json?Promise.resolve(json):Promise.reject(new Error("No existe el ejemplo «"+file+"»."));
+  }
   const ejemplos=[
     {file:"01_compatible_sustentado.json",label:"Compatible (orientativo)",ficticio:true},
     {file:"02_incompatible_rangos.json",label:"Incompatible por rangos",ficticio:true},
@@ -107,7 +115,7 @@
   function mostrarCarga(m){salida.innerHTML='<p class="compat-cargando" role="status">'+esc(m)+'</p>';salida.setAttribute("aria-busy","true");}
   function cargarScript(url){return new Promise((resolve,reject)=>{if(window.AIRICompatibilidad)return resolve();const script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=()=>reject(new Error("No se pudo cargar el módulo de compatibilidad."));document.head.appendChild(script);});}
   let catalogoPromise=null;
-  function obtenerCatalogo(){if(!catalogoPromise)catalogoPromise=fetch(catalogoUrl,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("No se pudo consultar el catálogo de especies ("+r.status+").");return r.json();}).catch(error=>{catalogoPromise=null;throw error;});return catalogoPromise;}
+  function obtenerCatalogo(){if(!catalogoPromise)catalogoPromise=Promise.resolve().then(()=>{const c=window.AIRIFichasDatos;if(!c||!Array.isArray(c.especies))throw new Error("No se cargó el catálogo de especies (fichas/airi-fichas-datos.js).");return c;}).catch(error=>{catalogoPromise=null;throw error;});return catalogoPromise;}
 
   let listaEspecies=[];
   let catalogoDisponible=false;
@@ -186,9 +194,7 @@
   async function obtenerAcuarioEscenario(){
     if(escenario.value==="solo_especies")return null;
     if(escenario.value==="arrecife_300"){
-      const response=await fetch(base+encodeURIComponent("catalogo_real/r05_acuario_arrecife.json"),{cache:"no-store"});
-      if(!response.ok)throw new Error("No fue posible cargar la configuración del escenario de arrecife ("+response.status+").");
-      const ejemplo=await response.json();
+      const ejemplo=await leerEjemplo("catalogo_real/r05_acuario_arrecife.json");
       if(!ejemplo.entrada||!ejemplo.entrada.acuario)throw new Error("El escenario de arrecife no contiene una configuración de acuario válida.");
       return ejemplo.entrada.acuario;
     }
@@ -198,8 +204,8 @@
   async function cargarEjemplo(){
     const file=select.value;if(!file){salida.innerHTML='<p class="muted">Selecciona un ejemplo de demostración para consultar un resultado preparado.</p>';salida.setAttribute("aria-busy","false");return;}
     mostrarCarga("Cargando escenario de demostración…");
-    try{const response=await fetch(base+encodeURIComponent(file),{cache:"no-store"});if(!response.ok)throw new Error("No fue posible consultar el ejemplo ("+response.status+").");const json=await response.json();if(!json.salida||!json.entrada)throw new Error("El archivo no tiene la estructura esperada.");render(json,select.selectedOptions[0]?.dataset.ficticio==="true");}
-    catch(error){salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">Comprueba tu conexión y que la rama de ejemplos siga disponible.</p>';salida.setAttribute("aria-busy","false");}
+    try{const json=await leerEjemplo(file);if(!json.salida||!json.entrada)throw new Error("El archivo no tiene la estructura esperada.");render(json,select.selectedOptions[0]?.dataset.ficticio==="true");}
+    catch(error){salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">El resto de AIRI sigue funcionando. Recarga la página; si persiste, comprueba que exista compatibilidad/ejemplos/airi-compat-ejemplos.js.</p>';salida.setAttribute("aria-busy","false");}
   }
   select.addEventListener("change",cargarEjemplo);
 
@@ -224,7 +230,7 @@
         ?"Evaluación generada con las especies seleccionadas y la configuración del acuario de arrecife de ejemplo."
         :"Evaluación generada para la convivencia entre las especies seleccionadas.";
     }catch(error){
-      salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">La comparación requiere conexión a internet y disponibilidad del módulo y del catálogo.</p>';
+      salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">El resto de AIRI sigue funcionando. Recarga la página; si persiste, comprueba que el módulo de compatibilidad y el catálogo de fichas estén en la versión instalada.</p>';
       salida.setAttribute("aria-busy","false");
       estadoSeleccion.textContent="No fue posible completar la evaluación.";
     }finally{
