@@ -5334,7 +5334,23 @@
           "qualitymarine_acanthurus_bahianus",
           "fishbase_acanthurus_bahianus"
         ],
-        "confianza": "baja"
+        "confianza": "baja",
+        "relaciones": [
+          {
+            "con": {
+              "familia": "Acanthuridae"
+            },
+            "efecto": "precaucion",
+            "motivo": "La fuente indica que los cirujanos Acanthurus pueden ser agresivos con cirujanos de forma parecida.",
+            "cita": "Acanthurus Tangs have been known to be aggressive towards similarly shaped Tangs.",
+            "nota": "La fuente habla de cirujanos «de forma parecida»; se aplica a toda la familia como precaución, no como incompatibilidad.",
+            "fuentes": [
+              "qualitymarine_acanthurus_bahianus"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          }
+        ]
       },
       "conservacion": {
         "uicn": "Preocupación menor (LC), evaluada el 03/05/2010, según FishBase",
@@ -12388,7 +12404,23 @@
         "fuentes": [
           "qualitymarine_zoanthus_sp"
         ],
-        "confianza": "baja"
+        "confianza": "baja",
+        "relaciones": [
+          {
+            "con": {
+              "grupo": "coral"
+            },
+            "efecto": "precaucion",
+            "motivo": "Se extiende con facilidad: la fuente pide dejar espacio respecto a otros corales.",
+            "cita": "Zoanthus Polyps will spread out and reproduce easily, be sure to allow enough space between other corals.",
+            "nota": "La página de Quality Marine muestra el producto «Mean Green Colony Polyp» (el nombre no coincide con la URL).",
+            "fuentes": [
+              "qualitymarine_zoanthus_sp"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          }
+        ]
       },
       "conservacion": {
         "uicn": "No aplica (ficha de género)",
@@ -12889,7 +12921,22 @@
         "fuentes": [
           "qualitymarine_clavularia_sp"
         ],
-        "confianza": "baja"
+        "confianza": "baja",
+        "relaciones": [
+          {
+            "con": {
+              "grupo": "coral"
+            },
+            "efecto": "precaucion",
+            "motivo": "Se extiende con facilidad: la fuente pide dejar espacio respecto a otros corales.",
+            "cita": "Clove Polyps will spread out and reproduce easily, be sure to allow enough space between other corals.",
+            "fuentes": [
+              "qualitymarine_clavularia_sp"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          }
+        ]
       },
       "conservacion": {
         "uicn": "No aplica (ficha de género)",
@@ -16615,7 +16662,36 @@
           "liveaquaria_acanthurus_leucosternon",
           "saltwaterfish_acanthurus_leucosternon"
         ],
-        "confianza": "baja"
+        "confianza": "baja",
+        "relaciones": [
+          {
+            "con": {
+              "familia": "Acanthuridae"
+            },
+            "efecto": "precaucion",
+            "motivo": "La fuente indica que defiende su territorio de forma agresiva frente a otros cirujanos.",
+            "cita": "it will aggressively defend its territory against other Surgeonfish and Tangs",
+            "fuentes": [
+              "saltwaterfish_acanthurus_leucosternon"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          },
+          {
+            "con": {
+              "temperamento": "pacifico"
+            },
+            "efecto": "compatible",
+            "motivo": "La fuente indica que se lleva bien con la mayoría de los compañeros pacíficos.",
+            "cita": "it will get along with most other peaceful tank mates",
+            "nota": "«La mayoría», no todos: el evaluador lo combina con los demás criterios y no basta por sí solo.",
+            "fuentes": [
+              "saltwaterfish_acanthurus_leucosternon"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          }
+        ]
       },
       "conservacion": {
         "uicn": "Preocupación menor (LC), evaluada el 03/05/2010, según FishBase",
@@ -19146,7 +19222,23 @@
         "fuentes": [
           "qualitymarine_prionurus_punctatus"
         ],
-        "confianza": "baja"
+        "confianza": "baja",
+        "relaciones": [
+          {
+            "con": {
+              "familia": "Acanthuridae"
+            },
+            "efecto": "precaucion",
+            "motivo": "La fuente indica que los cirujanos Prionurus pueden ser agresivos con cirujanos de forma parecida.",
+            "cita": "Prionurs Tangs have been known to be aggressive towards similarly shaped Tangs.",
+            "nota": "Cita literal (la fuente escribe «Prionurs»). Se aplica a toda la familia como precaución.",
+            "fuentes": [
+              "qualitymarine_prionurus_punctatus"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          }
+        ]
       },
       "conservacion": {
         "uicn": "Preocupación menor (LC), evaluada el 06/05/2010, según FishBase",
@@ -19897,7 +19989,31 @@
           "saltwaterfish_chiloscyllium_punctatum",
           "qualitymarine_chiloscyllium_punctatum"
         ],
-        "confianza": "baja"
+        "confianza": "baja",
+        "relaciones": [
+          {
+            "con": {
+              "grupo": [
+                "crustáceo",
+                "caracol",
+                "erizo de mar",
+                "estrella de mar",
+                "gusano",
+                "almeja",
+                "pepino de mar"
+              ]
+            },
+            "efecto": "incompatible",
+            "motivo": "La fuente indica que no debe mantenerse con invertebrados; caza peces y crustáceos.",
+            "cita": "They should not be kept with smaller, prized fish or invertebrates.",
+            "nota": "«Invertebrados» se aplica a los grupos móviles del catálogo (no a corales ni anémonas, que ya cubre «adecuado para arrecife: no»). Lo de «peces más pequeños» no se codifica: el catálogo no permite comparar tamaños con fuente.",
+            "fuentes": [
+              "saltwaterfish_chiloscyllium_punctatum"
+            ],
+            "confianza": "baja",
+            "verificada": "2026-11-22"
+          }
+        ]
       },
       "conservacion": {
         "uicn": "Casi amenazada (NT), evaluada el 19/09/2023, según FishBase",
