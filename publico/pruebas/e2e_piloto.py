@@ -40,6 +40,17 @@ window.turnstile = {
 resultados = []
 
 
+def _ir(pg, tab):
+    """Abre una sección como una persona: con el menú lateral (v0.8, Paola), primero se abre el menú."""
+    boton = pg.locator("#menu-toggle")
+    if boton.count() and boton.is_visible():
+        if not pg.evaluate("document.body.classList.contains('menu-abierto')"):
+            pg.wait_for_timeout(350)  # deja terminar la animación de cierre anterior (0.3 s)
+            boton.click(); pg.wait_for_timeout(350)
+        pg.locator(f'nav [data-tab="{tab}"]').first.click(); pg.wait_for_timeout(450)
+    else:
+        pg.locator(f'[data-tab="{tab}"]').first.click()
+
 def comprobar(cond, nombre):
     resultados.append((bool(cond), nombre))
     print(("OK    " if cond else "FALLA ") + nombre)
@@ -91,9 +102,9 @@ def navegar_todo(pg, etiqueta):
     pg.goto(pg.url.split("/interfaz")[0] + "/interfaz/prototipo/index.html"); pg.wait_for_timeout(900)
     fallos = []
     for tab in ["agua", "especies", "futuro", "chat", "inicio"]:
-        pg.click(f'[data-tab="{tab}"]'); pg.wait_for_timeout(350)
+        _ir(pg, tab); pg.wait_for_timeout(350)
         visibles = pg.evaluate("[...document.querySelectorAll('main section.panel')].filter(s => !s.classList.contains('hidden')).map(s => s.id)")
-        marcado = pg.get_attribute(f'[data-tab="{tab}"]', "aria-selected")
+        marcado = pg.get_attribute(f'nav [data-tab="{tab}"]', "aria-selected")  # el logotipo también tiene data-tab="inicio"
         globos = pg.evaluate("[...document.querySelectorAll('.airi-m-globo')].filter(e => e.offsetParent).length")
         if visibles != [tab] or marcado != "true" or globos > 1:
             fallos.append((tab, visibles, marcado, globos))
@@ -111,6 +122,9 @@ def main():
     subprocess.run(["node", str(RAIZ / "publico" / "preparar-estaticos.mjs")], check=True, capture_output=True)
     procesos = []
     errores = []
+    # Si la prueba aborta con una excepción, no deja servidores locales abiertos (antes quedaban vivos).
+    import atexit
+    atexit.register(lambda: [pr.kill() for pr in procesos if pr.poll() is None])
 
     with sync_playwright() as p:
         nav = p.chromium.launch(executable_path=args.chrome, args=["--no-sandbox"])
@@ -129,7 +143,7 @@ def main():
             pg.on("pageerror", lambda e: errores.append(str(e)))
             pg.on("console", lambda m: m.type == "error" and errores.append(m.text))
             pg.goto(url + "/"); pg.wait_for_timeout(900)
-            pg.click('[data-tab="chat"]'); pg.wait_for_timeout(300)
+            _ir(pg, 'chat'); pg.wait_for_timeout(300)
             if consentir:
                 pg.check("#airi-chat-consentimiento")
             return ctx, pg
@@ -173,14 +187,14 @@ def main():
         textos = pg.inner_text("#chat")
         comprobar("servidor local" not in textos and "servidor del piloto" in textos,
                   "en el piloto no se mencionan el servidor local ni «python chat/servidor.py»")
-        pg.click('[data-tab="agua"]')
+        _ir(pg, 'agua')
         for i, v in enumerate(["26", "8.4", "", "0.8", "0.1", "10"]):
             pg.fill(f"#p{i}", v)
         pg.click("#evaluar"); pg.wait_for_timeout(1200)
         comprobar(pg.get_attribute(".airi-a", "data-clasificacion") == "R4" and
                   pg.evaluate("document.querySelector('.airi-m-flotante .airi-m-pez').classList.contains('airi-m-estado-alerta')"),
                   "motor v0.4 y mascota intactos bajo la CSP (análisis R4, mascota en alerta)")
-        pg.click('[data-tab="chat"]'); pg.wait_for_timeout(200)
+        _ir(pg, 'chat'); pg.wait_for_timeout(200)
 
         # ── 2. Acceso: sin código, código incorrecto, Turnstile ─────────────
         n = len(pg.peticiones)
@@ -279,7 +293,7 @@ def main():
         comprobar("desactivado" in pg.inner_text("#airi-chat-estado") and pg.is_disabled("#airi-chat-input") and
                   not pg.is_visible("#airi-chat-codigo") and pg.evaluate("window.__ts === undefined"),
                   "apagado: aviso claro, chat deshabilitado y sin cargar Turnstile")
-        pg.click('[data-tab="agua"]')
+        _ir(pg, 'agua')
         comprobar(pg.is_visible("#evaluar"), "apagado: las demás secciones siguen disponibles")
         pg.screenshot(path=str(cap / "03_piloto_apagado.png"))
         ctx.close(); proc.terminate()
