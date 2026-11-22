@@ -1,6 +1,6 @@
 /* ═══ AIRI · Catálogo de fichas de especies (GENERADO, no editar) ═══
    Origen: especies/datos/catalogo_inicial.json · generador: especies/herramientas/generar_fichas.py
-   catalogo_inicial.json  sha256 d6e0b0e8bae84f5e47897f8529ec86e74b5096b338f058ca73605c583d13cfd9 */
+   catalogo_inicial.json  sha256 44767284599ad3a512694738a40ec5eb449759053c2c19455204628b27b30159 */
 (function (raiz) {
   "use strict";
   var datos = {
@@ -1367,6 +1367,24 @@
    "tipo": "comercial",
    "titulo": "Saltwaterfish — Electric Flame Scallop (Lima sp.)",
    "url": "https://www.saltwaterfish.com/product-flame-scallop"
+  },
+  "saltwaterfish_lionfish_categoria": {
+   "tipo": "comercial",
+   "titulo": "Saltwaterfish — Lionfish For Sale (guía de la categoría)",
+   "url": "https://www.saltwaterfish.com/category-saltwater-fish_lionfish",
+   "fecha_consulta": "2026-11-22"
+  },
+  "qualitymarine_pterois_volitans_articulo": {
+   "tipo": "comercial",
+   "titulo": "Quality Marine — The Indian Ocean Volitan Lionfish",
+   "url": "https://www.qualitymarine.com/news/the-indian-ocean-volitan-lionfish/",
+   "fecha_consulta": "2026-11-22"
+  },
+  "qualitymarine_chelmon_rostratus_articulo": {
+   "tipo": "comercial",
+   "titulo": "Quality Marine — A Copper Show Stopper",
+   "url": "https://www.qualitymarine.com/news/a-copper-show-stopper/",
+   "fecha_consulta": "2026-11-22"
   }
  },
  "especies": [
@@ -4319,7 +4337,48 @@
      "liveaquaria_chelmon_rostratus",
      "fishbase_chelmon_rostratus"
     ],
-    "confianza": "baja"
+    "confianza": "baja",
+    "relaciones": [
+     {
+      "con": {
+       "id": "sabellastarte_sp"
+      },
+      "efecto": "precaucion",
+      "motivo": "Puede comer gusanos tubícolas y otros invertebrados pequeños del arrecife.",
+      "cita": "they can also eat some desirable reef inhabitants like tubeworms, clams, and other small invertebrates",
+      "fuentes": [
+       "qualitymarine_chelmon_rostratus_articulo"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "grupo": "almeja"
+      },
+      "efecto": "precaucion",
+      "motivo": "Puede comer almejas.",
+      "cita": "they can also eat some desirable reef inhabitants like tubeworms, clams, and other small invertebrates",
+      "fuentes": [
+       "qualitymarine_chelmon_rostratus_articulo"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "familia": "Chaetodontidae"
+      },
+      "efecto": "precaucion",
+      "motivo": "Los peces mariposa pueden ser agresivos con peces parecidos.",
+      "cita": "Butterfly fish can be aggressive towards other similar fish",
+      "fuentes": [
+       "qualitymarine_chelmon_rostratus_articulo"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     }
+    ]
    },
    "conservacion": {
     "uicn": "Preocupación menor (LC), evaluada el 09/10/2009, según FishBase",
@@ -7161,7 +7220,42 @@
      "liveaquaria_protoreaster_nodosus",
      "sealifebase_protoreaster_nodosus"
     ],
-    "confianza": "baja"
+    "confianza": "baja",
+    "relaciones": [
+     {
+      "con": {
+       "id": [
+        "briareum_violaceum",
+        "capnella_sp",
+        "xenia_elongata",
+        "clavularia_sp",
+        "sabellastarte_sp"
+       ]
+      },
+      "efecto": "incompatible",
+      "motivo": "La fuente indica que no debe mantenerse con corales blandos ni gusanos tubícolas.",
+      "cita": "They should not be paired with predatory fish or with soft corals, tubeworms, and clams",
+      "nota": "«Corales blandos» = octocorales del catálogo según su taxonomía (Scleralcyonacea y Malacalcyonacea); los zoántidos (Zoantharia) no se incluyen. La página se contradice: «Reef Safe: No» en la tabla y «reef-safe» en el texto. «Peces depredadores» no se codifica.",
+      "fuentes": [
+       "saltwaterfish_protoreaster_nodosus"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "grupo": "almeja"
+      },
+      "efecto": "incompatible",
+      "motivo": "La fuente indica que no debe mantenerse con almejas.",
+      "cita": "They should not be paired with predatory fish or with soft corals, tubeworms, and clams",
+      "fuentes": [
+       "saltwaterfish_protoreaster_nodosus"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     }
+    ]
    },
    "conservacion": {
     "uicn": "No evaluada por la UICN, según SeaLifeBase",
@@ -21115,7 +21209,24 @@
      "liveaquaria_pterois_volitans",
      "fishbase_pterois_volitans"
     ],
-    "confianza": "baja"
+    "confianza": "baja",
+    "relaciones": [
+     {
+      "con": {
+       "grupo": "crustáceo"
+      },
+      "efecto": "incompatible",
+      "motivo": "Las fuentes indican que se come camarones y cangrejos: no es un compañero seguro para crustáceos.",
+      "cita": "Lionfish are not safe tank mates for shrimp or crabs.",
+      "nota": "Corroborado por Quality Marine: «housing them with any fish or shrimp small enough to fit into their cavernous mouths». La ficha de producto de Saltwaterfish se contradice sobre su temperamento («Aggressive» en la tabla, «generally peaceful» en el texto); no se codifica. «Peces pequeños» no se codifica: el catálogo no permite comparar tamaños con fuente.",
+      "fuentes": [
+       "saltwaterfish_lionfish_categoria",
+       "qualitymarine_pterois_volitans_articulo"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     }
+    ]
    },
    "conservacion": {
     "uicn": "Preocupación menor (LC), evaluada el 03/03/2015, según FishBase",
