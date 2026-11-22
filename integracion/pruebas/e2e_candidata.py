@@ -78,8 +78,8 @@ def main():
     cap = Path(args.capturas); cap.mkdir(parents=True, exist_ok=True)
 
     def foto(pg, nombre, vista, tema, obs="", completa=False):
-        archivo = f"{nombre}__{vista}__{tema}.png"
-        pg.screenshot(path=str(cap / archivo), full_page=completa)
+        archivo = f"{nombre}__{vista}__{tema}.jpg"   # JPEG: evidencia legible con un tamaño razonable para Git
+        pg.screenshot(path=str(cap / archivo), full_page=completa, type="jpeg", quality=70)
         w, h = VISTAS[vista]
         escenarios.append({"escenario": nombre, "vista": vista, "resolucion": f"{w}x{h}", "tema": tema,
                            "captura": archivo, "observaciones": obs})
@@ -213,7 +213,10 @@ def main():
                 comprobar("Evaluación frente al acuario" in t and "Precaución" in t, f"{P} compatibilidad: 6 especies + acuario de arrecife (resultado extenso)", t[:120])
                 comprobar("contradictoria" in t.lower() or "contradicción" in t.lower(), f"{P} compatibilidad: muestra la contradicción del cirujano polvo azul")
                 comprobar("Compatible (orientativo)" not in t.split("Resultado general")[0] if "Resultado general" in t else True, f"{P} compatibilidad: sin «compatible» global sin evidencia")
-                revisar("#compatibilidad", "compatibilidad extensa"); foto(pg, "10_compat_resultado_extenso", vista, tema, "6 especies, acuario de arrecife 300 L", completa=True)
+                revisar("#compatibilidad", "compatibilidad extensa")
+                alto = pg.evaluate("document.documentElement.scrollHeight")   # página muy larga: se captura la vista, no la página entera
+                pg.locator("#compat-resultado").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+                foto(pg, "10_compat_resultado_extenso", vista, tema, f"6 especies, acuario de arrecife 300 L; página de {alto} px de alto")
                 pg.select_option("#compat-ejemplo", index=1); pg.wait_for_timeout(500)
                 comprobar("Especies evaluadas" in pg.inner_text("#compat-resultado"), f"{P} compatibilidad: ejemplo de demostración local")
                 # Error de carga simulado: falta el paquete de ejemplos → mensaje claro y el resto sigue funcionando

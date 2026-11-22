@@ -1,0 +1,2180 @@
+{
+ "fecha": "2026-11-22 16:43",
+ "aprobadas": 319,
+ "total": 319,
+ "comprobaciones": [
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tema aplicado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] inicio: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] inicio: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] el menú se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] Escape cierra el menú y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] motor: sin datos → información insuficiente (R3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] motor: valores inválidos señalados",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] motor: anomalías + datos faltantes (R4) con aviso de límites",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] parámetros del agua: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] parámetros del agua: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: 79 tarjetas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: todas las imágenes cargan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: imágenes sin deformar",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: búsqueda «payaso» → 4",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: búsqueda «Zebrasoma» → 5",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: búsqueda «idolo» → 1",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: búsqueda «zzz» → 0",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: Enter abre la ficha",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: la ventana cabe en la pantalla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: imagen rotulada como ilustrativa (IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: «Notas y fuentes» lista las fuentes enlazadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] ficha abierta: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] ficha abierta: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fichas: Escape cierra y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver arriba: aparece tras desplazarse",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver arriba: junto a la mascota sin taparla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver arriba: no queda tapado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver arriba: vuelve al inicio (teclado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver arriba: sigue disponible con la mascota oculta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver arriba y «Mostrar AIRI» no se tapan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: catálogo local cargado (79)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: selección de 3 especies",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: quitar una especie",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: muestra la contradicción del cirujano polvo azul",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: sin «compatible» global sin evidencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad extensa: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad extensa: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: ejemplo de demostración local",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: error de carga comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras el error, las demás secciones siguen funcionando",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] chat: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] chat: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] el botón cambia el tema",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] el tema elegido persiste",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] consola sin errores de JavaScript",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tema aplicado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] inicio: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] inicio: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] el menú se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] Escape cierra el menú y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] motor: sin datos → información insuficiente (R3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] motor: valores inválidos señalados",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] motor: anomalías + datos faltantes (R4) con aviso de límites",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] parámetros del agua: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] parámetros del agua: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: 79 tarjetas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: todas las imágenes cargan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: imágenes sin deformar",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: búsqueda «payaso» → 4",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: búsqueda «Zebrasoma» → 5",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: búsqueda «idolo» → 1",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: búsqueda «zzz» → 0",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: Enter abre la ficha",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: la ventana cabe en la pantalla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: imagen rotulada como ilustrativa (IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: «Notas y fuentes» lista las fuentes enlazadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] ficha abierta: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] ficha abierta: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fichas: Escape cierra y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver arriba: aparece tras desplazarse",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver arriba: junto a la mascota sin taparla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver arriba: no queda tapado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver arriba: vuelve al inicio (teclado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver arriba: sigue disponible con la mascota oculta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver arriba y «Mostrar AIRI» no se tapan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: catálogo local cargado (79)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: selección de 3 especies",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: quitar una especie",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: muestra la contradicción del cirujano polvo azul",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: sin «compatible» global sin evidencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad extensa: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad extensa: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: ejemplo de demostración local",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: error de carga comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras el error, las demás secciones siguen funcionando",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] chat: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] chat: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] el botón cambia el tema",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] el tema elegido persiste",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] consola sin errores de JavaScript",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tema aplicado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] inicio: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] inicio: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] el menú se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] Escape cierra el menú y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] motor: sin datos → información insuficiente (R3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] motor: valores inválidos señalados",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] motor: anomalías + datos faltantes (R4) con aviso de límites",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] parámetros del agua: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] parámetros del agua: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: 79 tarjetas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: todas las imágenes cargan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: imágenes sin deformar",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: búsqueda «payaso» → 4",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: búsqueda «Zebrasoma» → 5",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: búsqueda «idolo» → 1",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: búsqueda «zzz» → 0",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: Enter abre la ficha",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: la ventana cabe en la pantalla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: imagen rotulada como ilustrativa (IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: «Notas y fuentes» lista las fuentes enlazadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] ficha abierta: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] ficha abierta: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fichas: Escape cierra y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver arriba: aparece tras desplazarse",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver arriba: junto a la mascota sin taparla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver arriba: no queda tapado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver arriba: vuelve al inicio (teclado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver arriba: sigue disponible con la mascota oculta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver arriba y «Mostrar AIRI» no se tapan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: catálogo local cargado (79)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: selección de 3 especies",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: quitar una especie",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: muestra la contradicción del cirujano polvo azul",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: sin «compatible» global sin evidencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad extensa: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad extensa: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: ejemplo de demostración local",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: error de carga comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras el error, las demás secciones siguen funcionando",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] chat: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] chat: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] el botón cambia el tema",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] el tema elegido persiste",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] consola sin errores de JavaScript",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] tema aplicado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] inicio: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] inicio: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] el menú se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] Escape cierra el menú y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] motor: sin datos → información insuficiente (R3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] motor: valores inválidos señalados",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] motor: anomalías + datos faltantes (R4) con aviso de límites",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] parámetros del agua: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] parámetros del agua: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: 79 tarjetas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: todas las imágenes cargan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: imágenes sin deformar",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: búsqueda «payaso» → 4",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: búsqueda «Zebrasoma» → 5",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: búsqueda «idolo» → 1",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: búsqueda «zzz» → 0",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: Enter abre la ficha",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: la ventana cabe en la pantalla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: imagen rotulada como ilustrativa (IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: «Notas y fuentes» lista las fuentes enlazadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] ficha abierta: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] ficha abierta: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] fichas: Escape cierra y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] volver arriba: aparece tras desplazarse",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] volver arriba: junto a la mascota sin taparla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] volver arriba: no queda tapado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] volver arriba: vuelve al inicio (teclado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] volver arriba: sigue disponible con la mascota oculta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] volver arriba y «Mostrar AIRI» no se tapan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: catálogo local cargado (79)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: selección de 3 especies",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: quitar una especie",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: muestra la contradicción del cirujano polvo azul",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: sin «compatible» global sin evidencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad extensa: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad extensa: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: ejemplo de demostración local",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] compatibilidad: error de carga comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] tras el error, las demás secciones siguen funcionando",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] chat: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] chat: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] el botón cambia el tema",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] el tema elegido persiste",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] consola sin errores de JavaScript",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · oscuro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tema aplicado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] inicio: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] inicio: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] el menú se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] Escape cierra el menú y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] motor: sin datos → información insuficiente (R3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] motor: valores inválidos señalados",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] motor: anomalías + datos faltantes (R4) con aviso de límites",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] parámetros del agua: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] parámetros del agua: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: 79 tarjetas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: todas las imágenes cargan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: imágenes sin deformar",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: búsqueda «payaso» → 4",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: búsqueda «Zebrasoma» → 5",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: búsqueda «idolo» → 1",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: búsqueda «zzz» → 0",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: Enter abre la ficha",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: la ventana cabe en la pantalla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: imagen rotulada como ilustrativa (IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: «Notas y fuentes» lista las fuentes enlazadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] ficha abierta: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] ficha abierta: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fichas: Escape cierra y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver arriba: aparece tras desplazarse",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver arriba: junto a la mascota sin taparla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver arriba: no queda tapado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver arriba: vuelve al inicio (teclado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver arriba: sigue disponible con la mascota oculta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver arriba y «Mostrar AIRI» no se tapan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: catálogo local cargado (79)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: selección de 3 especies",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: quitar una especie",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: muestra la contradicción del cirujano polvo azul",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: sin «compatible» global sin evidencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad extensa: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad extensa: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: ejemplo de demostración local",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: error de carga comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras el error, las demás secciones siguen funcionando",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] chat: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] chat: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] el botón cambia el tema",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] el tema elegido persiste",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] consola sin errores de JavaScript",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tema aplicado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] inicio: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] inicio: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] el menú se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] Escape cierra el menú y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] motor: sin datos → información insuficiente (R3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] motor: valores inválidos señalados",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] motor: anomalías + datos faltantes (R4) con aviso de límites",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] parámetros del agua: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] parámetros del agua: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: 79 tarjetas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: todas las imágenes cargan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: imágenes sin deformar",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: búsqueda «payaso» → 4",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: búsqueda «Zebrasoma» → 5",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: búsqueda «idolo» → 1",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: búsqueda «zzz» → 0",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: Enter abre la ficha",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: la ventana cabe en la pantalla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: imagen rotulada como ilustrativa (IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: «Notas y fuentes» lista las fuentes enlazadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] ficha abierta: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] ficha abierta: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fichas: Escape cierra y devuelve el foco",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver arriba: aparece tras desplazarse",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver arriba: junto a la mascota sin taparla",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver arriba: no queda tapado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver arriba: vuelve al inicio (teclado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver arriba: sigue disponible con la mascota oculta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver arriba y «Mostrar AIRI» no se tapan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: catálogo local cargado (79)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: selección de 3 especies",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: quitar una especie",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: muestra la contradicción del cirujano polvo azul",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: sin «compatible» global sin evidencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad extensa: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad extensa: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: ejemplo de demostración local",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: error de carga comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras el error, las demás secciones siguen funcionando",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] chat: sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] chat: texto legible (contraste WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] el botón cambia el tema",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] el tema elegido persiste",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] consola sin errores de JavaScript",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movimiento reducido] volver arriba es inmediato y sin animación del pez",
+   "detalle": ""
+  }
+ ],
+ "capturas": [
+  {
+   "escenario": "01_inicio",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "01_inicio__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_menu_desplegado",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "02_menu_desplegado__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "03_motor_resultado",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "03_motor_resultado__escritorio__claro.jpg",
+   "observaciones": "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "04_fichas",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "04_fichas__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "05_fichas_varias_coincidencias",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "05_fichas_varias_coincidencias__escritorio__claro.jpg",
+   "observaciones": "búsqueda «payaso»: 4 especies"
+  },
+  {
+   "escenario": "06_ficha_abierta",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "06_ficha_abierta__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_volver_arriba_con_mascota",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "07_volver_arriba_con_mascota__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_volver_arriba_sin_mascota",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "08_volver_arriba_sin_mascota__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "09_compat_incompatible",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "09_compat_incompatible__escritorio__claro.jpg",
+   "observaciones": "Tiburón bambú + Estrella Linckia azul"
+  },
+  {
+   "escenario": "10_compat_resultado_extenso",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "10_compat_resultado_extenso__escritorio__claro.jpg",
+   "observaciones": "6 especies, acuario de arrecife 300 L; página de 37946 px de alto"
+  },
+  {
+   "escenario": "11_compat_error_carga",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "11_compat_error_carga__escritorio__claro.jpg",
+   "observaciones": "ejemplos no disponibles (simulado)"
+  },
+  {
+   "escenario": "12_chat_sin_enviar",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "12_chat_sin_enviar__escritorio__claro.jpg",
+   "observaciones": "no se envía ninguna pregunta"
+  },
+  {
+   "escenario": "01_inicio",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "01_inicio__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_menu_desplegado",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "02_menu_desplegado__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "03_motor_resultado",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "03_motor_resultado__escritorio__oscuro.jpg",
+   "observaciones": "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "04_fichas",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "04_fichas__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "05_fichas_varias_coincidencias",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "05_fichas_varias_coincidencias__escritorio__oscuro.jpg",
+   "observaciones": "búsqueda «payaso»: 4 especies"
+  },
+  {
+   "escenario": "06_ficha_abierta",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "06_ficha_abierta__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_volver_arriba_con_mascota",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "07_volver_arriba_con_mascota__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_volver_arriba_sin_mascota",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "08_volver_arriba_sin_mascota__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "09_compat_incompatible",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "09_compat_incompatible__escritorio__oscuro.jpg",
+   "observaciones": "Tiburón bambú + Estrella Linckia azul"
+  },
+  {
+   "escenario": "10_compat_resultado_extenso",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "10_compat_resultado_extenso__escritorio__oscuro.jpg",
+   "observaciones": "6 especies, acuario de arrecife 300 L; página de 37946 px de alto"
+  },
+  {
+   "escenario": "11_compat_error_carga",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "11_compat_error_carga__escritorio__oscuro.jpg",
+   "observaciones": "ejemplos no disponibles (simulado)"
+  },
+  {
+   "escenario": "12_chat_sin_enviar",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "12_chat_sin_enviar__escritorio__oscuro.jpg",
+   "observaciones": "no se envía ninguna pregunta"
+  },
+  {
+   "escenario": "01_inicio",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "01_inicio__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_menu_desplegado",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "02_menu_desplegado__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "03_motor_resultado",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "03_motor_resultado__tableta__claro.jpg",
+   "observaciones": "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "04_fichas",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "04_fichas__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "05_fichas_varias_coincidencias",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "05_fichas_varias_coincidencias__tableta__claro.jpg",
+   "observaciones": "búsqueda «payaso»: 4 especies"
+  },
+  {
+   "escenario": "06_ficha_abierta",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "06_ficha_abierta__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_volver_arriba_con_mascota",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "07_volver_arriba_con_mascota__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_volver_arriba_sin_mascota",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "08_volver_arriba_sin_mascota__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "09_compat_incompatible",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "09_compat_incompatible__tableta__claro.jpg",
+   "observaciones": "Tiburón bambú + Estrella Linckia azul"
+  },
+  {
+   "escenario": "10_compat_resultado_extenso",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "10_compat_resultado_extenso__tableta__claro.jpg",
+   "observaciones": "6 especies, acuario de arrecife 300 L; página de 42535 px de alto"
+  },
+  {
+   "escenario": "11_compat_error_carga",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "11_compat_error_carga__tableta__claro.jpg",
+   "observaciones": "ejemplos no disponibles (simulado)"
+  },
+  {
+   "escenario": "12_chat_sin_enviar",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "12_chat_sin_enviar__tableta__claro.jpg",
+   "observaciones": "no se envía ninguna pregunta"
+  },
+  {
+   "escenario": "01_inicio",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "01_inicio__tableta__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_menu_desplegado",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "02_menu_desplegado__tableta__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "03_motor_resultado",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "03_motor_resultado__tableta__oscuro.jpg",
+   "observaciones": "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "04_fichas",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "04_fichas__tableta__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "05_fichas_varias_coincidencias",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "05_fichas_varias_coincidencias__tableta__oscuro.jpg",
+   "observaciones": "búsqueda «payaso»: 4 especies"
+  },
+  {
+   "escenario": "06_ficha_abierta",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "06_ficha_abierta__tableta__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_volver_arriba_con_mascota",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "07_volver_arriba_con_mascota__tableta__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_volver_arriba_sin_mascota",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "08_volver_arriba_sin_mascota__tableta__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "09_compat_incompatible",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "09_compat_incompatible__tableta__oscuro.jpg",
+   "observaciones": "Tiburón bambú + Estrella Linckia azul"
+  },
+  {
+   "escenario": "10_compat_resultado_extenso",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "10_compat_resultado_extenso__tableta__oscuro.jpg",
+   "observaciones": "6 especies, acuario de arrecife 300 L; página de 42535 px de alto"
+  },
+  {
+   "escenario": "11_compat_error_carga",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "11_compat_error_carga__tableta__oscuro.jpg",
+   "observaciones": "ejemplos no disponibles (simulado)"
+  },
+  {
+   "escenario": "12_chat_sin_enviar",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "oscuro",
+   "captura": "12_chat_sin_enviar__tableta__oscuro.jpg",
+   "observaciones": "no se envía ninguna pregunta"
+  },
+  {
+   "escenario": "01_inicio",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "01_inicio__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_menu_desplegado",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "02_menu_desplegado__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "03_motor_resultado",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "03_motor_resultado__movil__claro.jpg",
+   "observaciones": "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "04_fichas",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "04_fichas__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "05_fichas_varias_coincidencias",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "05_fichas_varias_coincidencias__movil__claro.jpg",
+   "observaciones": "búsqueda «payaso»: 4 especies"
+  },
+  {
+   "escenario": "06_ficha_abierta",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "06_ficha_abierta__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_volver_arriba_con_mascota",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "07_volver_arriba_con_mascota__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_volver_arriba_sin_mascota",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "08_volver_arriba_sin_mascota__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "09_compat_incompatible",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "09_compat_incompatible__movil__claro.jpg",
+   "observaciones": "Tiburón bambú + Estrella Linckia azul"
+  },
+  {
+   "escenario": "10_compat_resultado_extenso",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "10_compat_resultado_extenso__movil__claro.jpg",
+   "observaciones": "6 especies, acuario de arrecife 300 L; página de 54152 px de alto"
+  },
+  {
+   "escenario": "11_compat_error_carga",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "11_compat_error_carga__movil__claro.jpg",
+   "observaciones": "ejemplos no disponibles (simulado)"
+  },
+  {
+   "escenario": "12_chat_sin_enviar",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "12_chat_sin_enviar__movil__claro.jpg",
+   "observaciones": "no se envía ninguna pregunta"
+  },
+  {
+   "escenario": "01_inicio",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "01_inicio__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_menu_desplegado",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "02_menu_desplegado__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "03_motor_resultado",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "03_motor_resultado__movil__oscuro.jpg",
+   "observaciones": "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "04_fichas",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "04_fichas__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "05_fichas_varias_coincidencias",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "05_fichas_varias_coincidencias__movil__oscuro.jpg",
+   "observaciones": "búsqueda «payaso»: 4 especies"
+  },
+  {
+   "escenario": "06_ficha_abierta",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "06_ficha_abierta__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_volver_arriba_con_mascota",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "07_volver_arriba_con_mascota__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_volver_arriba_sin_mascota",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "08_volver_arriba_sin_mascota__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "09_compat_incompatible",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "09_compat_incompatible__movil__oscuro.jpg",
+   "observaciones": "Tiburón bambú + Estrella Linckia azul"
+  },
+  {
+   "escenario": "10_compat_resultado_extenso",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "10_compat_resultado_extenso__movil__oscuro.jpg",
+   "observaciones": "6 especies, acuario de arrecife 300 L; página de 54152 px de alto"
+  },
+  {
+   "escenario": "11_compat_error_carga",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "11_compat_error_carga__movil__oscuro.jpg",
+   "observaciones": "ejemplos no disponibles (simulado)"
+  },
+  {
+   "escenario": "12_chat_sin_enviar",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "12_chat_sin_enviar__movil__oscuro.jpg",
+   "observaciones": "no se envía ninguna pregunta"
+  }
+ ]
+}

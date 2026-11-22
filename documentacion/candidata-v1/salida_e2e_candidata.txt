@@ -1,0 +1,321 @@
+OK    [escritorio · claro] tema aplicado
+OK    [escritorio · claro] inicio: sin desplazamiento horizontal
+OK    [escritorio · claro] inicio: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] el menú se despliega
+OK    [escritorio · claro] Escape cierra el menú y devuelve el foco
+OK    [escritorio · claro] motor: sin datos → información insuficiente (R3)
+OK    [escritorio · claro] motor: valores inválidos señalados
+OK    [escritorio · claro] motor: anomalías + datos faltantes (R4) con aviso de límites
+OK    [escritorio · claro] parámetros del agua: sin desplazamiento horizontal
+OK    [escritorio · claro] parámetros del agua: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] fichas: 79 tarjetas
+OK    [escritorio · claro] fichas: todas las imágenes cargan
+OK    [escritorio · claro] fichas: imágenes sin deformar
+OK    [escritorio · claro] fichas: sin desplazamiento horizontal
+OK    [escritorio · claro] fichas: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] fichas: búsqueda «payaso» → 4
+OK    [escritorio · claro] fichas: búsqueda «Zebrasoma» → 5
+OK    [escritorio · claro] fichas: búsqueda «idolo» → 1
+OK    [escritorio · claro] fichas: búsqueda «zzz» → 0
+OK    [escritorio · claro] fichas: Enter abre la ficha
+OK    [escritorio · claro] fichas: la ventana cabe en la pantalla
+OK    [escritorio · claro] fichas: imagen rotulada como ilustrativa (IA)
+OK    [escritorio · claro] fichas: «Notas y fuentes» lista las fuentes enlazadas
+OK    [escritorio · claro] ficha abierta: sin desplazamiento horizontal
+OK    [escritorio · claro] ficha abierta: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] fichas: Escape cierra y devuelve el foco
+OK    [escritorio · claro] volver arriba: aparece tras desplazarse
+OK    [escritorio · claro] volver arriba: junto a la mascota sin taparla
+OK    [escritorio · claro] volver arriba: no queda tapado
+OK    [escritorio · claro] volver arriba: vuelve al inicio (teclado)
+OK    [escritorio · claro] volver arriba: sigue disponible con la mascota oculta
+OK    [escritorio · claro] volver arriba y «Mostrar AIRI» no se tapan
+OK    [escritorio · claro] compatibilidad: catálogo local cargado (79)
+OK    [escritorio · claro] compatibilidad: selección de 3 especies
+OK    [escritorio · claro] compatibilidad: quitar una especie
+OK    [escritorio · claro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente
+OK    [escritorio · claro] compatibilidad: sin desplazamiento horizontal
+OK    [escritorio · claro] compatibilidad: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)
+OK    [escritorio · claro] compatibilidad: muestra la contradicción del cirujano polvo azul
+OK    [escritorio · claro] compatibilidad: sin «compatible» global sin evidencia
+OK    [escritorio · claro] compatibilidad extensa: sin desplazamiento horizontal
+OK    [escritorio · claro] compatibilidad extensa: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] compatibilidad: ejemplo de demostración local
+OK    [escritorio · claro] compatibilidad: error de carga comprensible
+OK    [escritorio · claro] tras el error, las demás secciones siguen funcionando
+OK    [escritorio · claro] chat: sin desplazamiento horizontal
+OK    [escritorio · claro] chat: texto legible (contraste WCAG AA)
+OK    [escritorio · claro] el botón cambia el tema
+OK    [escritorio · claro] el tema elegido persiste
+OK    [escritorio · claro] consola sin errores de JavaScript
+OK    [escritorio · claro] sin recursos faltantes
+OK    [escritorio · claro] sin peticiones externas
+OK    [escritorio · oscuro] tema aplicado
+OK    [escritorio · oscuro] inicio: sin desplazamiento horizontal
+OK    [escritorio · oscuro] inicio: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] el menú se despliega
+OK    [escritorio · oscuro] Escape cierra el menú y devuelve el foco
+OK    [escritorio · oscuro] motor: sin datos → información insuficiente (R3)
+OK    [escritorio · oscuro] motor: valores inválidos señalados
+OK    [escritorio · oscuro] motor: anomalías + datos faltantes (R4) con aviso de límites
+OK    [escritorio · oscuro] parámetros del agua: sin desplazamiento horizontal
+OK    [escritorio · oscuro] parámetros del agua: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] fichas: 79 tarjetas
+OK    [escritorio · oscuro] fichas: todas las imágenes cargan
+OK    [escritorio · oscuro] fichas: imágenes sin deformar
+OK    [escritorio · oscuro] fichas: sin desplazamiento horizontal
+OK    [escritorio · oscuro] fichas: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] fichas: búsqueda «payaso» → 4
+OK    [escritorio · oscuro] fichas: búsqueda «Zebrasoma» → 5
+OK    [escritorio · oscuro] fichas: búsqueda «idolo» → 1
+OK    [escritorio · oscuro] fichas: búsqueda «zzz» → 0
+OK    [escritorio · oscuro] fichas: Enter abre la ficha
+OK    [escritorio · oscuro] fichas: la ventana cabe en la pantalla
+OK    [escritorio · oscuro] fichas: imagen rotulada como ilustrativa (IA)
+OK    [escritorio · oscuro] fichas: «Notas y fuentes» lista las fuentes enlazadas
+OK    [escritorio · oscuro] ficha abierta: sin desplazamiento horizontal
+OK    [escritorio · oscuro] ficha abierta: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] fichas: Escape cierra y devuelve el foco
+OK    [escritorio · oscuro] volver arriba: aparece tras desplazarse
+OK    [escritorio · oscuro] volver arriba: junto a la mascota sin taparla
+OK    [escritorio · oscuro] volver arriba: no queda tapado
+OK    [escritorio · oscuro] volver arriba: vuelve al inicio (teclado)
+OK    [escritorio · oscuro] volver arriba: sigue disponible con la mascota oculta
+OK    [escritorio · oscuro] volver arriba y «Mostrar AIRI» no se tapan
+OK    [escritorio · oscuro] compatibilidad: catálogo local cargado (79)
+OK    [escritorio · oscuro] compatibilidad: selección de 3 especies
+OK    [escritorio · oscuro] compatibilidad: quitar una especie
+OK    [escritorio · oscuro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente
+OK    [escritorio · oscuro] compatibilidad: sin desplazamiento horizontal
+OK    [escritorio · oscuro] compatibilidad: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)
+OK    [escritorio · oscuro] compatibilidad: muestra la contradicción del cirujano polvo azul
+OK    [escritorio · oscuro] compatibilidad: sin «compatible» global sin evidencia
+OK    [escritorio · oscuro] compatibilidad extensa: sin desplazamiento horizontal
+OK    [escritorio · oscuro] compatibilidad extensa: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] compatibilidad: ejemplo de demostración local
+OK    [escritorio · oscuro] compatibilidad: error de carga comprensible
+OK    [escritorio · oscuro] tras el error, las demás secciones siguen funcionando
+OK    [escritorio · oscuro] chat: sin desplazamiento horizontal
+OK    [escritorio · oscuro] chat: texto legible (contraste WCAG AA)
+OK    [escritorio · oscuro] el botón cambia el tema
+OK    [escritorio · oscuro] el tema elegido persiste
+OK    [escritorio · oscuro] consola sin errores de JavaScript
+OK    [escritorio · oscuro] sin recursos faltantes
+OK    [escritorio · oscuro] sin peticiones externas
+OK    [tableta · claro] tema aplicado
+OK    [tableta · claro] inicio: sin desplazamiento horizontal
+OK    [tableta · claro] inicio: texto legible (contraste WCAG AA)
+OK    [tableta · claro] el menú se despliega
+OK    [tableta · claro] Escape cierra el menú y devuelve el foco
+OK    [tableta · claro] motor: sin datos → información insuficiente (R3)
+OK    [tableta · claro] motor: valores inválidos señalados
+OK    [tableta · claro] motor: anomalías + datos faltantes (R4) con aviso de límites
+OK    [tableta · claro] parámetros del agua: sin desplazamiento horizontal
+OK    [tableta · claro] parámetros del agua: texto legible (contraste WCAG AA)
+OK    [tableta · claro] fichas: 79 tarjetas
+OK    [tableta · claro] fichas: todas las imágenes cargan
+OK    [tableta · claro] fichas: imágenes sin deformar
+OK    [tableta · claro] fichas: sin desplazamiento horizontal
+OK    [tableta · claro] fichas: texto legible (contraste WCAG AA)
+OK    [tableta · claro] fichas: búsqueda «payaso» → 4
+OK    [tableta · claro] fichas: búsqueda «Zebrasoma» → 5
+OK    [tableta · claro] fichas: búsqueda «idolo» → 1
+OK    [tableta · claro] fichas: búsqueda «zzz» → 0
+OK    [tableta · claro] fichas: Enter abre la ficha
+OK    [tableta · claro] fichas: la ventana cabe en la pantalla
+OK    [tableta · claro] fichas: imagen rotulada como ilustrativa (IA)
+OK    [tableta · claro] fichas: «Notas y fuentes» lista las fuentes enlazadas
+OK    [tableta · claro] ficha abierta: sin desplazamiento horizontal
+OK    [tableta · claro] ficha abierta: texto legible (contraste WCAG AA)
+OK    [tableta · claro] fichas: Escape cierra y devuelve el foco
+OK    [tableta · claro] volver arriba: aparece tras desplazarse
+OK    [tableta · claro] volver arriba: junto a la mascota sin taparla
+OK    [tableta · claro] volver arriba: no queda tapado
+OK    [tableta · claro] volver arriba: vuelve al inicio (teclado)
+OK    [tableta · claro] volver arriba: sigue disponible con la mascota oculta
+OK    [tableta · claro] volver arriba y «Mostrar AIRI» no se tapan
+OK    [tableta · claro] compatibilidad: catálogo local cargado (79)
+OK    [tableta · claro] compatibilidad: selección de 3 especies
+OK    [tableta · claro] compatibilidad: quitar una especie
+OK    [tableta · claro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente
+OK    [tableta · claro] compatibilidad: sin desplazamiento horizontal
+OK    [tableta · claro] compatibilidad: texto legible (contraste WCAG AA)
+OK    [tableta · claro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)
+OK    [tableta · claro] compatibilidad: muestra la contradicción del cirujano polvo azul
+OK    [tableta · claro] compatibilidad: sin «compatible» global sin evidencia
+OK    [tableta · claro] compatibilidad extensa: sin desplazamiento horizontal
+OK    [tableta · claro] compatibilidad extensa: texto legible (contraste WCAG AA)
+OK    [tableta · claro] compatibilidad: ejemplo de demostración local
+OK    [tableta · claro] compatibilidad: error de carga comprensible
+OK    [tableta · claro] tras el error, las demás secciones siguen funcionando
+OK    [tableta · claro] chat: sin desplazamiento horizontal
+OK    [tableta · claro] chat: texto legible (contraste WCAG AA)
+OK    [tableta · claro] el botón cambia el tema
+OK    [tableta · claro] el tema elegido persiste
+OK    [tableta · claro] consola sin errores de JavaScript
+OK    [tableta · claro] sin recursos faltantes
+OK    [tableta · claro] sin peticiones externas
+OK    [tableta · oscuro] tema aplicado
+OK    [tableta · oscuro] inicio: sin desplazamiento horizontal
+OK    [tableta · oscuro] inicio: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] el menú se despliega
+OK    [tableta · oscuro] Escape cierra el menú y devuelve el foco
+OK    [tableta · oscuro] motor: sin datos → información insuficiente (R3)
+OK    [tableta · oscuro] motor: valores inválidos señalados
+OK    [tableta · oscuro] motor: anomalías + datos faltantes (R4) con aviso de límites
+OK    [tableta · oscuro] parámetros del agua: sin desplazamiento horizontal
+OK    [tableta · oscuro] parámetros del agua: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] fichas: 79 tarjetas
+OK    [tableta · oscuro] fichas: todas las imágenes cargan
+OK    [tableta · oscuro] fichas: imágenes sin deformar
+OK    [tableta · oscuro] fichas: sin desplazamiento horizontal
+OK    [tableta · oscuro] fichas: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] fichas: búsqueda «payaso» → 4
+OK    [tableta · oscuro] fichas: búsqueda «Zebrasoma» → 5
+OK    [tableta · oscuro] fichas: búsqueda «idolo» → 1
+OK    [tableta · oscuro] fichas: búsqueda «zzz» → 0
+OK    [tableta · oscuro] fichas: Enter abre la ficha
+OK    [tableta · oscuro] fichas: la ventana cabe en la pantalla
+OK    [tableta · oscuro] fichas: imagen rotulada como ilustrativa (IA)
+OK    [tableta · oscuro] fichas: «Notas y fuentes» lista las fuentes enlazadas
+OK    [tableta · oscuro] ficha abierta: sin desplazamiento horizontal
+OK    [tableta · oscuro] ficha abierta: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] fichas: Escape cierra y devuelve el foco
+OK    [tableta · oscuro] volver arriba: aparece tras desplazarse
+OK    [tableta · oscuro] volver arriba: junto a la mascota sin taparla
+OK    [tableta · oscuro] volver arriba: no queda tapado
+OK    [tableta · oscuro] volver arriba: vuelve al inicio (teclado)
+OK    [tableta · oscuro] volver arriba: sigue disponible con la mascota oculta
+OK    [tableta · oscuro] volver arriba y «Mostrar AIRI» no se tapan
+OK    [tableta · oscuro] compatibilidad: catálogo local cargado (79)
+OK    [tableta · oscuro] compatibilidad: selección de 3 especies
+OK    [tableta · oscuro] compatibilidad: quitar una especie
+OK    [tableta · oscuro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente
+OK    [tableta · oscuro] compatibilidad: sin desplazamiento horizontal
+OK    [tableta · oscuro] compatibilidad: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)
+OK    [tableta · oscuro] compatibilidad: muestra la contradicción del cirujano polvo azul
+OK    [tableta · oscuro] compatibilidad: sin «compatible» global sin evidencia
+OK    [tableta · oscuro] compatibilidad extensa: sin desplazamiento horizontal
+OK    [tableta · oscuro] compatibilidad extensa: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] compatibilidad: ejemplo de demostración local
+OK    [tableta · oscuro] compatibilidad: error de carga comprensible
+OK    [tableta · oscuro] tras el error, las demás secciones siguen funcionando
+OK    [tableta · oscuro] chat: sin desplazamiento horizontal
+OK    [tableta · oscuro] chat: texto legible (contraste WCAG AA)
+OK    [tableta · oscuro] el botón cambia el tema
+OK    [tableta · oscuro] el tema elegido persiste
+OK    [tableta · oscuro] consola sin errores de JavaScript
+OK    [tableta · oscuro] sin recursos faltantes
+OK    [tableta · oscuro] sin peticiones externas
+OK    [movil · claro] tema aplicado
+OK    [movil · claro] inicio: sin desplazamiento horizontal
+OK    [movil · claro] inicio: texto legible (contraste WCAG AA)
+OK    [movil · claro] el menú se despliega
+OK    [movil · claro] Escape cierra el menú y devuelve el foco
+OK    [movil · claro] motor: sin datos → información insuficiente (R3)
+OK    [movil · claro] motor: valores inválidos señalados
+OK    [movil · claro] motor: anomalías + datos faltantes (R4) con aviso de límites
+OK    [movil · claro] parámetros del agua: sin desplazamiento horizontal
+OK    [movil · claro] parámetros del agua: texto legible (contraste WCAG AA)
+OK    [movil · claro] fichas: 79 tarjetas
+OK    [movil · claro] fichas: todas las imágenes cargan
+OK    [movil · claro] fichas: imágenes sin deformar
+OK    [movil · claro] fichas: sin desplazamiento horizontal
+OK    [movil · claro] fichas: texto legible (contraste WCAG AA)
+OK    [movil · claro] fichas: búsqueda «payaso» → 4
+OK    [movil · claro] fichas: búsqueda «Zebrasoma» → 5
+OK    [movil · claro] fichas: búsqueda «idolo» → 1
+OK    [movil · claro] fichas: búsqueda «zzz» → 0
+OK    [movil · claro] fichas: Enter abre la ficha
+OK    [movil · claro] fichas: la ventana cabe en la pantalla
+OK    [movil · claro] fichas: imagen rotulada como ilustrativa (IA)
+OK    [movil · claro] fichas: «Notas y fuentes» lista las fuentes enlazadas
+OK    [movil · claro] ficha abierta: sin desplazamiento horizontal
+OK    [movil · claro] ficha abierta: texto legible (contraste WCAG AA)
+OK    [movil · claro] fichas: Escape cierra y devuelve el foco
+OK    [movil · claro] volver arriba: aparece tras desplazarse
+OK    [movil · claro] volver arriba: junto a la mascota sin taparla
+OK    [movil · claro] volver arriba: no queda tapado
+OK    [movil · claro] volver arriba: vuelve al inicio (teclado)
+OK    [movil · claro] volver arriba: sigue disponible con la mascota oculta
+OK    [movil · claro] volver arriba y «Mostrar AIRI» no se tapan
+OK    [movil · claro] compatibilidad: catálogo local cargado (79)
+OK    [movil · claro] compatibilidad: selección de 3 especies
+OK    [movil · claro] compatibilidad: quitar una especie
+OK    [movil · claro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente
+OK    [movil · claro] compatibilidad: sin desplazamiento horizontal
+OK    [movil · claro] compatibilidad: texto legible (contraste WCAG AA)
+OK    [movil · claro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)
+OK    [movil · claro] compatibilidad: muestra la contradicción del cirujano polvo azul
+OK    [movil · claro] compatibilidad: sin «compatible» global sin evidencia
+OK    [movil · claro] compatibilidad extensa: sin desplazamiento horizontal
+OK    [movil · claro] compatibilidad extensa: texto legible (contraste WCAG AA)
+OK    [movil · claro] compatibilidad: ejemplo de demostración local
+OK    [movil · claro] compatibilidad: error de carga comprensible
+OK    [movil · claro] tras el error, las demás secciones siguen funcionando
+OK    [movil · claro] chat: sin desplazamiento horizontal
+OK    [movil · claro] chat: texto legible (contraste WCAG AA)
+OK    [movil · claro] el botón cambia el tema
+OK    [movil · claro] el tema elegido persiste
+OK    [movil · claro] consola sin errores de JavaScript
+OK    [movil · claro] sin recursos faltantes
+OK    [movil · claro] sin peticiones externas
+OK    [movil · oscuro] tema aplicado
+OK    [movil · oscuro] inicio: sin desplazamiento horizontal
+OK    [movil · oscuro] inicio: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] el menú se despliega
+OK    [movil · oscuro] Escape cierra el menú y devuelve el foco
+OK    [movil · oscuro] motor: sin datos → información insuficiente (R3)
+OK    [movil · oscuro] motor: valores inválidos señalados
+OK    [movil · oscuro] motor: anomalías + datos faltantes (R4) con aviso de límites
+OK    [movil · oscuro] parámetros del agua: sin desplazamiento horizontal
+OK    [movil · oscuro] parámetros del agua: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] fichas: 79 tarjetas
+OK    [movil · oscuro] fichas: todas las imágenes cargan
+OK    [movil · oscuro] fichas: imágenes sin deformar
+OK    [movil · oscuro] fichas: sin desplazamiento horizontal
+OK    [movil · oscuro] fichas: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] fichas: búsqueda «payaso» → 4
+OK    [movil · oscuro] fichas: búsqueda «Zebrasoma» → 5
+OK    [movil · oscuro] fichas: búsqueda «idolo» → 1
+OK    [movil · oscuro] fichas: búsqueda «zzz» → 0
+OK    [movil · oscuro] fichas: Enter abre la ficha
+OK    [movil · oscuro] fichas: la ventana cabe en la pantalla
+OK    [movil · oscuro] fichas: imagen rotulada como ilustrativa (IA)
+OK    [movil · oscuro] fichas: «Notas y fuentes» lista las fuentes enlazadas
+OK    [movil · oscuro] ficha abierta: sin desplazamiento horizontal
+OK    [movil · oscuro] ficha abierta: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] fichas: Escape cierra y devuelve el foco
+OK    [movil · oscuro] volver arriba: aparece tras desplazarse
+OK    [movil · oscuro] volver arriba: junto a la mascota sin taparla
+OK    [movil · oscuro] volver arriba: no queda tapado
+OK    [movil · oscuro] volver arriba: vuelve al inicio (teclado)
+OK    [movil · oscuro] volver arriba: sigue disponible con la mascota oculta
+OK    [movil · oscuro] volver arriba y «Mostrar AIRI» no se tapan
+OK    [movil · oscuro] compatibilidad: catálogo local cargado (79)
+OK    [movil · oscuro] compatibilidad: selección de 3 especies
+OK    [movil · oscuro] compatibilidad: quitar una especie
+OK    [movil · oscuro] compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente
+OK    [movil · oscuro] compatibilidad: sin desplazamiento horizontal
+OK    [movil · oscuro] compatibilidad: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] compatibilidad: 6 especies + acuario de arrecife (resultado extenso)
+OK    [movil · oscuro] compatibilidad: muestra la contradicción del cirujano polvo azul
+OK    [movil · oscuro] compatibilidad: sin «compatible» global sin evidencia
+OK    [movil · oscuro] compatibilidad extensa: sin desplazamiento horizontal
+OK    [movil · oscuro] compatibilidad extensa: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] compatibilidad: ejemplo de demostración local
+OK    [movil · oscuro] compatibilidad: error de carga comprensible
+OK    [movil · oscuro] tras el error, las demás secciones siguen funcionando
+OK    [movil · oscuro] chat: sin desplazamiento horizontal
+OK    [movil · oscuro] chat: texto legible (contraste WCAG AA)
+OK    [movil · oscuro] el botón cambia el tema
+OK    [movil · oscuro] el tema elegido persiste
+OK    [movil · oscuro] consola sin errores de JavaScript
+OK    [movil · oscuro] sin recursos faltantes
+OK    [movil · oscuro] sin peticiones externas
+OK    [movimiento reducido] volver arriba es inmediato y sin animación del pez
+
+319 de 319 comprobaciones superadas · 72 capturas en %USERPROFILE%\Proyectos\Airi-candidata\documentacion\candidata-v1\capturas
