@@ -266,6 +266,35 @@ html[data-theme="dark"] #compatibilidad .compat-etiqueta{background:#304b62;colo
 html[data-theme="dark"] #compatibilidad .compat-quitar{background:#172638;color:#8bd3ff;}
 @media(max-width:700px){#compatibilidad .compat-layout{grid-template-columns:1fr;}#compatibilidad .compat-ayuda{order:2;}#compatibilidad .compat-panel-derecho{order:1;}#inicio .inicio-hero{min-height:250px;margin:-18px -18px 18px;padding:30px 18px;}}
 </style>
+<style>
+/* ── Versión candidata v1 · ajustes de integración (José) ─────────────────────────────────────────────
+   1. Modo oscuro (Paola) sobre el componente de fichas (Brayan) y el chat: solo colores de texto, para
+      alcanzar contraste WCAG AA (≥ 4.5:1). En modo claro no cambia nada. Antes: título 1.19:1, nombre
+      científico 2.04:1, estado de voz 1.56:1. */
+html[data-theme="dark"] #catalogo .ficha .ficha-titulo{color:#eef6fc}
+html[data-theme="dark"] #catalogo .ficha .ficha-cientifico,html[data-theme="dark"] #catalogo .ficha .ficha-ver{color:#bccfdf}
+html[data-theme="dark"] #catalogo .ficha .ficha-ver span{color:#8fd2ff}
+html[data-theme="dark"] #catalogo .ficha .ficha-nulo{color:#bccfdf}
+html[data-theme="dark"] .airi-chat-voz-estado,html[data-theme="dark"] .airi-chat-turno,html[data-theme="dark"] .airi-chat-micro-aviso{color:#c3d2df}
+html[data-theme="dark"] .airi-chat-turno[data-turno="escuchando"]{color:#8fd2ff}
+/* 2. «Volver arriba» (Paola) integrado con la mascota: con AIRI visible es una burbuja junto al pez, que
+      mira hacia el centro; sin mascota, un botón en la esquina (por encima de «Mostrar AIRI»). La posición
+      la calcula el script de abajo; aquí, valores de respaldo. Tamaño táctil ≥ 44 px. */
+body #volver-arriba{right:var(--arriba-der,16px);bottom:var(--arriba-inf,72px);width:46px;height:46px;min-width:44px;min-height:44px}
+body.arriba-con-mascota #volver-arriba{border-radius:50%;border:2px solid #ffffffcc;color:#07507d;font-size:22px;
+  background:radial-gradient(circle at 32% 28%,#ffffff 0 14%,#d9f6fb 15% 45%,#9fe3ee 100%);
+  box-shadow:0 4px 14px #09284d33,inset 0 -3px 6px #0982c733;animation:arriba-aparece .35s ease-out}
+body.arriba-con-mascota #volver-arriba::before,body.arriba-con-mascota #volver-arriba::after{content:"";position:absolute;border-radius:50%;
+  background:#c9f2f8;border:1px solid #ffffffb3;pointer-events:none}
+body.arriba-con-mascota #volver-arriba::before{width:9px;height:9px;right:-7px;bottom:-4px}
+body.arriba-con-mascota #volver-arriba::after{width:5px;height:5px;right:-13px;bottom:-12px}
+html[data-theme="dark"] body.arriba-con-mascota #volver-arriba{color:#04324f}
+@keyframes arriba-aparece{from{opacity:0;transform:translateY(10px) scale(.7)}to{opacity:1;transform:none}}
+/* Reacción breve del pez al subir (no se aplica con movimiento reducido). */
+.airi-m-avatar.airi-impulso{animation:airi-impulso .9s ease-out 1}
+@keyframes airi-impulso{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-16px) rotate(-8deg)}70%{transform:translateY(-4px) rotate(2deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){body.arriba-con-mascota #volver-arriba{animation:none}.airi-m-avatar.airi-impulso{animation:none}}
+</style>
 </head><body>
 <header><button type="button" class="logo-home" data-tab="inicio" aria-label="Volver a Inicio"><img src="../../identidad-visual/logo%20Airi.jpeg" alt="Logotipo principal de AIRI"></button><div class="encabezado-titulo"><h1>AIRI</h1><p>Agente Inteligente para la Supervisión y Gestión de un Acuario Marino</p></div><div class="encabezado-acciones"><button type="button" id="tema-toggle" class="control-encabezado" aria-pressed="false" aria-label="Activar modo oscuro"><span aria-hidden="true">☾</span><span class="texto-control">Modo oscuro</span></button><button type="button" id="menu-toggle" class="control-encabezado menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación"><span class="icono-menu" aria-hidden="true"><i></i><i></i><i></i></span><span class="texto-control">Menú</span></button></div></header>
 <button type="button" class="menu-fondo" id="menu-fondo" aria-label="Cerrar menú" tabindex="-1"></button>
@@ -422,11 +451,42 @@ document.getElementById('limpiar').addEventListener('click',()=>{params.forEach(
 (function(){
  const boton=document.getElementById("volver-arriba");
  if(!boton)return;
+ /* Versión candidata v1 (José): la lógica de Paola (cuándo aparece) no cambia. Se añade su posición
+    junto a la mascota y una reacción breve del pez. Ver documentacion/candidata-v1/CAMBIOS.md. */
+ const reduceSistema=window.matchMedia("(prefers-reduced-motion: reduce)");
+ function mascotaVisible(){
+  const f=document.querySelector(".airi-m-flotante");
+  return f&&!f.hidden&&f.getClientRects().length?f:null;
+ }
+ function colocar(){
+  const f=mascotaVisible(), av=f&&f.querySelector(".airi-m-avatar");
+  document.body.classList.toggle("arriba-con-mascota",Boolean(av));
+  let der=16, inf=16;
+  if(av){                      /* a la izquierda del pez (mira hacia el centro), a media altura */
+   const r=av.getBoundingClientRect();
+   der=Math.max(8,window.innerWidth-r.left+4); inf=Math.max(8,window.innerHeight-r.bottom+r.height*0.35);
+  }else{                       /* sin mascota: esquina, por encima de «Mostrar AIRI» si está visible */
+   const m=document.querySelector(".airi-m-mostrar");
+   if(m&&!m.hidden&&m.getClientRects().length){const r=m.getBoundingClientRect(); inf=Math.max(16,window.innerHeight-r.top+10);}
+  }
+  boton.style.setProperty("--arriba-der",Math.round(der)+"px");
+  boton.style.setProperty("--arriba-inf",Math.round(inf)+"px");
+ }
  function actualizar(){
   const activa=document.querySelector("#menu-principal [aria-selected=\"true\"]");
   boton.hidden=window.scrollY<280||Boolean(activa&&activa.dataset.tab==="futuro");
+  if(!boton.hidden)colocar();
  }
- boton.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+ boton.addEventListener("click",()=>{
+  const f=mascotaVisible(), reducido=reduceSistema.matches||Boolean(f&&f.classList.contains("airi-m-reducido"));
+  window.scrollTo({top:0,behavior:reducido?"auto":"smooth"});
+  const av=f&&f.querySelector(".airi-m-avatar");
+  if(av&&!reducido){av.classList.remove("airi-impulso");void av.offsetWidth;av.classList.add("airi-impulso");
+   setTimeout(()=>av.classList.remove("airi-impulso"),950);}
+  document.querySelector(".logo-home")?.focus({preventScroll:true}); /* el foco no se queda en un botón que desaparece: pasa al logotipo, arriba */
+ });
+ window.addEventListener("resize",actualizar,{passive:true});
+ document.addEventListener("click",()=>setTimeout(actualizar,60),true); /* p. ej., «Ocultar mascota» / «Mostrar AIRI» */
  window.addEventListener("scroll",actualizar,{passive:true});
  document.querySelectorAll("#menu-principal [data-tab]").forEach(b=>b.addEventListener("click",actualizar));
  document.querySelector(".logo-home")?.addEventListener("click",actualizar);
