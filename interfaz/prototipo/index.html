@@ -275,7 +275,16 @@ html[data-theme="dark"] #catalogo .ficha .ficha-titulo{color:#eef6fc}
 html[data-theme="dark"] #catalogo .ficha .ficha-cientifico,html[data-theme="dark"] #catalogo .ficha .ficha-ver{color:#bccfdf}
 html[data-theme="dark"] #catalogo .ficha .ficha-ver span{color:#8fd2ff}
 html[data-theme="dark"] #catalogo .ficha .ficha-nulo{color:#bccfdf}
-html[data-theme="dark"] .airi-chat-voz-estado,html[data-theme="dark"] .airi-chat-turno,html[data-theme="dark"] .airi-chat-micro-aviso{color:#c3d2df}
+html[data-theme="dark"] #chat .airi-chat-turno,html[data-theme="dark"] #chat .airi-chat-micro-aviso{color:#c3d2df}
+html[data-theme="dark"] #chat .airi-chat-voz-estado{color:#09284D}   /* su píldora mantiene fondo claro */
+/* Motor (José) en modo oscuro: notas y contexto plegable. */
+html[data-theme="dark"] .airi-a .airi-a-nota,html[data-theme="dark"] .airi-a summary{color:#c3d2df}
+/* Compatibilidad (Paola) en modo oscuro: aviso de evidencia contradictoria. */
+html[data-theme="dark"] #compatibilidad .compat-error{background:#4a2326;color:#ffd9d6}
+/* Ventana de ficha (Brayan): conserva su fondo claro, así que sus enlaces mantienen el azul oscuro. */
+html[data-theme="dark"] dialog.ficha-dialogo a{color:#076caa}
+/* Botón principal y pestaña activa: mismo azul, algo más oscuro, para texto blanco ≥ 4.5:1 (antes 4.18:1). */
+button.primary,button[aria-selected=true]{background:#0873b0}
 html[data-theme="dark"] .airi-chat-turno[data-turno="escuchando"]{color:#8fd2ff}
 /* 2. «Volver arriba» (Paola) integrado con la mascota: con AIRI visible es una burbuja junto al pez, que
       mira hacia el centro; sin mascota, un botón en la esquina (por encima de «Mostrar AIRI»). La posición

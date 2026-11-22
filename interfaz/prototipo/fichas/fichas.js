@@ -103,6 +103,16 @@
       if (z.nota) extra.push(z.nota);
       agregar("Tamaño", extra.join(" "));
     }
+    // Versión candidata v1: el apartado se llama «Notas y fuentes» pero no listaba las fuentes. Se añaden, enlazadas,
+    // las que citan los datos de esta ficha (ids de ficha_airi → datos.fuentes), en la misma lista y con el mismo estilo.
+    var ids = [], registro = (datos && datos.fuentes) || {};
+    ["temperamento", "comportamiento", "adecuado_arrecife", "alimentacion", "temperatura_c", "litraje_recomendado_l", "tamano_adulto_cm"]
+      .forEach(function (k) { ((f[k] && f[k].fuentes) || []).forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
+    var enlaces = ids.filter(function (id) { return registro[id]; }).map(function (id) {
+      var r = registro[id], url = /^https:\/\//.test(r.url || "") ? r.url : "";
+      return url ? '<a href="' + safe(url) + '" target="_blank" rel="noopener noreferrer">' + safe(r.titulo || id) + "</a>" : safe(r.titulo || id);
+    });
+    if (enlaces.length) items.push("<li><strong>Fuentes:</strong> " + enlaces.join(" · ") + "</li>");
     if (!items.length) return "";
     return '<details class="ficha-notas"><summary>Notas y fuentes</summary><ul>' + items.join("") + "</ul></details>";
   }

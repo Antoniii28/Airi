@@ -7,13 +7,13 @@
   border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff; }
 .airi-paso-que { margin: 0 0 10px; font-size: 14px; color: #2f4b5c; line-height: 1.45; }
 .airi-paso-formato { border-color: #b9c9d2; background: #f6f9fa; }
-.airi-paso-formato .airi-paso-num, .airi-pasos-formato .airi-paso-num { background: #5d7d90; }
+.airi-paso-formato .airi-paso-num, .airi-pasos-formato .airi-paso-num { background: #4f6f82; }  /* candidata v1: 5.4:1 (antes 4.37:1) */
 /* En el paso 1 «válido» significa solo formato correcto: se evita el verde, que sugiere «valor adecuado». */
 .airi-paso-formato .status.ok { background: #eaf0f3; border-left: 4px solid #7d97a6; }
 .airi-paso-formato .status.warn { border-left: 4px solid #c07a1a; }
 .airi-paso-formato .status.unknown { border-left: 4px solid #a5b6c0; }
 .airi-paso-referencias { border-color: #0982C7; background: #fff; }
-.airi-paso-referencias .airi-paso-num, .airi-pasos-referencias .airi-paso-num { background: #0982C7; }
+.airi-paso-referencias .airi-paso-num, .airi-pasos-referencias .airi-paso-num { background: #0873b0; }  /* candidata v1: 5.1:1 (antes 4.18:1) */
 .airi-pasos-guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0 4px; }
 .airi-pasos-tarjeta { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; border: 2px solid;
   font-size: 14px; line-height: 1.4; }
