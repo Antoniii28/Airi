@@ -23,7 +23,7 @@ test("la huella del script en línea no depende de CRLF o LF", () => {
 test("preparar(): una copia del proyecto con CRLF produce la misma CSP que con LF", () => {
   const base = mkdtempSync(join(tmpdir(), "airi-crlf-"));
   try {
-    for (const d of ["interfaz", "identidad-visual"]) cpSync(join(RAIZ, d), join(base, d), { recursive: true });
+    for (const d of ["interfaz", "identidad-visual", "compatibilidad"]) cpSync(join(RAIZ, d), join(base, d), { recursive: true });
     const convertir = (d) => readdirSync(d).forEach((f) => {
       const p = join(d, f);
       if (statSync(p).isDirectory()) return convertir(p);
