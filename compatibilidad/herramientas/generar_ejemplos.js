@@ -59,7 +59,7 @@ function procesar(casos, catalogo, carpeta, nota) {
     const archivo = path.join(dir, nombre + ".json");
     if (comprobar) {
       if (!fs.existsSync(archivo)) { desfasados++; console.error("Falta: " + archivo); continue; }
-      const guardado = fs.readFileSync(archivo, "utf8");
+      const guardado = fs.readFileSync(archivo, "utf8").replace(/\r\n/g, "\n");   // copia de Windows (CRLF)
       if (carpeta && JSON.parse(guardado).salida.catalogo_version !== catalogo.version) { omitidos++; continue; }
       if (guardado !== texto) { desfasados++; console.error("Desactualizado: " + archivo); }
     } else {
@@ -76,6 +76,30 @@ if (conFichas) {
     " (especies/datos/catalogo_inicial.json). Resultado orientativo; no es un dictamen.");
 } else if (!comprobar) {
   console.log("Catálogo sin fichas (versión " + real.version + "): no se generan ejemplos reales. Usa --catalogo RUTA.");
+}
+// Empaquetado para la interfaz: los mismos JSON en un <script>, porque el navegador bloquea fetch() con file://
+// y la interfaz no debe depender de archivos de ramas remotas. Clave = ruta relativa a ejemplos/ («catalogo_real/r01_….json»).
+const DIR_EJ = path.join(__dirname, "..", "ejemplos");
+const PAQUETE = path.join(DIR_EJ, "airi-compat-ejemplos.js");
+function paquete() {
+  const datos = {};
+  for (const sub of ["", "catalogo_real"]) {
+    const d = path.join(DIR_EJ, sub);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter((x) => x.endsWith(".json")).sort())
+      datos[(sub ? sub + "/" : "") + f] = JSON.parse(fs.readFileSync(path.join(d, f), "utf8"));
+  }
+  return "/* AIRI · Ejemplos de compatibilidad (GENERADO por compatibilidad/herramientas/generar_ejemplos.js; no editar).\n" +
+    "   Mismo contenido que compatibilidad/ejemplos/*.json, cargable con <script> también desde file://. */\n" +
+    "(function (raiz) { raiz.AIRICompatEjemplos = " + JSON.stringify(datos) + "; })(typeof window !== \"undefined\" ? window : globalThis);\n";
+}
+if (comprobar) {
+  if (!fs.existsSync(PAQUETE) || fs.readFileSync(PAQUETE, "utf8").replace(/\r\n/g, "\n") !== paquete()) {
+    desfasados++; console.error("Desactualizado: " + PAQUETE);
+  }
+} else {
+  fs.writeFileSync(PAQUETE, paquete());
+  console.log("Escrito: " + path.relative(process.cwd(), PAQUETE));
 }
 if (comprobar && omitidos) console.log("Ejemplos reales no comprobados (" + omitidos + "): el catálogo del repositorio es la versión " +
   real.version + ", distinta de la de los ejemplos.");
