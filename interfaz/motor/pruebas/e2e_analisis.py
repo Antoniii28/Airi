@@ -160,6 +160,13 @@ def main():
                   "Temperatura y Nitratos no se evalúan" in t and "No es un diagnóstico" in t,
                   f"mensaje R4: anomalías y datos insuficientes a la vez: {t!r}")
         comprobar(len(t.split()) <= 45, f"mensaje breve para el globo y la voz ({len(t.split())} palabras; antes de E5, 75)")
+        # v1.1: primer nivel en lenguaje sencillo; el detalle técnico está en el desplegable «Detalles técnicos»
+        comprobar(pg.locator(".airi-a .airi-x").is_visible() and "¿Qué puedo hacer ahora?" in pg.inner_text(".airi-a .airi-x"),
+                  "panel: resumen en lenguaje sencillo con «¿Qué puedo hacer ahora?» visible")
+        comprobar(not pg.evaluate("document.querySelector('.airi-a-detalles').open"), "panel: el detalle técnico empieza plegado")
+        # Se despliega sin desplazar la página (desplazarse pliega el globo de la mascota, que se prueba a continuación);
+        # la apertura con teclado se comprueba en la sección 6.
+        pg.evaluate("document.querySelector('.airi-a-detalles').open = true"); pg.wait_for_timeout(150)
         detalle = pg.inner_text(".airi-a")
         comprobar(all(f in detalle for f in ["TAN ≥ 0.5 mg/L como N", "Las fuentes discrepan", "Presencia detectable (0.1 mg/L NO2−)",
                                                  "Sugerencia (informativa)", "Proporciona la medición de salinidad"]),
@@ -207,6 +214,8 @@ def main():
         pg.click("#evaluar"); pg.wait_for_timeout(1100)
         comprobar(pg.get_attribute("#resultado", "aria-live") == "polite" and pg.locator("#resultado .airi-a h3").count() == 1,
                   "el panel está dentro de la región aria-live y tiene encabezado")
+        pg.focus(".airi-a-detalles > summary"); pg.keyboard.press("Enter")   # el detalle técnico se despliega con el teclado
+        comprobar(pg.evaluate("document.querySelector('.airi-a-detalles').open"), "el detalle técnico se despliega con el teclado")
         pg.focus(".airi-a-contexto summary"); pg.keyboard.press("Enter")
         comprobar(pg.evaluate("document.querySelector('.airi-a-contexto').open"), "el contexto científico se abre con el teclado")
         comprobar("no se usa para evaluar" in pg.inner_text(".airi-a-contexto summary"), "el contexto se rotula como no evaluativo")
@@ -242,6 +251,7 @@ def main():
         comprobar(ancho[0] <= ancho[1], f"celular: sin desplazamiento horizontal {ancho}")
         caja = pg.evaluate("(() => { const r = document.querySelector('.airi-m-flotante').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()")
         comprobar(caja[0] >= 0 and caja[1] <= caja[2], f"celular: el asistente cabe en la pantalla {caja}")
+        pg.evaluate("document.querySelector('.airi-a-detalles').open = true")   # para medir las tarjetas desplegadas
         anchos = pg.eval_on_selector_all(".airi-a-param", "l => l.map(e => e.getBoundingClientRect().right <= window.innerWidth)")
         comprobar(anchos and all(anchos), "celular: las tarjetas de parámetros caben en el ancho")
         comprobar("Equivale a 0.6212–0.8 mg/L TAN-N" in pg.inner_text('.airi-a-param[data-parametro="amoniaco"]') and

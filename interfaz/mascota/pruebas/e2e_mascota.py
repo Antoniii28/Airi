@@ -58,6 +58,8 @@ def prototipo_sin_mascota(tmp):
     shutil.copytree(RAIZ / "interfaz" / "motor", Path(tmp) / "interfaz" / "motor")
     # v0.5: el chat también forma parte del prototipo
     shutil.copytree(RAIZ / "interfaz" / "chat", Path(tmp) / "interfaz" / "chat")
+    # v1.1: resumen en lenguaje sencillo (motor y compatibilidad)
+    shutil.copytree(RAIZ / "interfaz" / "explicaciones", Path(tmp) / "interfaz" / "explicaciones")
     # v0.8: las fichas de Brayan y la compatibilidad de Yair también forman parte del prototipo
     shutil.copytree(RAIZ / "interfaz" / "prototipo" / "fichas", Path(tmp) / "interfaz" / "prototipo" / "fichas")
     shutil.copy(RAIZ / "interfaz" / "prototipo" / "compatibilidad.js", Path(tmp) / "interfaz" / "prototipo")

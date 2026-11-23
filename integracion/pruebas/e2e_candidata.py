@@ -137,7 +137,8 @@ def main():
                 for i, v in enumerate(["26", "8.4", "35", "0.6", "0.1", ""]): pg.fill(f"#p{i}", v)
                 pg.click("#evaluar"); pg.wait_for_timeout(1300)
                 t = pg.inner_text("#agua")
-                comprobar("R4" in t and "No diagnostica" in t, f"{P} motor: anomalías + datos faltantes (R4) con aviso de límites")
+                comprobar(pg.get_attribute(".airi-a", "data-clasificacion") == "R4" and "No diagnostica" in t and "¿Qué puedo hacer ahora?" in t,
+                          f"{P} motor: anomalías + datos faltantes (R4) con resumen, «¿Qué puedo hacer ahora?» y aviso de límites")
                 revisar("#agua", "parámetros del agua"); foto(pg, "03_motor_resultado", vista, tema, "pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos", completa=True)
 
                 # ── Fichas (Brayan) ──
@@ -200,7 +201,9 @@ def main():
                 comprobar(pg.locator("#compat-especies-seleccionadas [data-quitar]").count() == 2, f"{P} compatibilidad: quitar una especie")
                 pg.click("#compat-comparar"); pg.wait_for_timeout(700)
                 t = pg.inner_text("#compat-resultado")
-                comprobar("Incompatible" in t and "invertebrados" in t, f"{P} compatibilidad: tiburón bambú + estrella Linckia → incompatible con motivo y fuente", t[:160])
+                x = pg.inner_text("#compat-resultado .airi-x")
+                comprobar(pg.inner_text("#compat-resultado .airi-x-estado") == "No compatibles" and "invertebrados" in x and "Fuentes:" in x,
+                          f"{P} compatibilidad: tiburón bambú + estrella Linckia → no compatibles, con motivo y fuente en el resumen", x[:160])
                 revisar("#compatibilidad", "compatibilidad"); foto(pg, "09_compat_incompatible", vista, tema, "Tiburón bambú + Estrella Linckia azul", completa=True)
                 for q in [x["data-quitar"] for x in []]: pass
                 while pg.locator("#compat-especies-seleccionadas [data-quitar]").count():
@@ -210,7 +213,11 @@ def main():
                     pg.fill("#compat-buscar", q); pg.wait_for_timeout(200); pg.locator("#compat-sugerencias [data-especie]").first.click(); pg.wait_for_timeout(120)
                 pg.click("#compat-comparar"); pg.wait_for_timeout(900)
                 t = pg.inner_text("#compat-resultado")
-                comprobar("Evaluación frente al acuario" in t and "Precaución" in t, f"{P} compatibilidad: 6 especies + acuario de arrecife (resultado extenso)", t[:120])
+                pg.click("#compat-resultado .compat-detalles > summary"); pg.wait_for_timeout(200)
+                t = pg.inner_text("#compat-resultado")
+                comprobar(pg.locator("#compat-resultado .compat-comparacion").count() == 21 and "en el acuario" in t and
+                          pg.inner_text("#compat-resultado .airi-x-estado") in ("Precaución: revisar convivencia", "No compatibles"),
+                          f"{P} compatibilidad: 6 especies + acuario (15 pares y 6 frente al acuario, plegados en «Detalles»)", t[:120])
                 comprobar("contradictoria" in t.lower() or "contradicción" in t.lower(), f"{P} compatibilidad: muestra la contradicción del cirujano polvo azul")
                 comprobar("Compatible (orientativo)" not in t.split("Resultado general")[0] if "Resultado general" in t else True, f"{P} compatibilidad: sin «compatible» global sin evidencia")
                 revisar("#compatibilidad", "compatibilidad extensa")
@@ -218,7 +225,8 @@ def main():
                 pg.locator("#compat-resultado").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
                 foto(pg, "10_compat_resultado_extenso", vista, tema, f"6 especies, acuario de arrecife 300 L; página de {alto} px de alto")
                 pg.select_option("#compat-ejemplo", index=1); pg.wait_for_timeout(500)
-                comprobar("Especies evaluadas" in pg.inner_text("#compat-resultado"), f"{P} compatibilidad: ejemplo de demostración local")
+                comprobar("Demostración ficticia" in pg.inner_text("#compat-resultado") and pg.locator("#compat-resultado .airi-x").count() == 1,
+                          f"{P} compatibilidad: ejemplo de demostración local, rotulado como ficticio")
                 # Error de carga simulado: falta el paquete de ejemplos → mensaje claro y el resto sigue funcionando
                 pg.evaluate("delete window.AIRICompatEjemplos"); pg.select_option("#compat-ejemplo", index=2); pg.wait_for_timeout(500)
                 t = pg.inner_text("#compat-resultado")
