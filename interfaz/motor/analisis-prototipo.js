@@ -10,7 +10,6 @@
   var Motor = window.AIRIMotor;
   if (!Motor || !document.body) return;
 
-  var M = window.AIRIMascota, Ayuda = window.AIRIAyuda;
   var FUENTES = (Motor.datos.fuentes && Motor.datos.fuentes.fuentes) || {};
   var PROTOTIPO = [   // mismo orden y unidades que los campos #p0…#p5 del prototipo
     ["temperatura", "Temperatura", "°C"], ["ph", "pH", "pH"], ["salinidad", "Salinidad", "ppt"],
@@ -265,34 +264,7 @@
   }
   if (limpiar) limpiar.addEventListener("click", function () { api.ultimo = null; });
 
-  // ── Textos de la mascota y la ayuda que v0.4 vuelve inexactos ─────────────
-  // Solo se actualizan si el motor está cargado; sin motor siguen los de v0.3.
-  if (M && M.MENSAJES_PESTANA) {
-    M.MENSAJES_PESTANA.inicio.texto = "¡Hola! Soy AIRI, el agente de este acuario marino. En esta versión de prueba comparo " +
-      "tus mediciones con referencias documentadas y te explico lo que encuentro; no observo un acuario real ni hago diagnósticos.";
-    M.MENSAJES_PESTANA.agua.texto = "Escribe las mediciones y pulsa «Validar entradas». Reviso el formato y comparo el pH, " +
-      "el amoníaco total y los nitritos con referencias documentadas; temperatura, salinidad y nitratos aún no tienen una " +
-      "referencia verificada.";
-    if (M.MENSAJE_ANALISIS) M.MENSAJE_ANALISIS.texto = "Revisando el formato y las referencias documentadas…";
-  }
-  if (Ayuda && Ayuda.RESPUESTAS) {
-    var R = Ayuda.RESPUESTAS;
-    if (R.proyecto) R.proyecto.texto = "Soy AIRI, el Agente Inteligente para la Supervisión y Gestión de un Acuario Marino. " +
-      "En esta versión de prueba te guío por la interfaz, reviso que las mediciones estén completas y tengan formato válido, " +
-      "y comparo el pH, el amoníaco total y los nitritos con referencias veterinarias documentadas. Temperatura, salinidad y " +
-      "nitratos todavía no tienen una referencia verificada, así que no los evalúo. No diagnostico enfermedades, no garantizo " +
-      "que el agua sea segura, no evalúo compatibilidad entre especies y no identifico peces por fotografía. Las decisiones " +
-      "sobre el acuario siempre las toma una persona.";
-    if (R.agua) R.agua.texto = "En Parámetros del agua escribe seis valores: temperatura en °C, pH, salinidad en ppt, " +
-      "amoníaco total en mg/L, nitritos en mg/L y nitratos en mg/L. Indica si los datos son manuales o simulados y pulsa " +
-      "«Validar entradas». Primero reviso si falta algún dato o si hay valores inválidos; después comparo el pH, el amoníaco " +
-      "total y los nitritos con las referencias del Manual Veterinario MSD y te muestro el resultado con sus fuentes. " +
-      "Temperatura, salinidad y nitratos aparecen «sin referencia»: no los evalúo hasta que haya una referencia verificada. " +
-      "Que un valor esté dentro de la referencia no garantiza que el agua sea adecuada.";
-    if (R.futuro) R.futuro.texto = "Ya funcionan la navegación, la validación de las mediciones, la comparación del pH, el " +
-      "amoníaco total y los nitritos con referencias documentadas, el buscador de fichas, esta mascota y su voz. Están " +
-      "planeadas, pero todavía no disponibles: referencias verificadas para temperatura, salinidad y nitratos, la evaluación " +
-      "de compatibilidad entre especies, la identificación probable de peces por fotografía con tu permiso y confirmación " +
-      "humana, y una posible aplicación móvil.";
-  }
+  // Candidata v2: aquí se SOBRESCRIBÍAN en tiempo de ejecución los textos de la mascota y de la ayuda (v0.4). Esa
+  // segunda lista quedó desactualizada («no evalúo compatibilidad entre especies»). Ahora todos esos textos salen de
+  // AIRICapacidades (interfaz/explicaciones/airi-capacidades.js) y este módulo ya no los toca.
 })();

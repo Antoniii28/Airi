@@ -31,25 +31,24 @@
   };
 
   // ── Mensajes ──────────────────────────────────────────────────────────────
+  // Lo que AIRI puede hacer sale de AIRICapacidades. Sin ese módulo no se afirma ninguna capacidad: solo se orienta.
+  function textoCapacidad(id) {
+    var cap = raiz.AIRICapacidades;
+    if (!cap && typeof require === "function") { try { cap = require("../explicaciones/airi-capacidades.js"); } catch (e) { cap = null; } }
+    return cap && cap.TEXTOS[id] ? cap.TEXTOS[id]() : "Usa el menú para ir a cada sección; cada una explica qué hace y qué no.";
+  }
   var MENSAJES_PESTANA = {
-    inicio: { estado: "bienvenida", tipo: "informativo",
-      texto: "¡Hola! Soy AIRI, el agente de este acuario marino. Esta versión de prueba te guía por la " +
-             "interfaz; todavía no analizo el agua ni observo un acuario real." },
-    agua: { estado: "espera", tipo: "informativo",
-      texto: "Escribe las mediciones y pulsa «Validar entradas». Reviso que cada dato exista y tenga " +
-             "un formato válido; aún no evalúo si los valores son adecuados." },
-    especies: { estado: "espera", tipo: "informativo",
-      texto: "Busca por nombre común o científico. Las fichas son preliminares: no indican " +
-             "compatibilidad ni recomiendan introducir peces." },
+    // Candidata v2: inicio, agua y especies se generan con AIRICapacidades (fuente única; véase textoCapacidad).
+    inicio: { estado: "bienvenida", tipo: "informativo", texto: textoCapacidad("pestanaInicio") },
+    agua: { estado: "espera", tipo: "informativo", texto: textoCapacidad("pestanaAgua") },
+    especies: { estado: "espera", tipo: "informativo", texto: textoCapacidad("pestanaEspecies") },
     // v1.2 (candidata v2): Compatibilidad tenía el saludo de Inicio por falta de mensaje propio.
-    compatibilidad: { estado: "ayuda", tipo: "informativo",
-      texto: "Aquí puedes comparar especies marinas y revisar posibles riesgos de convivencia. Elige un escenario, " +
-             "busca las especies y pulsa «Comparar selección». Te resumo el resultado; el detalle queda en la página." },
+    compatibilidad: { estado: "ayuda", tipo: "informativo", texto: textoCapacidad("pestanaCompatibilidad") },
     futuro: { estado: "espera", tipo: "informativo",
       texto: "Estas funciones están planeadas para próximas versiones y todavía no están disponibles." }
   };
   var MENSAJE_ANALISIS = { estado: "analisis", tipo: "demostrativo",
-    texto: "Revisando el formato de las entradas…" };
+    texto: "Revisando el formato y las referencias documentadas…" };
   var MENSAJE_LIMPIO = { estado: "espera", tipo: "informativo",
     texto: "Formulario limpio. Cuando quieras, escribe nuevas mediciones." };
 
@@ -79,7 +78,7 @@
     if (validos.length) {
       return { estado: "espera", tipo: "implementado",
         texto: plural(validos.length, "El dato tiene", "Los " + validos.length + " datos tienen") +
-               " un formato válido. Como aún no hay referencias biológicas verificadas, no evalúo si los valores son adecuados." };
+               " un formato válido." };   // el análisis con referencias lo comunica el motor (analisis-prototipo.js)
     }
     return MENSAJE_LIMPIO;
   }
@@ -323,15 +322,20 @@
     var temporizadorGlobo = null;
     // «auto»: apertura que no pidió la persona (mensaje nuevo, cambio de sección). Si incluso compacto el globo
     // taparía controles, no se abre: AIRI muestra un indicador de mensaje pendiente y el texto llega por aria-live.
-    var etiquetaAvatar = avatar.getAttribute("aria-label");
+    // La etiqueta vigente se guarda al marcar (otros módulos, como interaccion.js, la cambian después de iniciar).
+    var etiquetaAvatar = null;
     function marcarPendiente(si) {
+      var ya = avatar.classList.contains("airi-m-pendiente");
+      if (si && !ya) { etiquetaAvatar = avatar.getAttribute("aria-label"); avatar.setAttribute("aria-label", "AIRI tiene un mensaje nuevo. Pulsa para leerlo"); }
+      if (!si && ya && etiquetaAvatar !== null) avatar.setAttribute("aria-label", etiquetaAvatar);
       avatar.classList.toggle("airi-m-pendiente", si);
-      avatar.setAttribute("aria-label", si ? "AIRI tiene un mensaje nuevo. Pulsa para leerlo" : etiquetaAvatar);
     }
     function abrirGlobo(abrir, auto) {
       globoFlotante.hidden = !abrir;
       avatar.setAttribute("aria-expanded", String(abrir));
       if (abrir) {
+        // Lo que pide la persona (menú, «Mostrar AIRI», tocar a AIRI) se muestra completo; lo automático, sin tapar controles.
+        if (!auto) expandidoAMano = true;
         ajustarCompacto();
         if (auto && globoFlotante.classList.contains("airi-m-compacto") && tapaControles()) {
           globoFlotante.hidden = true; avatar.setAttribute("aria-expanded", "false"); marcarPendiente(true);

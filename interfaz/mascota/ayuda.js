@@ -1,5 +1,6 @@
-/* ═══ AIRI · Ayuda contextual v0.2 ══════════════════════════════════════════
-   Textos PREDEFINIDOS y verificados contra lo que el prototipo hace realmente.
+/* ═══ AIRI · Ayuda contextual v0.2 (textos de la candidata v2) ═════════════════
+   Textos PREDEFINIDOS. Desde la candidata v2 se generan con AIRICapacidades
+   (interfaz/explicaciones/airi-capacidades.js), la única lista de lo que AIRI hace.
    No se generan con IA. Expone window.AIRIAyuda (o module.exports en Node).
 
    Fuentes de verificación:
@@ -10,50 +11,33 @@
      futuras (compatibilidad, fotografías, aplicación móvil, motor de reglas).
 */
 (function (raiz, fabrica) {
-  var api = fabrica();
+  // Candidata v2: los textos salen de AIRICapacidades (fuente única). En Node se carga con require.
+  var cap = raiz.AIRICapacidades || null;
+  if (!cap && typeof require === "function") { try { cap = require("../explicaciones/airi-capacidades.js"); } catch (e) { cap = null; } }
+  var api = fabrica(cap);
   if (typeof module === "object" && module.exports) { module.exports = api; }
   else { raiz.AIRIAyuda = api; }
-})(typeof window !== "undefined" ? window : globalThis, function () {
+})(typeof window !== "undefined" ? window : globalThis, function (cap) {
   "use strict";
 
-  var RESPUESTAS = {
-    proyecto: {
-      estado: "espera", tipo: "informativo",
-      texto: "Soy AIRI, el Agente Inteligente para la Supervisión y Gestión de un Acuario Marino. En esta " +
-        "versión de prueba te guío por la interfaz: reviso que las mediciones del formulario estén completas y " +
-        "tengan formato numérico, te muestro las fichas preliminares de especies y te cuento qué funciones " +
-        "están planeadas. Todavía no analizo el agua, no evalúo compatibilidad entre especies y no identifico " +
-        "peces por fotografía. Las decisiones sobre el acuario siempre las toma una persona."
-    },
-    agua: {
-      estado: "espera", tipo: "informativo",
-      texto: "En Parámetros del agua escribe seis valores: temperatura en °C, pH, salinidad en ppt, amoníaco " +
-        "total en mg/L, nitritos en mg/L y nitratos en mg/L. Indica si los datos son manuales o simulados y " +
-        "pulsa «Validar entradas». Reviso si falta algún dato y si cada valor es un número válido; los valores " +
-        "negativos y un pH mayor que 14 se marcan como inválidos. Como todavía no hay rangos biológicos " +
-        "verificados con fuentes, no indico si un valor es adecuado o peligroso."
-    },
-    especies: {
-      estado: "espera", tipo: "informativo",
-      texto: "En Fichas de especies hay seis fichas preliminares. Escribe en el buscador un nombre común, como " +
-        "«payaso», o un nombre científico, como «Amphiprion», y la lista se filtra mientras escribes. Las fichas " +
-        "todavía no tienen datos biológicos verificados: no determinan compatibilidad entre especies ni " +
-        "recomiendan introducir peces."
-    },
-    futuro: {
-      estado: "espera", tipo: "informativo",
-      texto: "Ya funcionan la navegación, la validación del formato de las mediciones, el buscador de fichas, " +
-        "esta mascota y su voz. Están planeadas, pero todavía no disponibles: un motor de reglas que evalúe el " +
-        "agua con referencias con fuente, la evaluación de compatibilidad entre especies, la identificación " +
-        "probable de peces por fotografía con tu permiso y confirmación humana, y una posible aplicación móvil."
-    }
-  };
+  // Sin el módulo de capacidades no se afirma ninguna función: solo se orienta (no se mantiene una segunda lista).
+  var SIN_CAPACIDADES = "Usa el menú para ir a cada sección; cada una explica qué hace y qué no. Las decisiones sobre el acuario siempre las toma una persona.";
+  function t(id) { return cap && cap.TEXTOS[id] ? cap.TEXTOS[id]() : SIN_CAPACIDADES; }
+  function respuestaDe(id) { return { estado: id === "compatibilidad" ? "ayuda" : "espera", tipo: "informativo", texto: t(id) }; }
+
+  // Se recalculan al pedirlas (el número de fichas depende del catálogo cargado).
+  var IDS = ["proyecto", "agua", "especies", "compatibilidad", "futuro"];
+  var RESPUESTAS = {};
+  IDS.forEach(function (id) {
+    Object.defineProperty(RESPUESTAS, id, { enumerable: true, get: function () { return respuestaDe(id); } });
+  });
 
   // Menú de acciones. «pestana» marca la opción recomendada en cada pantalla.
   var ACCIONES = [
     { id: "proyecto", texto: "¿Qué puedes hacer?", pestana: "inicio" },
     { id: "agua", texto: "Ayúdame con los parámetros del agua", pestana: "agua" },
     { id: "especies", texto: "Explícame las fichas de especies", pestana: "especies" },
+    { id: "compatibilidad", texto: "Explícame la compatibilidad", pestana: "compatibilidad" },   // candidata v2
     { id: "futuro", texto: "¿Qué funciones llegarán después?", pestana: "futuro" },
     { id: "repetir", texto: "Repetir mensaje" },
     { id: "silenciar", texto: "Silenciar AIRI" },

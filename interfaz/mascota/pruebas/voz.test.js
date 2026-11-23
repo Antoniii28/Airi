@@ -134,41 +134,52 @@ test("almacenamiento bloqueado no impide usar la voz", () => {
 });
 
 // ── Ayuda ───────────────────────────────────────────────────────────────────
-test("el menú tiene las seis acciones de v0.2 y «Ajustes de voz» (v0.3)", () => {
+// Candidata v2: las respuestas se generan con AIRICapacidades. Las pruebas de v0.2–v0.4 fijaban textos que ya eran falsos
+// («no evalúo compatibilidad», «no indico si un valor es adecuado», «seis fichas»); ahora exigen la verdad actual.
+test("el menú tiene las acciones de v0.2, «Explícame la compatibilidad» (v2) y «Ajustes de voz» (v0.3)", () => {
   assert.deepEqual(A.ACCIONES.map((a) => a.texto), ["¿Qué puedes hacer?", "Ayúdame con los parámetros del agua",
-    "Explícame las fichas de especies", "¿Qué funciones llegarán después?", "Repetir mensaje", "Silenciar AIRI",
-    "Ajustes de voz"]);
+    "Explícame las fichas de especies", "Explícame la compatibilidad", "¿Qué funciones llegarán después?",
+    "Repetir mensaje", "Silenciar AIRI", "Ajustes de voz"]);
 });
 
 test("la acción de la pestaña actual va primero y marcada como recomendada", () => {
-  for (const [pestana, id] of [["inicio", "proyecto"], ["agua", "agua"], ["especies", "especies"], ["futuro", "futuro"]]) {
+  for (const [pestana, id] of [["inicio", "proyecto"], ["agua", "agua"], ["especies", "especies"],
+    ["compatibilidad", "compatibilidad"], ["futuro", "futuro"]]) {
     const l = A.accionesPara(pestana);
     assert.equal(l[0].id, id); assert.equal(l[0].recomendada, true);
-    assert.equal(l.length, 7); assert.equal(l.filter((a) => a.recomendada).length, 1);
+    assert.equal(l.length, 8); assert.equal(l.filter((a) => a.recomendada).length, 1);
   }
 });
 
-test("ayuda del agua: seis parámetros con sus unidades y límites de la validación", () => {
+test("ayuda del agua: seis parámetros con sus unidades, qué compara el motor y qué queda sin referencia", () => {
   const t = A.respuesta("agua").texto;
   for (const p of ["temperatura en °C", "pH", "salinidad en ppt", "amoníaco total en mg/L", "nitritos en mg/L", "nitratos en mg/L"]) {
     assert.ok(t.includes(p), p);
   }
-  assert.match(t, /no indico si un valor es adecuado/);
+  assert.match(t, /comparo el pH, el amoníaco total y los nitritos con referencias/);
+  assert.match(t, /temperatura, la salinidad y los nitratos aparecen «sin referencia»/);
+  assert.match(t, /no garantiza que el agua sea adecuada/);
 });
 
-test("ayuda de fichas y futuro: advierte sin compatibilidad y separa implementado de planeado", () => {
-  assert.match(A.respuesta("especies").texto, /no determinan compatibilidad/);
+test("ayuda de fichas, compatibilidad y futuro: dice lo que hay y separa lo disponible de lo previsto", () => {
+  assert.match(A.respuesta("especies").texto, /no recomiendan introducir animales/);
+  assert.match(A.respuesta("especies").texto, /usa Compatibilidad/);
+  const c = A.respuesta("compatibilidad").texto;
+  assert.match(c, /comparo de 2 a 6 especies/); assert.match(c, /la salinidad todavía no se compara/);
+  assert.match(c, /no calculo si los animales caben/); assert.match(c, /nunca garantiza la convivencia/);
   const f = A.respuesta("futuro").texto;
-  assert.match(f, /Ya funcionan/); assert.match(f, /planeadas, pero todavía no disponibles/);
+  assert.match(f, /^Ya puedo/); assert.match(f, /compatibilidad entre especies/);
+  assert.match(f, /previstas, pero todavía no disponibles: identificar peces por fotografía/);
 });
 
-test("ninguna respuesta afirma analizar el agua ni identificar peces por fotografía", () => {
+test("ninguna respuesta niega una función disponible ni afirma una que no existe", () => {
   const textos = [...Object.values(A.RESPUESTAS), ...Object.values(A.MENSAJES_VOZ)].map((r) => r.texto);
   for (const t of textos) {
-    for (const m of t.matchAll(/(analizo el agua|identifico peces|evalúo compatibilidad)/g)) {
-      const antes = t.slice(Math.max(0, m.index - 15), m.index);
-      assert.match(antes, /\bno\s*$/, `afirmación sin negar: «${antes}${m[0]}»`);
+    assert.doesNotMatch(t, /no (evalúo|analizo|comparo) (la )?compatibilidad|no analizo el agua|seis fichas/i, t);
+    for (const m of t.matchAll(/identifico peces/g)) {
+      assert.match(t.slice(Math.max(0, m.index - 15), m.index), /\bno\s*$/, "afirma identificar peces");
     }
-    assert.doesNotMatch(t, /\b(es seguro|está sano|son compatibles)\b/i);
+    assert.doesNotMatch(t, /\b(es seguro|está sano)\b/i);
+    assert.doesNotMatch(t.replace(/\bsi son compatibles/g, ""), /\bson compatibles\b/i, "afirma compatibilidad");
   }
 });

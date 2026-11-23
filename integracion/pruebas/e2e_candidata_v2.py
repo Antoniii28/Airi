@@ -273,6 +273,24 @@ def main():
                           f"{P} B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)")
                 pg.evaluate("window.airiMascota.fijarAvisos(true)")
 
+            # ── Coherencia de capacidades: el menú de AIRI en la página real (no solo en Node) ──────────
+            if completa or vista == "movil":
+                ir("compatibilidad")
+                pg.click(".airi-m-avatar", force=True); pg.wait_for_timeout(250)
+                primera = pg.locator("#airi-m-menu-flotante [data-accion]").first
+                comprobar(primera.get_attribute("data-accion") == "compatibilidad",
+                          f"{P} capacidades: en Compatibilidad la ayuda recomendada es «Explícame la compatibilidad»")
+                pg.click('#airi-m-menu-flotante [data-accion="proyecto"]'); pg.wait_for_timeout(250)
+                t = pg.evaluate(MASCOTA)["texto"]
+                esperado = pg.evaluate("AIRIAyuda.respuesta('proyecto').texto")
+                comprobar(t == esperado and "compatibilidad entre especies" in t and "no evalúo compatibilidad" not in t
+                          and re.search(r"\d+ fichas", t),
+                          f"{P} capacidades: «¿Qué puedes hacer?» incluye la compatibilidad y el número real de fichas", t)
+                comprobar(pg.evaluate(MASCOTA)["abierto"] and not pg.evaluate(MASCOTA)["compacto"],
+                          f"{P} capacidades: la respuesta pedida se muestra completa")
+                if completa: pg.screenshot(path=str(ev / f"que_puedes_hacer_{vista}_{tema}.jpg"), type="jpeg", quality=62)
+                pg.click(".airi-m-cerrar-globo"); pg.wait_for_timeout(150)
+
             # ── B4: la foto del tiburón bambú ya no se presenta como imagen de IA y muestra su crédito ──
             if completa:
                 ir("especies"); pg.fill("#buscar", "Chiloscyllium"); pg.wait_for_timeout(500)

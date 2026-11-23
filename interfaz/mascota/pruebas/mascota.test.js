@@ -47,7 +47,9 @@ test("todos válidos → no declara normalidad ni seguridad", () => {
   assert.equal(r.estado, "espera");
   assert.equal(r.tipo, "implementado");
   assert.match(r.texto, /formato válido/);
-  assert.match(r.texto, /no evalúo/);
+  // Candidata v2: ya no dice «no evalúo» (el motor SÍ compara pH, amoníaco y nitritos y lo comunica él mismo).
+  // Lo que se exige es que la validación de formato no afirme nada sobre la calidad del agua.
+  assert.doesNotMatch(r.texto, /normal|adecuad|segur|sano|saludable|en rango|bien\b/i);
 });
 
 test("ningún mensaje inventa diagnósticos (normal, saludable, seguro, compatible afirmados)", () => {

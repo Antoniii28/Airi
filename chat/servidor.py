@@ -71,7 +71,8 @@ SISTEMA = (
     "o tratamientos, recomienda consultar a un veterinario o a una persona experta en acuarios marinos.\n"
     "- No ordenes ni ejecutes acciones físicas sobre el acuario.\n"
     "- Las evaluaciones de los parámetros del agua corresponden exclusivamente al motor de reglas de AIRI v0.4 "
-    "(pestaña «Parámetros del agua»): no afirmes haberlas calculado ni propongas otros umbrales como si fueran de AIRI."
+    "(pestaña «Parámetros del agua»): no afirmes haberlas calculado ni propongas otros umbrales como si fueran de AIRI.\n"
+    "- La compatibilidad entre especies la evalúa exclusivamente el módulo de compatibilidad de AIRI (pestaña «Compatibilidad»), con las fichas y sus fuentes: no afirmes que unas especies son compatibles según AIRI; si te lo preguntan, da solo orientación general y sugiere usar esa pestaña."
 )
 
 

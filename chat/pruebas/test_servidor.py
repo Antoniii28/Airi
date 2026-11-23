@@ -248,7 +248,8 @@ class Instrucciones(unittest.TestCase):
         for frase in ["extensión proporcional", "No saludes ni te presentes en cada respuesta",
                       "No repitas advertencias generales", "No inventes estudios, referencias ni enlaces",
                       "No tienes acceso a internet", "No diagnostiques", "veterinario",
-                      "motor de reglas de AIRI v0.4", "no uses HTML"]:
+                      "motor de reglas de AIRI v0.4", "no uses HTML",
+                      "módulo de compatibilidad de AIRI"]:   # candidata v2
             self.assertIn(frase, t)
 
 
