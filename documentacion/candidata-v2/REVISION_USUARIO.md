@@ -26,5 +26,6 @@ Marca cada punto como ✅ / ❌ y anota lo que no te convenza.
 | 16 | Móvil | Herramientas de desarrollo del navegador → 390 px (el servidor solo escucha en 127.0.0.1) | Sin desplazamiento horizontal |
 | 17 | Ayuda rápida | «¿Es tu primera vez? Ayuda rápida» | Cerrada por defecto; explica cada concepto en una línea |
 | 18 | Ficha del tiburón bambú | Especies → «Chiloscyllium» | «Foto: Steve Childs … CC BY 2.0» en lugar de «generada con IA» |
+| 19 | «¿Qué puedes hacer?» | Toca a AIRI → «¿Qué puedes hacer?»; en Compatibilidad, «Explícame la compatibilidad» | Menciona la compatibilidad y el número real de fichas; se muestra completa |
 
 Las capturas de referencia están en `evidencias/` (los nombres indican caso, vista y tema).

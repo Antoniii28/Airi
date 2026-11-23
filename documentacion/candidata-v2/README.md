@@ -28,7 +28,8 @@
 | `COMPATIBILIDAD_CIENTIFICA.md` | Criterios, fuentes, citas literales, efecto en los 3081 pares y contradicción |
 | `PRUEBAS.md` | Resultados de todas las suites y de la batería E2E |
 | `PENDIENTES.md` | Decisiones bloqueadas para ti y trabajo pendiente |
-| `REVISION_USUARIO.md` | Guía de revisión personal en 18 puntos |
+| `REVISION_USUARIO.md` | Guía de revisión personal en 19 puntos |
+| `CAPACIDADES_Y_DIAGNOSTICO.md` | Coherencia de los mensajes sobre capacidades (implementada) y propuesta de diagnóstico integral (pendiente de autorización) |
 | `evidencias/` | Capturas JPEG de la E2E v2 y `resultados_e2e_v2.json` |
 
 ## Vista previa local

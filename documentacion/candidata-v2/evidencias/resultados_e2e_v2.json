@@ -1,5 +1,5 @@
 {
- "total": 347,
+ "total": 356,
  "fallos": 0,
  "resultados": [
   {
@@ -355,6 +355,21 @@
   {
    "ok": true,
    "prueba": "[escritorio · claro] B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] capacidades: en Compatibilidad la ayuda recomendada es «Explícame la compatibilidad»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] capacidades: «¿Qué puedes hacer?» incluye la compatibilidad y el número real de fichas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] capacidades: la respuesta pedida se muestra completa",
    "detalle": ""
   },
   {
@@ -1374,6 +1389,21 @@
   },
   {
    "ok": true,
+   "prueba": "[movil · claro] capacidades: en Compatibilidad la ayuda recomendada es «Explícame la compatibilidad»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] capacidades: «¿Qué puedes hacer?» incluye la compatibilidad y el número real de fichas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] capacidades: la respuesta pedida se muestra completa",
+   "detalle": ""
+  },
+  {
+   "ok": true,
    "prueba": "[movil · claro] M3: «Volver arriba» visible, con nombre claro y sin solaparse con AIRI",
    "detalle": ""
   },
@@ -1715,6 +1745,21 @@
   {
    "ok": true,
    "prueba": "[movil · oscuro] B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] capacidades: en Compatibilidad la ayuda recomendada es «Explícame la compatibilidad»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] capacidades: «¿Qué puedes hacer?» incluye la compatibilidad y el número real de fichas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] capacidades: la respuesta pedida se muestra completa",
    "detalle": ""
   },
   {

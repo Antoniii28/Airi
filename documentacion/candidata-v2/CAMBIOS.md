@@ -79,6 +79,23 @@ en el CSS de José, no en su bloque.
 - `interfaz/mascota/pruebas/mascota.test.js`: 5 pestañas en lugar de 4.
 - `compatibilidad/pruebas/compatibilidad.test.js`: el par «sin evidencia» ahora tiene evidencia (véase Yair).
 
+## Segunda revisión: coherencia de mensajes sobre capacidades
+
+Véase `CAPACIDADES_Y_DIAGNOSTICO.md`, parte 1.
+
+- **José**: `interfaz/explicaciones/airi-capacidades.js` (nuevo, la única lista de capacidades); `ayuda.js` y
+  `mascota.js` generan sus textos a partir de ella; nueva acción «Explícame la compatibilidad». Se eliminó la
+  sobrescritura de textos de `analisis-prototipo.js`. Lo que pide la persona se muestra completo. Se corrigió la
+  etiqueta del avatar al quitar el aviso pendiente.
+- **Paola** (adaptación): `index.html` carga `airi-capacidades.js` y la tarjeta «Especies» de Inicio deja de decir
+  «Seis fichas iniciales».
+- **Chat** (`chat/servidor.py` y `publico/gemini.js`, idénticos): una frase nueva que delega la compatibilidad en el
+  módulo de AIRI, igual que el agua en el motor. Afecta a lo que respondería el piloto **si se desplegara**; no se
+  ha desplegado nada.
+- **Pruebas**: `integracion/pruebas/capacidades.test.js` (nueva, 7). En `voz.test.js` y `mascota.test.js` se
+  sustituyeron las expectativas que exigían textos falsos («no evalúo…», «seis fichas»…) por la verdad actual, que
+  es más exigente. E2E v2: +9 comprobaciones del menú real.
+
 ## Sin cambios
 
 Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,

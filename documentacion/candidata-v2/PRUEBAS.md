@@ -10,11 +10,11 @@ estable (Playwright). `<ruta>` = `C:/Program Files/Google/Chrome/Application/chr
 | Motor (Python) | `python -m unittest discover -s motor/pruebas` | **84/84** |
 | Motor (Node, paridad) | `node --test interfaz/motor/pruebas/motor.test.js` | **11/11** |
 | Chat (Node) | `node --test interfaz/chat/pruebas/habla.test.js interfaz/chat/pruebas/markdown.test.js` | **16/16** |
-| Mascota (Node) | `node --test interfaz/mascota/pruebas/*.test.js` | **42/42** |
+| Mascota (Node) | `node --test interfaz/mascota/pruebas/*.test.js` | **42/42** (expectativas de capacidades actualizadas) |
 | Compatibilidad de Yair | `node --test compatibilidad/pruebas/compatibilidad.test.js` | **26/26** |
 | Ejemplos al día | `node compatibilidad/herramientas/generar_ejemplos.js --comprobar` | correcto |
 | Fichas de Brayan al día | `python especies/herramientas/generar_fichas.py --comprobar` | **79 validadas** |
-| Integración + explicaciones | `node --test integracion/pruebas/integracion.test.js integracion/pruebas/explicaciones.test.js` | **22/22** (antes 20) |
+| Integración + explicaciones + capacidades | `node --test integracion/pruebas/integracion.test.js integracion/pruebas/explicaciones.test.js integracion/pruebas/capacidades.test.js` | **29/29** (antes 20) |
 | Worker del piloto | `cd publico && node --test` | **57/57** |
 | Servidor y control de uso | `python -m unittest discover -s tests` | **8/8** |
 | Servidor del chat | `python -m unittest discover -s chat/pruebas` | **32/32** (antes 29); 31/31 en 5 repeticiones seguidas antes de añadir la prueba nº 32 |
@@ -23,7 +23,7 @@ estable (Playwright). `<ruta>` = `C:/Program Files/Google/Chrome/Application/chr
 
 | Prueba | Comando | Resultado final |
 |---|---|---|
-| **Uso real de la v2 (nueva)** | `python integracion/pruebas/e2e_candidata_v2.py --chrome <ruta>` | **347/347** (5 vistas: escritorio claro y oscuro, tableta, móvil claro y oscuro) |
+| **Uso real de la v2 (nueva)** | `python integracion/pruebas/e2e_candidata_v2.py --chrome <ruta>` | **356/356** (5 vistas: escritorio claro y oscuro, tableta, móvil claro y oscuro) |
 | Uso real de la v1 | `python integracion/pruebas/e2e_candidata.py --chrome <ruta> --capturas <carpeta> --informe <archivo>` | **319/319** |
 | Explicaciones v1.1 | `python integracion/pruebas/e2e_explicaciones.py --chrome <ruta> --evidencias <carpeta>` | **255/255** |
 | Análisis del agua | `python interfaz/motor/pruebas/e2e_analisis.py --chrome <ruta>` | **60/60** en 6 de 7 ejecuciones (véase abajo) |
@@ -76,5 +76,20 @@ comportamiento intencionado y documentado (`CAMBIOS.md`), nunca para ocultar un 
 
 ## Evidencias
 
-`evidencias/`: 36 capturas JPEG (2,9 MB) y `resultados_e2e_v2.json` con las 347 comprobaciones. Los nombres siguen
+`evidencias/`: 37 capturas JPEG (3,0 MB) y `resultados_e2e_v2.json` con las 356 comprobaciones. Los nombres siguen
 el patrón `caso_vista_tema.jpg`.
+
+## Segunda revisión (coherencia de mensajes)
+
+Tras los cambios de capacidades se repitió todo:
+
+| Grupo | Resultado |
+|---|---|
+| Unitarias | Motor 84, Node 124 (incluye 7 de capacidades), fichas 79, `tests` 8, chat 32 y Worker 57 (incluye la paridad de las instrucciones) |
+| E2E | v2 356/356, candidata v1 319/319, explicaciones 255/255, análisis 60/60, mascota 76/76, piloto 37/37, chat 35/35, micrófono 41/41, pensando 17/17 y voz 24/24 |
+
+Dos defectos que encontraron las pruebas durante la revisión:
+
+- La respuesta pedida a «¿Qué puedes hacer?» salía compacta (E2E v2).
+- El saludo de Inicio había perdido la advertencia «no observo un acuario real ni hago diagnósticos»
+  (`e2e_analisis`). Se recuperó en el saludo; la prueba no se tocó.
