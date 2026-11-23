@@ -16,7 +16,7 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";   // candidata v2: mensajeMascota y mensajeMascotaError
   var AVISO = "Orientación basada en datos documentados y en tus mediciones. No es un diagnóstico ni garantiza la " +
     "convivencia o el bienestar de los organismos: la decisión la toma una persona.";
 
@@ -222,6 +222,47 @@
     return h.join("");
   }
 
+  // ── Mensaje breve para la mascota (v1.2) ─────────────────────────────────────────────────────────
+  // Se construye SOLO a partir de la explicación ya calculada (que a su vez sale del resultado real): nunca vuelve a
+  // evaluar. Anuncia lo importante en pocas palabras; la explicación completa queda en el panel.
+  var ESTADO_MASCOTA = { compatible: "resultado", precaucion: "precaucion", incompatible: "conflicto", sin_datos: "insuficiente" };
+  function mensajeMascota(x, opciones) {
+    opciones = opciones || {};
+    if (!x || x.tipo !== "compatibilidad") throw new TypeError("mensajeMascota espera una explicación de compatibilidad");
+    var demo = opciones.ficticio ? "Ejemplo de demostración: " : "";
+    var p = x.por_que.filter(function (m) { return m.efecto === x.estado; })[0] || x.por_que[0];
+    var aportables = x.falta.filter(function (f) { return f.aportable; }).length;
+    var texto;
+    if (x.estado === "compatible")
+      texto = "Encontré evidencia documentada de convivencia (" + (p ? p.titulo : "") + ") y ningún conflicto. Es orientativo, no una garantía: revisa las condiciones en el resultado.";
+    else if (x.estado === "incompatible")
+      texto = "Encontré un conflicto documentado (" + (p ? p.titulo : "") + "): según las fichas, no es recomendable. El motivo y las fuentes están en el resultado.";
+    else if (x.estado === "precaucion")
+      (function () {
+        var riesgos = x.por_que.filter(function (m) { return m.efecto === "precaucion"; });
+        // Nombres de los criterios, sin repetir (p. ej. «temperamento y territorialidad»).
+        var nombres = [];
+        riesgos.forEach(function (m) {
+          var t = m.criterio === "relacion" ? "advertencias de las fichas" : String(m.nombre || m.titulo || "").toLowerCase();
+          if (t && nombres.indexOf(t) < 0) nombres.push(t);
+        });
+        var lista = nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " y " + nombres[nombres.length - 1] : nombres[0];
+        texto = "Conviene revisar " + (riesgos.length === 1 ? "1 riesgo documentado" : riesgos.length + " riesgos documentados") +
+          (lista ? " (" + lista + ")" : "") +
+          ". En el resultado tienes qué puedes hacer ahora.";
+      })();
+    else
+      texto = "No hay información suficiente para saber si pueden convivir" + (aportables ? "; puedes completar " + aportables + " dato(s) del acuario" : "") +
+        ". Que no haya conflictos no significa que sean compatibles.";
+    if (x.contradiccion) texto = "Las fuentes no coinciden en algún punto. " + texto;
+    return { estado: ESTADO_MASCOTA[x.estado] || "espera", tipo: x.estado === "incompatible" || x.estado === "precaucion" ? "advertencia" : "informativo",
+      texto: demo + texto };
+  }
+  function mensajeMascotaError(mensaje) {
+    return { estado: "error", tipo: "error", texto: "No pude completar la comparación. " + String(mensaje || "Error desconocido").replace(/\.$/, "") +
+      ". El resto de AIRI sigue funcionando." };
+  }
+
   return { VERSION: VERSION, AVISO: AVISO, explicarCompatibilidad: explicarCompatibilidad, explicarAgua: explicarAgua,
-    renderResumen: renderResumen };
+    renderResumen: renderResumen, mensajeMascota: mensajeMascota, mensajeMascotaError: mensajeMascotaError };
 });

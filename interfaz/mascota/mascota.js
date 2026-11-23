@@ -17,10 +17,11 @@
 })(typeof window !== "undefined" ? window : globalThis, function (raiz) {
   "use strict";
 
-  var VERSION = "0.2.0";
+  var VERSION = "0.3.0";   // candidata v2: estados ayuda/resultado/precaucion/conflicto, globo compacto, avisos de sección
   // v0.6 E4: «pensando» = AIRI espera la respuesta de Gemini (animación tranquila, distinta de «analisis»,
   // que sigue siendo la pausa demostrativa del análisis del agua).
-  var ESTADOS = ["bienvenida", "espera", "analisis", "insuficiente", "error", "alerta", "pensando"];
+  // v1.2 (candidata v2): «ayuda», «resultado», «precaucion» y «conflicto» para interpretar resultados de compatibilidad.
+  var ESTADOS = ["bienvenida", "espera", "analisis", "insuficiente", "error", "alerta", "pensando", "ayuda", "resultado", "precaucion", "conflicto"];
   var ETIQUETAS = {
     informativo: "Información",
     implementado: "Resultado del formulario",
@@ -40,6 +41,10 @@
     especies: { estado: "espera", tipo: "informativo",
       texto: "Busca por nombre común o científico. Las fichas son preliminares: no indican " +
              "compatibilidad ni recomiendan introducir peces." },
+    // v1.2 (candidata v2): Compatibilidad tenía el saludo de Inicio por falta de mensaje propio.
+    compatibilidad: { estado: "ayuda", tipo: "informativo",
+      texto: "Aquí puedes comparar especies marinas y revisar posibles riesgos de convivencia. Elige un escenario, " +
+             "busca las especies y pulsa «Comparar selección». Te resumo el resultado; el detalle queda en la página." },
     futuro: { estado: "espera", tipo: "informativo",
       texto: "Estas funciones están planeadas para próximas versiones y todavía no están disponibles." }
   };
@@ -93,7 +98,7 @@
   }
 
   // ── Preferencias (ocultar / reducir animaciones) ──────────────────────────
-  var CLAVES = { oculta: "airi.mascota.oculta", reducida: "airi.mascota.reducida" };
+  var CLAVES = { oculta: "airi.mascota.oculta", reducida: "airi.mascota.reducida", avisos: "airi.mascota.avisos" };
   function crearPreferencias(almacen, sistemaReduce) {
     function leer(clave) {
       try { return almacen ? almacen.getItem(clave) : null; } catch (e) { return null; }
@@ -111,12 +116,16 @@
         if (v === "0") return false;
         return !!(sistemaReduce && sistemaReduce());
       },
-      fijarReducida: function (v) { guardar(CLAVES.reducida, v ? "1" : "0"); }
+      fijarReducida: function (v) { guardar(CLAVES.reducida, v ? "1" : "0"); },
+      /** v1.2: avisos al cambiar de sección (activados por defecto). Los resultados se anuncian siempre. */
+      avisos: function () { return leer(CLAVES.avisos) !== "0"; },
+      fijarAvisos: function (v) { guardar(CLAVES.avisos, v ? "1" : "0"); }
     };
   }
 
   // ── Movimiento de nado (función pura, probada con Node) ────────────────────
-  var VELOCIDAD = { bienvenida: 70, espera: 45, analisis: 0, insuficiente: 30, error: 20, alerta: 30, pensando: 12 };
+  var VELOCIDAD = { bienvenida: 70, espera: 45, analisis: 0, insuficiente: 30, error: 20, alerta: 30, pensando: 12,
+                    ayuda: 40, resultado: 35, precaucion: 30, conflicto: 25 };
   function pasoNado(s, dt, p) {
     var n = { x: s.x, dir: s.dir, giro: Math.max(0, (s.giro || 0) - dt), t: (s.t || 0) + dt };
     var vel = VELOCIDAD[p.estado] != null ? VELOCIDAD[p.estado] : 45;
@@ -188,7 +197,12 @@
     var ocultar = el("button", "airi-m-boton airi-m-btn-ocultar", { type: "button" });
     ocultar.textContent = "Ocultar mascota";
     ocultar.addEventListener("click", function () { ctl.oculta ? ctl.mostrar() : ctl.ocultar(); });
-    caja.appendChild(reducir); caja.appendChild(ocultar);
+    // v1.2: activar o desactivar los avisos automáticos al cambiar de sección (los resultados se anuncian siempre)
+    var avisos = el("button", "airi-m-boton airi-m-btn-avisos", { type: "button", "aria-pressed": "true" });
+    avisos.textContent = "Avisos de sección";
+    avisos.title = "Mensajes breves de AIRI al entrar en cada sección";
+    avisos.addEventListener("click", function () { ctl.fijarAvisos(!ctl.avisos); });
+    caja.appendChild(reducir); caja.appendChild(ocultar); caja.appendChild(avisos);
     return caja;
   }
 
@@ -201,8 +215,8 @@
     var prefs = opciones.preferencias || crearPreferencias(almacen, function () { return !!(sistema && sistema.matches); });
 
     var ctl = { version: VERSION, modo: opciones.modo || "pecera", estado: "espera",
-                oculta: prefs.oculta(), reducida: prefs.reducida(), mensaje: null };
-    var botonesReducir = [], botonesOcultar = [];
+                oculta: prefs.oculta(), reducida: prefs.reducida(), avisos: typeof prefs.avisos === "function" ? prefs.avisos() : true, mensaje: null };
+    var botonesReducir = [], botonesOcultar = [], botonesAvisos = [];
 
     // Región anunciada a lectores de pantalla (una sola para no repetir)
     var vivo = el("div", "airi-m-solo-lector", { role: "status", "aria-live": "polite" });
@@ -240,7 +254,7 @@
       var ctrlPecera = crearControles(ctl);
       pecera.appendChild(ctrlPecera);
       opciones.pecera.appendChild(pecera);
-      botonesReducir.push(ctrlPecera.children[0]); botonesOcultar.push(ctrlPecera.children[1]);
+      botonesReducir.push(ctrlPecera.children[0]); botonesOcultar.push(ctrlPecera.children[1]); botonesAvisos.push(ctrlPecera.children[2]);
     }
 
     // Asistente flotante
@@ -249,7 +263,7 @@
     globoFlotante.id = "airi-m-globo-flotante";
     var ctrlFlotante = crearControles(ctl);
     globoFlotante.appendChild(ctrlFlotante);
-    botonesReducir.push(ctrlFlotante.children[0]); botonesOcultar.push(ctrlFlotante.children[1]);
+    botonesReducir.push(ctrlFlotante.children[0]); botonesOcultar.push(ctrlFlotante.children[1]); botonesAvisos.push(ctrlFlotante.children[2]);
     var avatar = el("button", "airi-m-avatar", { type: "button", "aria-expanded": "true",
       "aria-controls": "airi-m-globo-flotante", "aria-label": "Mostrar u ocultar el mensaje de AIRI" });
     var pezFlotante = crearPez();
@@ -272,10 +286,59 @@
     mostrarBtn.addEventListener("click", function () { ctl.mostrar(); });
     document.body.appendChild(mostrarBtn);
 
+    // v1.2 (candidata v2): si el globo abierto tapa un control de la página (en celular, p. ej. el selector de
+    // escenario), se muestra COMPACTO (dos líneas + «Ver mensaje completo») y solo se expande si la persona lo pide.
+    // El texto completo sigue llegando a los lectores de pantalla por la región aria-live.
+    var verMas = el("button", "airi-m-ver-mas", { type: "button", "aria-expanded": "false" });
+    verMas.textContent = "Ver mensaje completo";
+    verMas.hidden = true;
+    globoFlotante.insertBefore(verMas, globoFlotante.querySelector(".airi-m-etiqueta"));
+    var expandidoAMano = false;
+    function tapaControles() {
+      var r = globoFlotante.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      var lista = document.querySelectorAll("main input, main select, main textarea, main button, main summary, main a");
+      for (var i = 0; i < lista.length; i++) {
+        var b = lista[i].getBoundingClientRect();
+        if (!b.width || !b.height || b.bottom < 0 || b.top > raiz.innerHeight) continue;
+        if (b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top) return true;
+      }
+      return false;
+    }
+    function ajustarCompacto() {
+      if (globoFlotante.hidden) return;
+      globoFlotante.classList.remove("airi-m-compacto");
+      var compacto = !expandidoAMano && !globoFlotante.classList.contains("airi-m-con-menu") && tapaControles();
+      globoFlotante.classList.toggle("airi-m-compacto", compacto);
+      verMas.hidden = !compacto;
+      verMas.setAttribute("aria-expanded", "false");
+    }
+    verMas.addEventListener("click", function () {
+      expandidoAMano = true; globoFlotante.classList.remove("airi-m-compacto");
+      verMas.hidden = true; verMas.setAttribute("aria-expanded", "true");
+      emitir("airi:mascota-globo-expandido", { modo: "flotante" });
+    });
+    raiz.addEventListener("resize", function () { ajustarCompacto(); }, { passive: true });
+
     var temporizadorGlobo = null;
-    function abrirGlobo(abrir) {
+    // «auto»: apertura que no pidió la persona (mensaje nuevo, cambio de sección). Si incluso compacto el globo
+    // taparía controles, no se abre: AIRI muestra un indicador de mensaje pendiente y el texto llega por aria-live.
+    var etiquetaAvatar = avatar.getAttribute("aria-label");
+    function marcarPendiente(si) {
+      avatar.classList.toggle("airi-m-pendiente", si);
+      avatar.setAttribute("aria-label", si ? "AIRI tiene un mensaje nuevo. Pulsa para leerlo" : etiquetaAvatar);
+    }
+    function abrirGlobo(abrir, auto) {
       globoFlotante.hidden = !abrir;
       avatar.setAttribute("aria-expanded", String(abrir));
+      if (abrir) {
+        ajustarCompacto();
+        if (auto && globoFlotante.classList.contains("airi-m-compacto") && tapaControles()) {
+          globoFlotante.hidden = true; avatar.setAttribute("aria-expanded", "false"); marcarPendiente(true);
+          clearTimeout(temporizadorGlobo); emitir("airi:mascota-pendiente", { modo: "flotante" }); return;
+        }
+        marcarPendiente(false);
+      }
       clearTimeout(temporizadorGlobo);
       if (abrir) temporizadorGlobo = setTimeout(function cerrarSiProcede() {
         // data-fijo: el menú está abierto o AIRI está hablando (v0.2)
@@ -285,6 +348,7 @@
       }, opciones.duracionGlobo || (raiz.innerWidth && raiz.innerWidth <= 600 ? 6000 : 8000));
     }
     avatar.addEventListener("click", function () {
+      if (globoFlotante.hidden) expandidoAMano = true;   // lo pidió la persona: mensaje completo
       abrirGlobo(globoFlotante.hidden);
       emitir("airi:mascota-pulsada", { modo: "flotante", abierto: !globoFlotante.hidden });
     });
@@ -314,8 +378,10 @@
             for (var i = 0; i < 3; i++) senal.appendChild(el("span", "airi-m-punto"));
           }
         } else {
-          senal.textContent = ctl.estado === "error" || ctl.estado === "alerta" ? "!" :
-                              ctl.estado === "insuficiente" ? "?" : "";
+          senal.textContent = ctl.estado === "error" || ctl.estado === "alerta" || ctl.estado === "conflicto" ||
+                              ctl.estado === "precaucion" ? "!" :
+                              ctl.estado === "insuficiente" ? "?" :
+                              ctl.estado === "ayuda" || ctl.estado === "resultado" ? "i" : "";
         }
       });
     }
@@ -328,6 +394,8 @@
       botonesOcultar.forEach(function (b) { b.textContent = ctl.oculta ? "Mostrar AIRI" : "Ocultar mascota"; });
       [pecera, flotante].forEach(function (r) { if (r) r.classList.toggle("airi-m-reducido", ctl.reducida); });
       botonesReducir.forEach(function (b) { b.setAttribute("aria-pressed", String(ctl.reducida)); });
+      botonesAvisos.forEach(function (b) { b.setAttribute("aria-pressed", String(ctl.avisos));
+        b.textContent = ctl.avisos ? "Avisos de sección: sí" : "Avisos de sección: no"; });
       if (enPecera && !ctl.oculta && !ctl.reducida) arrancarNado(); else detenerNado();
       if (ctl.reducida && pecera && !ctl.oculta) colocarQuieto();
     }
@@ -342,6 +410,7 @@
         et.setAttribute("data-tipo", m.tipo);
       });
       if (!ctl.oculta) vivo.textContent = m.texto;
+      expandidoAMano = false;   // cada mensaje nuevo vuelve a decidir si cabe sin tapar controles
     }
 
     // ── Nado en la pecera ───────────────────────────────────────────────────
@@ -399,7 +468,7 @@
       if (ESTADOS.indexOf(estado) < 0) throw new Error("Estado desconocido: " + estado);
       clearTimeout(temporizadorEstado);
       ctl.estado = estado;
-      if (mensaje) { ctl.mensaje = mensaje; aplicarMensaje(); if (ctl.modo === "flotante") abrirGlobo(true); }
+      if (mensaje) { ctl.mensaje = mensaje; aplicarMensaje(); if (ctl.modo === "flotante") abrirGlobo(true, true); }
       aplicarEstadoVisual();
       var despues = opcionesEstado && opcionesEstado.volverAEsperaEn;
       if (despues) temporizadorEstado = setTimeout(function () { ctl.estado = "espera"; aplicarEstadoVisual(); }, despues);
@@ -415,7 +484,7 @@
     ctl.cambiarModo = function (modo) {
       ctl.modo = modo === "pecera" ? "pecera" : "flotante";
       aplicarVisibilidad();
-      if (ctl.modo === "flotante") abrirGlobo(true);
+      if (ctl.modo === "flotante") abrirGlobo(true, true);
       return ctl;
     };
     ctl.ocultar = function () { ctl.oculta = true; prefs.fijarOculta(true); aplicarVisibilidad();
@@ -423,6 +492,8 @@
       if (ctl.modo === "flotante") mostrarBtn.focus(); return ctl; };
     ctl.mostrar = function () { ctl.oculta = false; prefs.fijarOculta(false); aplicarVisibilidad(); aplicarMensaje();
       if (ctl.modo === "flotante") { abrirGlobo(true); avatar.focus(); } return ctl; };
+    ctl.fijarAvisos = function (v) { ctl.avisos = !!v; if (typeof prefs.fijarAvisos === "function") prefs.fijarAvisos(ctl.avisos); aplicarVisibilidad();
+      emitir("airi:mascota-avisos", { activados: ctl.avisos }); return ctl; };
     ctl.reducirMovimiento = function (v) { ctl.reducida = !!v; prefs.fijarReducida(ctl.reducida);
       aplicarVisibilidad(); return ctl; };
     ctl.destruir = function () {

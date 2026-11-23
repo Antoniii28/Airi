@@ -137,3 +137,36 @@ test("entradas que no son resultados → TypeError (sin inventar una explicació
   for (const x of [null, {}, { estado_global: undefined }, "R4"]) assert.throws(() => X.explicarCompatibilidad(x), TypeError);
   for (const x of [null, {}, { resultados: [] }]) assert.throws(() => X.explicarAgua(x), TypeError);
 });
+
+// ── Candidata v2: mensaje breve de la mascota (A4) ─────────────────────────────────────────────────────────
+// Se deriva de la explicación (no reevalúa). Propiedades sobre TODOS los pares reales y casos con acuario.
+test("mensaje de la mascota: coherente con el resultado en los 3081 pares, breve y sin afirmar seguridad", () => {
+  const ESTADO = { compatible: "resultado", precaucion: "precaucion", incompatible: "conflicto", sin_datos: "insuficiente" };
+  const vistos = new Set();
+  const revisar = (salida, k) => {
+    const x = X.explicarCompatibilidad(salida), m = X.mensajeMascota(x);
+    vistos.add(x.estado);
+    assert.equal(m.estado, ESTADO[salida.estado_global], k);
+    assert.ok(m.texto.length > 40 && m.texto.length <= 300, k + ": " + m.texto.length + " caracteres");
+    assert.ok(!PROHIBIDO.test(m.texto), k + ": " + m.texto);
+    assert.equal(/^Las fuentes no coinciden/.test(m.texto), !!x.contradiccion, k);
+    if (salida.estado_global === "compatible") assert.match(m.texto, /orientativo, no una garantía/, k);
+    if (salida.estado_global === "sin_datos") assert.match(m.texto, /no significa que sean compatibles/, k);
+    if (salida.estado_global !== "compatible") assert.ok(!/evidencia documentada de convivencia/.test(m.texto), k);
+    assert.ok(!/^Ejemplo de demostración/.test(m.texto), k);
+  };
+  for (let i = 0; i < IDS.length; i++) for (let j = i + 1; j < IDS.length; j++)
+    revisar(C.evaluar({ especies: [IDS[i], IDS[j]] }, CAT), IDS[i] + "+" + IDS[j]);
+  for (const id of IDS.slice(0, 20)) revisar(C.evaluar({ especies: [id], acuario: { volumen_l: 300, tipo: "arrecife" } }, CAT), id + " arrecife");
+  assert.deepEqual([...vistos].sort(), ["compatible", "incompatible", "precaucion", "sin_datos"]);
+});
+
+test("mensaje de la mascota: ejemplo ficticio rotulado, errores recuperables y entradas no válidas", () => {
+  const ej = X.explicarCompatibilidad(C.evaluar({ especies: ["amphiprion_ocellaris", "zebrasoma_flavescens"] }, CAT));
+  assert.match(X.mensajeMascota(ej, { ficticio: true }).texto, /^Ejemplo de demostración: /);
+  const e = X.mensajeMascotaError("El volumen debe ser un número de litros mayor que 0 (por ejemplo, 300).");
+  assert.equal(e.estado, "error"); assert.equal(e.tipo, "error");
+  assert.match(e.texto, /^No pude completar la comparación\. El volumen .* El resto de AIRI sigue funcionando\.$/);
+  for (const x of [null, {}, X.explicarAgua(Motor.evaluar({ temperatura: { valor: "26", unidad: "°C" } }))])
+    assert.throws(() => X.mensajeMascota(x), TypeError);
+});

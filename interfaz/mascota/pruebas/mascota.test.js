@@ -10,8 +10,9 @@ test("define los estados de v0.1", () => {
   }
 });
 
-test("hay un mensaje contextual para cada una de las cuatro pestañas", () => {
-  assert.deepEqual(Object.keys(M.MENSAJES_PESTANA).sort(), ["agua", "especies", "futuro", "inicio"]);
+test("hay un mensaje contextual para cada pestaña (v1.2: también Compatibilidad)", () => {
+  // Antes solo había cuatro pestañas; Compatibilidad caía en el saludo de Inicio por no tener mensaje propio.
+  assert.deepEqual(Object.keys(M.MENSAJES_PESTANA).sort(), ["agua", "compatibilidad", "especies", "futuro", "inicio"]);
   for (const m of Object.values(M.MENSAJES_PESTANA)) {
     assert.ok(M.ESTADOS.includes(m.estado));
     assert.ok(m.texto.length > 20);
