@@ -1,7 +1,7 @@
 # Candidata v2 · Coherencia de mensajes y propuesta de diagnóstico integral
 
-Fecha: 2026-11-22. Rama `integracion/airi-candidata-v2`. **La parte 1 está implementada. La parte 2 es solo una
-propuesta: espera tu autorización.**
+Fecha: 2026-11-22 (propuesta) y 2026-11-23 (implementación). Rama `integracion/airi-candidata-v2`. **Las dos partes
+están implementadas.** La parte 2 se implementó tras tu autorización del 2026-11-23; véase «Parte 3».
 
 ## Parte 1 · Auditoría de los mensajes sobre capacidades (implementada)
 
@@ -49,7 +49,7 @@ Cómo se verificó cada afirmación (en `integracion/pruebas/capacidades.test.js
 | Ningún texto lo contradice | Ayuda, mensajes de pestaña, HTML y las dos instrucciones del chat |
 | Funciones previstas | No citan módulo; «Funciones previstas» solo lista previstas |
 
-## Parte 2 · Diagnóstico y resumen (propuesta, no implementada)
+## Parte 2 · Diagnóstico y resumen (propuesta original; implementada, véase la parte 3)
 
 ### Qué existe hoy
 
@@ -120,3 +120,70 @@ Compat.evaluar ─► airi:compatibilidad ─┘        (solo agrupa)          A
 
 Esfuerzo estimado: un módulo nuevo pequeño (José), la tarjeta en Inicio (adaptación en la pantalla de Paola), una
 acción en la ayuda, y pruebas unitarias y E2E. Ninguna regla científica nueva.
+
+## Parte 3 · Implementación del resumen integral (2026-11-23)
+
+### Qué se construyó
+
+| Pieza | Archivo | Qué hace |
+|---|---|---|
+| `AIRIResumen` (nuevo, José) | `interfaz/explicaciones/airi-resumen.js` | `resumir({agua, compatibilidad})` agrupa los resultados ya calculados en 5 categorías, ordena los próximos pasos y prepara el mensaje de la mascota. **No evalúa nada.** Funciona en Node y en el navegador |
+| Tarjeta «Resumen de tu acuario» (nuevo, José) | `interfaz/explicaciones/resumen-prototipo.js` y estilos en `explicaciones.css` | En Inicio, antes de las tarjetas informativas: estado de cada bloque, categorías, próximos pasos con botones «Ir a…» y advertencia. Sin resultados, indica por dónde empezar |
+| Último resultado del agua y su vigencia | `interfaz/motor/analisis-prototipo.js` | Guarda lo validado y expone `airiAnalisis.desactualizado()` (el formulario cambió después de validar). «Limpiar» emite `airi:analisis-limpio` |
+| Última comparación propia y su vigencia (adaptación en la pantalla de Paola) | `interfaz/prototipo/compatibilidad.js` | Expone `airiCompat.ultima()`: la salida del evaluador tal cual, si usó tus mediciones y si está desactualizada (por la selección o por las mediciones). Los ejemplos de demostración no cuentan |
+| Mascota | `interfaz/mascota/ayuda.js`, `interaccion.js`, `integracion-prototipo.js` | Acción «Resúmeme mi acuario» (solo con resultados); un aviso único al volver a Inicio cuando hay resultados nuevos |
+| Lista de capacidades | `interfaz/explicaciones/airi-capacidades.js` (v1.1.0) | `resumen_integral` pasa de «prevista» a «disponible»; «¿Qué puedes hacer?» y «¿Qué funciones llegarán después?» lo mencionan |
+| Explicaciones | `interfaz/explicaciones/airi-explicaciones.js` (v1.2.0) | Devuelve también `comparaciones` (cada comparación tal como la dio el evaluador) para que el resumen no repita esa lógica |
+
+No hay una copia propia de los resultados ni `localStorage`: el resumen lee `airiAnalisis.ultimo` y `airiCompat.ultima()`
+cada vez que se pinta. Al recargar la página empieza vacío.
+
+### Cómo se clasifica (sin reglas nuevas)
+
+| Origen | Estado real | Categoría |
+|---|---|---|
+| Motor, por parámetro | EP4 en rango | Verificado |
+| | EP5 anomalía (alertas del motor, con su severidad) | Alerta |
+| | EP1 faltante · EP2 inválido | Información insuficiente |
+| | EP3 sin referencia | No evaluable todavía |
+| Evaluador, por comparación (pares y especie↔acuario) | compatible | Verificado |
+| | incompatible | Alerta |
+| | precaución | Precaución |
+| | sin datos | Información insuficiente |
+| | contradicción entre fuentes | Precaución (elemento aparte) |
+| Datos que faltan (`AIRIExplicaciones.falta`) | aportables o del catálogo | Información insuficiente |
+| `AIRICapacidades` | `agua_sin_referencia` (si no hay agua) y `compatibilidad_acuario` (salinidad, capacidad) | No evaluable todavía |
+| Sesión | sección sin resultados | Información insuficiente + paso «Valida…» o «Compara…» |
+
+**Próximos pasos**: los de «¿Qué puedo hacer ahora?» de cada sección (recomendaciones del motor y del evaluador), sin
+duplicados, ordenados así: 0 desactualizado · 1 alerta (y la advertencia de no hacer cambios bruscos) · 2 precaución
+o contradicción · 3 completar datos o secciones · 4 seguimiento. Se ven 5; el resto, en «Ver N paso(s) más».
+
+**Desactualizado**:
+- Agua: el formulario o el origen cambió después de validar. La tarjeta lo indica y el primer paso es volver a validar.
+- Compatibilidad: cambió la selección, las cantidades o el escenario, o cambiaron las mediciones que usó («Mi
+  acuario» con «Usar mis mediciones»), o se pulsó «Limpiar». La tarjeta indica el motivo.
+- Al actualizar (validar o comparar de nuevo, o volver a la selección comparada), el aviso desaparece.
+
+**Mascota**:
+- «Resúmeme mi acuario» aparece en su menú solo cuando hay algún resultado propio. Nunca es la opción recomendada.
+- Mensaje ≤ 300 caracteres: conteos, lo primero que revisar, si algo está desactualizado y «No es un diagnóstico».
+  Ejemplo real: «Resumen de esta sesión: 1 alerta, 2 resultados verificados y 3 datos insuficientes. Lo primero: pH
+  (alerta). No es un diagnóstico. El detalle está en Inicio, «Resumen de tu acuario».»
+- Es una respuesta pedida: se muestra completa. Se lee en voz alta solo si la voz está activada.
+- Al volver a Inicio con resultados nuevos, un único aviso breve; no se repite hasta que haya otro resultado nuevo, y
+  si ya pediste el resumen no aparece. Con «Avisos de sección: no» se actualiza el texto sin abrir el globo.
+
+### Diferencias con la propuesta
+
+- **Sin registro propio de resultados.** Se leen los que ya guardan el análisis y la compatibilidad, para no
+  duplicar estado.
+- **Los ejemplos de demostración no entran en el resumen**, porque no son tu acuario. La propuesta no lo decía.
+- **La tarjeta es un `<div role="region">`**, no un `<section>`. El prototipo oculta todos los `<section>` de `<main>`
+  al cambiar de pestaña; la primera versión desaparecía por eso (lo detectó la E2E).
+
+### Limitaciones que siguen
+
+- El resumen es de **esta sesión** y no se conserva al recargar (no se guardan datos del acuario).
+- La salinidad no se compara y AIRI no calcula si los animales caben. Aparece en «No evaluable todavía».
+- No hay veredicto global del acuario: es intencionado.

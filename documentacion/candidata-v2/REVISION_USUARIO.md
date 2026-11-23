@@ -26,6 +26,12 @@ Marca cada punto como ✅ / ❌ y anota lo que no te convenza.
 | 16 | Móvil | Herramientas de desarrollo del navegador → 390 px (el servidor solo escucha en 127.0.0.1) | Sin desplazamiento horizontal |
 | 17 | Ayuda rápida | «¿Es tu primera vez? Ayuda rápida» | Cerrada por defecto; explica cada concepto en una línea |
 | 18 | Ficha del tiburón bambú | Especies → «Chiloscyllium» | «Foto: Steve Childs … CC BY 2.0» en lugar de «generada con IA» |
-| 19 | «¿Qué puedes hacer?» | Toca a AIRI → «¿Qué puedes hacer?»; en Compatibilidad, «Explícame la compatibilidad» | Menciona la compatibilidad y el número real de fichas; se muestra completa |
+| 19 | «¿Qué puedes hacer?» | Toca a AIRI → «¿Qué puedes hacer?»; en Compatibilidad, «Explícame la compatibilidad» | Menciona la compatibilidad, el resumen y el número real de fichas; se muestra completa |
+| 20 | Resumen vacío | Recarga la página y mira Inicio | «Resumen de tu acuario» dice por dónde empezar; el menú de AIRI **no** ofrece «Resúmeme mi acuario» |
+| 21 | Resumen del agua | Parámetros del agua: 31, 7.2, (vacío), 0, 0, (vacío) → «Validar entradas» → Inicio | AIRI avisa una sola vez; pH en «Alertas», amoníaco y nitritos en «Verificado», salinidad y nitratos en «Información insuficiente», temperatura en «No evaluable todavía»; primer paso: la recomendación del pH |
+| 22 | Resumen completo | Compatibilidad → «Mi acuario» → «Usar mis mediciones» → payaso común + camarón limpiador → Comparar → Inicio | Bloque «Especies y convivencia» con «con tus mediciones»; la temperatura fuera del rango de las fichas aparece como precaución |
+| 23 | «Resúmeme mi acuario» | Toca a AIRI en cualquier sección → «Resúmeme mi acuario» (prueba también con «Activar voz») | Mensaje breve y completo, con «No es un diagnóstico»; con la voz activada lo lee |
+| 24 | Desactualizado | Cambia la temperatura sin validar → Inicio; después valida → Inicio; cambia un número de ejemplares → Inicio | Aviso naranja y el primer paso dice qué repetir (validar o comparar); desaparece al actualizar |
+| 25 | Ejemplos y «Limpiar» | Consulta un ejemplo de demostración; después «Limpiar» en Agua | El ejemplo no cambia el resumen; «Limpiar» quita el agua y marca la comparación que la usaba |
 
 Las capturas de referencia están en `evidencias/` (los nombres indican caso, vista y tema).

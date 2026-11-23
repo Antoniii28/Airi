@@ -18,6 +18,11 @@
 
 ## Trabajo pendiente
 
+- Resumen integral:
+  - Solo dura la sesión y se pierde al recargar. Conservarlo exigiría guardar datos del acuario; es una decisión
+    tuya.
+  - Los «Verificado» del agua dependen de las tres referencias del motor (pH, amoníaco y nitritos).
+
 - Unos 50 pares pacíficos siguen sin evidencia (LiveAquaria bloqueado por HTTP 429). Hay que reforzarlos con
   literatura especializada.
 - Salinidad: no se compara (las fichas no tienen rangos con fuente en la misma unidad).

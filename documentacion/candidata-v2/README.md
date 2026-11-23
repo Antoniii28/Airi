@@ -18,6 +18,12 @@
 7. Ayuda rápida opcional, instrucciones breves por sección y rótulo «Arriba».
 8. **Defectos corregidos**: prueba intermitente del chat (causa real en el servidor) y procedencia de la imagen
    del tiburón bambú.
+9. **Mensajes coherentes con lo que AIRI hace**: una sola lista de capacidades. AIRI ya no dice que «no evalúa
+   compatibilidad».
+10. **Resumen de tu acuario** (Inicio): reúne los últimos resultados de Agua y Compatibilidad en verificado, alertas,
+    precaución, información insuficiente y no evaluable todavía, con próximos pasos. Avisa si un resultado quedó
+    desactualizado. AIRI lo resume con «Resúmeme mi acuario», por escrito y con voz si está activada. No reevalúa
+    ni diagnostica.
 
 ## Documentos
 
@@ -29,7 +35,7 @@
 | `PRUEBAS.md` | Resultados de todas las suites y de la batería E2E |
 | `PENDIENTES.md` | Decisiones bloqueadas para ti y trabajo pendiente |
 | `REVISION_USUARIO.md` | Guía de revisión personal en 19 puntos |
-| `CAPACIDADES_Y_DIAGNOSTICO.md` | Coherencia de los mensajes sobre capacidades (implementada) y propuesta de diagnóstico integral (pendiente de autorización) |
+| `CAPACIDADES_Y_DIAGNOSTICO.md` | Coherencia de los mensajes sobre capacidades y resumen integral (implementados): qué existía, cómo se conecta y cómo se clasifica |
 | `evidencias/` | Capturas JPEG de la E2E v2 y `resultados_e2e_v2.json` |
 
 ## Vista previa local

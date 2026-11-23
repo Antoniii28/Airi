@@ -93,3 +93,54 @@ Dos defectos que encontraron las pruebas durante la revisión:
 - La respuesta pedida a «¿Qué puedes hacer?» salía compacta (E2E v2).
 - El saludo de Inicio había perdido la advertencia «no observo un acuario real ni hago diagnósticos»
   (`e2e_analisis`). Se recuperó en el saludo; la prueba no se tocó.
+
+## Tercera revisión: resumen integral (2026-11-23)
+
+Sobre el código del resumen integral, antes del commit.
+
+### Unitarias (todas ejecutadas)
+
+| Suite | Resultado |
+|---|---|
+| Motor (Python) | 84/84 |
+| Motor (Node) | 11/11 |
+| Chat (Node) | 16/16 |
+| Mascota (Node) | **43/43** (antes 42; prueba nueva: cuándo aparece «Resúmeme mi acuario») |
+| Compatibilidad de Yair | 26/26; ejemplos al día |
+| Fichas de Brayan | 79 validadas |
+| Integración + explicaciones + capacidades + **resumen** | **36/36** (antes 29; `resumen.test.js` añade 7, una de ellas sobre los 3081 pares reales) |
+| `tests` | 8/8 |
+| Chat (Python) | 32/32 |
+| Worker del piloto | 57/57 |
+
+**Comprobación de que las pruebas del resumen detectan errores**: se introdujeron a mano tres defectos en
+`airi-resumen.js` y se restauró el original después de cada uno.
+
+| Defecto introducido | Pruebas que fallaron |
+|---|---|
+| «Sin datos» clasificado como «verificado» | 3 |
+| Perder los pasos del agua | 5 |
+| Perder los datos que faltan | 3 |
+
+El último no se detectaba al principio; se añadió esa propiedad a la prueba.
+
+### Navegador
+
+| Prueba | Resultado |
+|---|---|
+| **Resumen integral (nueva)** `python integracion/pruebas/e2e_resumen.py --chrome <ruta>` | **316/316** en 5 vistas |
+| Uso real de la v2 | 356/356 |
+| Uso real de la v1 | 319/319 |
+| Explicaciones v1.1 | 255/255 |
+| Análisis, mascota, piloto, chat, micrófono, «pensando» y voz | **No terminaron**: el sistema detuvo la batería por falta de memoria durante `e2e_analisis.py`. No se relanzó sin tu permiso. La última ejecución completa de estas pruebas es la de la segunda revisión (antes del resumen) |
+
+Los dos fallos que encontró la E2E nueva se corrigieron en el código, sin tocar lo que comprueba la prueba:
+
+- **La tarjeta desaparecía al cambiar de sección.** Era un `<section>`, y el prototipo oculta todos los `<section>`
+  de `<main>`. Ahora es un `<div role="region">`.
+- **«Ver N paso(s) más» medía 21 px de alto.** Ahora mide al menos 32 px.
+
+Se corrigió además el método de una comprobación. La del foco visible usaba `focus()` por script, que tras un clic
+no activa `:focus-visible`; ahora usa el tabulador real. El foco ya era visible.
+
+Evidencias: 13 capturas `resumen_*.jpg` y `resultados_e2e_resumen.json` en `evidencias/`.

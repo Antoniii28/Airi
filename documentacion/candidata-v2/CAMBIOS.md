@@ -96,6 +96,34 @@ Véase `CAPACIDADES_Y_DIAGNOSTICO.md`, parte 1.
   sustituyeron las expectativas que exigían textos falsos («no evalúo…», «seis fichas»…) por la verdad actual, que
   es más exigente. E2E v2: +9 comprobaciones del menú real.
 
+## Tercera iteración: resumen integral (autorizada el 2026-11-23)
+
+Véase `CAPACIDADES_Y_DIAGNOSTICO.md`, parte 3.
+
+- **José**:
+  - `interfaz/explicaciones/airi-resumen.js` (nuevo): `AIRIResumen.resumir`, que agrupa sin evaluar.
+  - `interfaz/explicaciones/resumen-prototipo.js` (nuevo): la tarjeta «Resumen de tu acuario» en Inicio y
+    `window.airiResumen` para la mascota.
+  - `explicaciones.css`: estilos de la tarjeta en ambos temas.
+  - `airi-explicaciones.js` (1.2.0): devuelve `comparaciones`.
+  - `airi-capacidades.js` (1.1.0): el resumen pasa a «disponible».
+  - `analisis-prototipo.js`: guarda lo validado, `desactualizado()` y el evento `airi:analisis-limpio`.
+  - Mascota: acción «Resúmeme mi acuario» (`ayuda.js`, `interaccion.js`) y aviso único en Inicio
+    (`integracion-prototipo.js`).
+- **Paola** (adaptación): `interfaz/prototipo/compatibilidad.js`.
+  - **Por qué:** el resumen necesita la última comparación propia y saber si sigue vigente aunque después se
+    consulte un ejemplo, que borra la firma de la pantalla.
+  - **Qué:** se guarda la salida del evaluador tal cual, con su firma, y se expone `window.airiCompat.ultima()`. No
+    cambia nada de lo que muestra ni de cómo evalúa.
+- **Paola** (adaptación): `index.html` carga los dos archivos nuevos después de `compatibilidad.js`.
+- **Pruebas**:
+  - `integracion/pruebas/resumen.test.js` (nueva, 7 pruebas de propiedades sobre los 3081 pares y los informes del
+    motor).
+  - `integracion/pruebas/e2e_resumen.py` (nueva, 316 comprobaciones en 5 vistas).
+  - Adaptadas por un cambio intencionado: `voz.test.js` (la lista de acciones incluye «Resúmeme mi acuario», más una
+    prueba nueva de cuándo aparece) y `capacidades.test.js` (ya no exige «Todavía no hay un resumen conjunto», que
+    ahora sería falso).
+
 ## Sin cambios
 
 Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,
