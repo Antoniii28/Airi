@@ -1,6 +1,6 @@
 /* ═══ AIRI · Catálogo de fichas de especies (GENERADO, no editar) ═══
    Origen: especies/datos/catalogo_inicial.json · generador: especies/herramientas/generar_fichas.py
-   catalogo_inicial.json  sha256 477ee5751c09862065bd62d9a8f1f38b5228e82a85d24fa8c4683cb640423be7 */
+   catalogo_inicial.json  sha256 ce3ff6af09b5be1f87dcc5b0116fa7d316a63667eac83b2272ca8345d86b1833 */
 (function (raiz) {
   "use strict";
   var datos = {
@@ -20158,12 +20158,12 @@
    "grupo": "pez",
    "imagen": {
     "archivo": "imagenes/chiloscyllium-punctatum.jpg",
-    "autor": "Brayan",
-    "licencia": null,
-    "url_origen": null,
-    "fecha_consulta": "2026-11-18",
-    "origen": "ia",
-    "nota": "Imagen ilustrativa generada con IA; no es una fotografía real.",
+    "autor": "Steve Childs (Flickr, vía Wikimedia Commons)",
+    "licencia": "CC BY 2.0",
+    "url_origen": "https://commons.wikimedia.org/wiki/File:Bamboo_Shark.jpg",
+    "fecha_consulta": "2026-11-22",
+    "origen": "fotografia",
+    "nota": "Corregido en la candidata v2: el archivo no es una imagen generada con IA. Sus metadatos incrustados citan «File:Bamboo_Shark.jpg» de Wikimedia Commons (fotografía real de un juvenil en el estrecho de Lembeh, CC BY 2.0, 4000×3000; este archivo es 800×600, misma proporción y escena). Imagen reducida respecto al original. Pendiente de confirmación de Brayan.",
     "ruta_web": "fichas/imagenes/chiloscyllium-punctatum.jpg"
    },
    "taxonomia": {

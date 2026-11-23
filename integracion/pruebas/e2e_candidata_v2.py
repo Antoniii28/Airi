@@ -273,6 +273,15 @@ def main():
                           f"{P} B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)")
                 pg.evaluate("window.airiMascota.fijarAvisos(true)")
 
+            # ── B4: la foto del tiburón bambú ya no se presenta como imagen de IA y muestra su crédito ──
+            if completa:
+                ir("especies"); pg.fill("#buscar", "Chiloscyllium"); pg.wait_for_timeout(500)
+                pg.locator("#catalogo button.ficha-abrir").first.click(); pg.wait_for_timeout(500)
+                t = pg.locator("dialog.ficha-dialogo").inner_text()
+                comprobar("Steve Childs" in t and "CC BY 2.0" in t and "generada con IA" not in t,
+                          f"{P} B4: tiburón bambú: fotografía con autor y licencia (antes rotulada como IA)", t[:200])
+                pg.keyboard.press("Escape"); pg.wait_for_timeout(200); pg.fill("#buscar", ""); pg.wait_for_timeout(200)
+
             # ── M3 «Volver arriba» ──────────────────────────────────────────────────────────────────────
             ir("especies"); pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(500)
             va = pg.evaluate("""() => { const b = document.getElementById('volver-arriba'), a = document.querySelector('.airi-m-avatar');

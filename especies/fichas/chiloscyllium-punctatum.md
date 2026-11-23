@@ -4,7 +4,7 @@
 
 ![Tiburón bambú (Chiloscyllium punctatum)](../imagenes/chiloscyllium-punctatum.jpg)
 
-*Imagen ilustrativa generada con IA por Brayan (2026-11-18). No es una fotografía de un ejemplar real; puede contener errores anatómicos.*
+*Foto: Steve Childs (Flickr, vía Wikimedia Commons) · CC BY 2.0 · [origen](https://commons.wikimedia.org/wiki/File:Bamboo_Shark.jpg) · consultada el 2026-11-22*
 
 **Grupo:** pez  
 **Otros nombres:** Brownbanded bamboo shark, Brown-banded catshark, Bambú estriado  
