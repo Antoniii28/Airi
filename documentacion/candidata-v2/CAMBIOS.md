@@ -1,0 +1,85 @@
+# Candidata v2 · Cambios por módulo y responsable
+
+Base: `c07633a` (candidata v1.1). Rama: `integracion/airi-candidata-v2` (local, sin publicar). Todos los commits
+llevan la línea `Co-Authored-By` del asistente. No se reescribió el historial ni se tocaron `main` ni las ramas
+personales.
+
+| Commit | Resumen |
+|---|---|
+| `a5e0e5a` | Chat: el 413 llega siempre al cliente |
+| `9c4bddd` | Compatibilidad: 13 relaciones nuevas, primeras compatibilidades documentadas y una contradicción |
+| `2f05a12` | Mascota y explicaciones: mensaje de Compatibilidad, estados nuevos, globo que no tapa controles, avisos de sección |
+| `2c19d1d` | Pantalla de compatibilidad: selector de ejemplares, resultado desactualizado, ayuda, instrucciones, «Arriba» |
+| `172c8f2` | Fichas: la imagen del tiburón bambú es una fotografía CC BY 2.0 |
+| `a2dfaf3` | Chat: todos los rechazos previos descartan el cuerpo |
+| `901dd34` | Chat: el servidor local sirve el módulo de compatibilidad; las E2E del chat navegan por el menú lateral |
+| `cab5cfa` | Mascota: tocar a AIRI con el globo compacto lo expande; E2E de la mascota con el aviso pendiente |
+| (último) | Documentación y evidencias de la v2 |
+
+## José (motor, mascota, explicaciones, integración)
+
+- `interfaz/mascota/mascota.js` (v0.3.0): mensaje `compatibilidad`; estados `ayuda`, `resultado`, `precaucion` y
+  `conflicto`; globo compacto con «Ver mensaje completo»; aviso pendiente cuando ni compacto cabe; preferencia
+  «Avisos de sección» (`airi.mascota.avisos`). Lo que pide la persona se abre completo.
+- `interfaz/mascota/mascota.css`: estilos de lo anterior; contraste del botón pulsado (4,18 → 7,32:1).
+- `interfaz/mascota/voz.js`: matiz de voz para los cuatro estados nuevos.
+- `interfaz/mascota/integracion-prototipo.js`: escucha `airi:compatibilidad`; el aviso de sección solo se abre la
+  primera vez o si los avisos están activados.
+- `interfaz/explicaciones/airi-explicaciones.js` (v1.1.0): `mensajeMascota` y `mensajeMascotaError`.
+- `interfaz/explicaciones/explicaciones.css`: selector de ejemplares, aviso de desactualizado, ayuda e instrucciones.
+- Pruebas: `mascota.test.js` (5 pestañas), `explicaciones.test.js` (+2, sobre los 3081 pares) y la E2E nueva
+  `integracion/pruebas/e2e_candidata_v2.py` (347 comprobaciones).
+
+## Paola (interfaz) · adaptaciones de integración
+
+Se conservaron su diseño, su navegación, el modo oscuro y la estructura de la pantalla. Los estilos nuevos están
+en el CSS de José, no en su bloque.
+
+- `interfaz/prototipo/compatibilidad.js`:
+  - **Por qué:** A2, A4 y A6. La cantidad era un campo «×» sin etiqueta visible; el resultado quedaba obsoleto sin
+    aviso; la mascota no conocía el resultado.
+  - **Qué:** lista numerada con «Número de ejemplares», − / +, campo editable (1–20) y «Quitar» con texto; firma de
+    la entrada evaluada y aviso de resultado desactualizado; evento `airi:compatibilidad` (también ante errores y
+    ejemplos); dos ejemplos reales nuevos (r06, r07). No contiene reglas biológicas: todo sale del evaluador.
+- `interfaz/prototipo/index.html`:
+  - **Por qué:** M4, A5 y M3.
+  - **Qué:** ayuda rápida opcional en «Antes de comparar»; una línea de instrucciones en Agua y Especies (se
+    conserva su advertencia); rótulo «Arriba» en la burbuja de «Volver arriba».
+
+## Yair (compatibilidad)
+
+- `compatibilidad/herramientas/generar_ejemplos.js` y `compatibilidad/pruebas/compatibilidad.test.js`:
+  - **Por qué:** el par «payaso + camarón limpiador», que usaban como ejemplo de «sin evidencia», ahora tiene
+    evidencia.
+  - **Qué:** r01 usa «payaso + pez fuego» (misma intención); la prueba comprueba además que «payaso + limpiador» es
+    compatible y cita su fuente. Ejemplos nuevos r06 y r07. **El evaluador no cambia.**
+- Regenerados: `compatibilidad/ejemplos/*`.
+
+## Brayan (fichas)
+
+- `especies/datos/catalogo_inicial.json`: 13 relaciones en `lysmata_amboinensis`, `lysmata_wurdemanni` y
+  `nassarius_sp`; 2 fuentes nuevas; procedencia de la imagen de `chiloscyllium_punctatum` corregida (la imagen no
+  cambia). **El diseño de las fichas no cambia.**
+- Regenerados con su herramienta: `especies/fichas/*.md` (3 con cambios reales) e
+  `interfaz/prototipo/fichas/airi-fichas-datos.js`.
+
+## Chat (servidor local)
+
+- `chat/servidor.py`: `_rechazar()` lee y descarta el cuerpo (hasta 1 MiB) en todos los rechazos previos.
+- `chat/pruebas/test_servidor.py`: 2 pruebas de regresión que fallan sin la corrección.
+- `chat/servidor.py`: sirve también los dos archivos de compatibilidad que carga la interfaz (y nada más de esa
+  carpeta). Prueba nueva.
+- `interfaz/chat/pruebas/`: ayudante `navegacion.py` para el menú lateral; `e2e_microfono.py` sin la condición
+  obsoleta sobre el texto de Inicio.
+
+## Pruebas adaptadas por un cambio de comportamiento intencionado (no para aparentar)
+
+- `interfaz/mascota/pruebas/e2e_mascota.py`: acepta «globo visible» **o** «aviso pendiente», y además exige que el
+  texto correcto llegue a la región `aria-live`. Es el comportamiento pedido para no tapar controles.
+- `interfaz/mascota/pruebas/mascota.test.js`: 5 pestañas en lugar de 4.
+- `compatibilidad/pruebas/compatibilidad.test.js`: el par «sin evidencia» ahora tiene evidencia (véase Yair).
+
+## Sin cambios
+
+Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,
+`publico/wrangler.produccion.jsonc`. `publico/dist` se regenera y no se versiona.

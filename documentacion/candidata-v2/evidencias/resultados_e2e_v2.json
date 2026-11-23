@@ -1,0 +1,1741 @@
+{
+ "total": 347,
+ "fallos": 0,
+ "resultados": [
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A3: al entrar en Compatibilidad AIRI explica la sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A3: ya no aparece el saludo de Inicio en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M2: el globo inicial no tapa controles (compacto o aviso pendiente si hace falta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M2: en compacto hay «Ver mensaje completo»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M2: aunque se vea compacto, el lector de pantalla recibe el texto completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M2: «Ver mensaje completo» expande el globo a petición",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A3: al volver a Compatibilidad el aviso no se repite (globo cerrado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: las especies se muestran como lista ordenada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: la etiqueta «Número de ejemplares» está visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: se explica por qué importa la cantidad y que no se calcula la capacidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: «−» desactivado en 1 ejemplar (mínimo)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: «+» sube a 2 ejemplares",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: el cambio se anuncia en la región de estado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2/M6: controles del selector ≥ 24 px (WCAG 2.5.8)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M6: con el tabulador se llega a «+» y su foco es visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: «+» funciona con teclado (Enter)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: «−» funciona con teclado (Espacio)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: escribir 20 desactiva «+» (máximo)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4 (datos no válidos): 25 ejemplares → la pantalla y la mascota explican el error",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: el foco vuelve al campo con el número no válido",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatible documentado: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatible documentado: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatible documentado: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatible documentado: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatible documentado: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: compatible documentado, sin asegurar la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A6: al cambiar la cantidad el resultado se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A6: al volver a la selección evaluada el aviso desaparece",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A6: al quitar una especie el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: tras quitar, el foco sigue en la lista",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] contradicción: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] contradicción: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] contradicción: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] contradicción: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: contradicción entre fuentes señalada; se aplica lo más prudente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: la pantalla también muestra la contradicción",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A2: la cantidad llega al evaluador (detalle: «Cantidad: 2»)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] precaución: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] precaución: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] precaución: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] precaución: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] precaución: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: precaución es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «¿Qué puedo hacer ahora?» está desplegado en el resultado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] incompatible: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] incompatible: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] incompatible: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] incompatible: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] incompatible: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: incompatible es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] información insuficiente: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] información insuficiente: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] información insuficiente: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] información insuficiente: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: información insuficiente es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: insuficiente no se presenta como compatible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4 (error recuperable): volumen no válido → mensaje claro en pantalla y en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras corregir el volumen: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras corregir el volumen: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras corregir el volumen: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras corregir el volumen: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A6: al cambiar de escenario el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A4: los ejemplos ficticios se rotulan también en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] A6: un ejemplo no se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M4: hay ayuda rápida opcional y está cerrada por defecto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M4: la ayuda cubre cantidad, escenarios y mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M6: contraste WCAG AA en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] B3: la preferencia se guarda (sin datos sensibles)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] B3: con los avisos desactivados, cambiar de sección no abre el globo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] B4: tiburón bambú: fotografía con autor y licencia (antes rotulada como IA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M3: «Volver arriba» visible, con nombre claro y sin solaparse con AIRI",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] M3: «Volver arriba» lleva al inicio de la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A3: al entrar en Compatibilidad AIRI explica la sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A3: ya no aparece el saludo de Inicio en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M2: el globo inicial no tapa controles (compacto o aviso pendiente si hace falta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M2: en compacto hay «Ver mensaje completo»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M2: aunque se vea compacto, el lector de pantalla recibe el texto completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M2: «Ver mensaje completo» expande el globo a petición",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A3: al volver a Compatibilidad el aviso no se repite (globo cerrado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: las especies se muestran como lista ordenada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: la etiqueta «Número de ejemplares» está visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: se explica por qué importa la cantidad y que no se calcula la capacidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: «−» desactivado en 1 ejemplar (mínimo)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: «+» sube a 2 ejemplares",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: el cambio se anuncia en la región de estado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2/M6: controles del selector ≥ 24 px (WCAG 2.5.8)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M6: con el tabulador se llega a «+» y su foco es visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatible documentado: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatible documentado: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatible documentado: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatible documentado: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatible documentado: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: compatible documentado, sin asegurar la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A6: al cambiar la cantidad el resultado se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A6: al volver a la selección evaluada el aviso desaparece",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A6: al quitar una especie el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: tras quitar, el foco sigue en la lista",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] contradicción: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] contradicción: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] contradicción: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] contradicción: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: contradicción entre fuentes señalada; se aplica lo más prudente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: la pantalla también muestra la contradicción",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A2: la cantidad llega al evaluador (detalle: «Cantidad: 2»)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] precaución: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] precaución: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] precaución: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] precaución: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] precaución: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: precaución es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] incompatible: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] incompatible: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] incompatible: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] incompatible: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] incompatible: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: incompatible es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] información insuficiente: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] información insuficiente: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] información insuficiente: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] información insuficiente: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: información insuficiente es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: insuficiente no se presenta como compatible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4 (error recuperable): volumen no válido → mensaje claro en pantalla y en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras corregir el volumen: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras corregir el volumen: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras corregir el volumen: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras corregir el volumen: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A6: al cambiar de escenario el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A4: los ejemplos ficticios se rotulan también en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] A6: un ejemplo no se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M4: hay ayuda rápida opcional y está cerrada por defecto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M4: la ayuda cubre cantidad, escenarios y mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M6: contraste WCAG AA en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M3: «Volver arriba» visible, con nombre claro y sin solaparse con AIRI",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] M3: «Volver arriba» lleva al inicio de la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A3: al entrar en Compatibilidad AIRI explica la sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A3: ya no aparece el saludo de Inicio en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M2: el globo inicial no tapa controles (compacto o aviso pendiente si hace falta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M2: si ni compacto cabe, queda como aviso pendiente y el lector recibe el texto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M2: al tocar a AIRI se abre el mensaje",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A3: al volver a Compatibilidad el aviso no se repite (globo cerrado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: las especies se muestran como lista ordenada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: la etiqueta «Número de ejemplares» está visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: se explica por qué importa la cantidad y que no se calcula la capacidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: «−» desactivado en 1 ejemplar (mínimo)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: «+» sube a 2 ejemplares",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: el cambio se anuncia en la región de estado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2/M6: controles del selector ≥ 24 px (WCAG 2.5.8)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M6: con el tabulador se llega a «+» y su foco es visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatible documentado: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatible documentado: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatible documentado: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatible documentado: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatible documentado: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: compatible documentado, sin asegurar la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A6: al cambiar la cantidad el resultado se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A6: al volver a la selección evaluada el aviso desaparece",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A6: al quitar una especie el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: tras quitar, el foco sigue en la lista",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] contradicción: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] contradicción: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] contradicción: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] contradicción: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: contradicción entre fuentes señalada; se aplica lo más prudente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: la pantalla también muestra la contradicción",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A2: la cantidad llega al evaluador (detalle: «Cantidad: 2»)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] precaución: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] precaución: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] precaución: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] precaución: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] precaución: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: precaución es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] incompatible: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] incompatible: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] incompatible: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] incompatible: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] incompatible: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: incompatible es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] información insuficiente: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] información insuficiente: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] información insuficiente: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] información insuficiente: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] información insuficiente: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: información insuficiente es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: insuficiente no se presenta como compatible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4 (error recuperable): volumen no válido → mensaje claro en pantalla y en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras corregir el volumen: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras corregir el volumen: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras corregir el volumen: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras corregir el volumen: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras corregir el volumen: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A6: al cambiar de escenario el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A4: los ejemplos ficticios se rotulan también en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] A6: un ejemplo no se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M4: hay ayuda rápida opcional y está cerrada por defecto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M4: la ayuda cubre cantidad, escenarios y mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M6: contraste WCAG AA en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M3: «Volver arriba» visible, con nombre claro y sin solaparse con AIRI",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] M3: «Volver arriba» lleva al inicio de la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A3: al entrar en Compatibilidad AIRI explica la sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A3: ya no aparece el saludo de Inicio en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M2: el globo inicial no tapa controles (compacto o aviso pendiente si hace falta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M2: si ni compacto cabe, queda como aviso pendiente y el lector recibe el texto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M2: al tocar a AIRI se abre el mensaje",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A3: al volver a Compatibilidad el aviso no se repite (globo cerrado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: las especies se muestran como lista ordenada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: la etiqueta «Número de ejemplares» está visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: se explica por qué importa la cantidad y que no se calcula la capacidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: «−» desactivado en 1 ejemplar (mínimo)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: «+» sube a 2 ejemplares",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: el cambio se anuncia en la región de estado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2/M6: controles del selector ≥ 24 px (WCAG 2.5.8)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M6: con el tabulador se llega a «+» y su foco es visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatible documentado: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatible documentado: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatible documentado: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatible documentado: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: compatible documentado, sin asegurar la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A6: al cambiar la cantidad el resultado se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A6: al volver a la selección evaluada el aviso desaparece",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A6: al quitar una especie el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: tras quitar, el foco sigue en la lista",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] contradicción: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] contradicción: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] contradicción: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] contradicción: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] contradicción: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: contradicción entre fuentes señalada; se aplica lo más prudente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: la pantalla también muestra la contradicción",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A2: la cantidad llega al evaluador (detalle: «Cantidad: 2»)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] precaución: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] precaución: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] precaución: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] precaución: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] precaución: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: precaución es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] incompatible: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] incompatible: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] incompatible: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] incompatible: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] incompatible: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: incompatible es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] información insuficiente: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] información insuficiente: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] información insuficiente: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] información insuficiente: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] información insuficiente: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: información insuficiente es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: insuficiente no se presenta como compatible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4 (error recuperable): volumen no válido → mensaje claro en pantalla y en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras corregir el volumen: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras corregir el volumen: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras corregir el volumen: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras corregir el volumen: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A6: al cambiar de escenario el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A4: los ejemplos ficticios se rotulan también en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] A6: un ejemplo no se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M4: hay ayuda rápida opcional y está cerrada por defecto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M4: la ayuda cubre cantidad, escenarios y mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M6: contraste WCAG AA en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] B3: la preferencia se guarda (sin datos sensibles)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] B3: con los avisos desactivados, cambiar de sección no abre el globo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M3: «Volver arriba» visible, con nombre claro y sin solaparse con AIRI",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] M3: «Volver arriba» lleva al inicio de la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A3: al entrar en Compatibilidad AIRI explica la sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A3: ya no aparece el saludo de Inicio en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M2: el globo inicial no tapa controles (compacto o aviso pendiente si hace falta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M2: si ni compacto cabe, queda como aviso pendiente y el lector recibe el texto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M2: al tocar a AIRI se abre el mensaje",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A3: al volver a Compatibilidad el aviso no se repite (globo cerrado)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: las especies se muestran como lista ordenada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: la etiqueta «Número de ejemplares» está visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: se explica por qué importa la cantidad y que no se calcula la capacidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: «−» desactivado en 1 ejemplar (mínimo)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: «+» sube a 2 ejemplares",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: el cambio se anuncia en la región de estado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2/M6: controles del selector ≥ 24 px (WCAG 2.5.8)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M6: con el tabulador se llega a «+» y su foco es visible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatible documentado: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatible documentado: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatible documentado: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatible documentado: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: compatible documentado, sin asegurar la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A6: al cambiar la cantidad el resultado se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A6: al volver a la selección evaluada el aviso desaparece",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A6: al quitar una especie el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: tras quitar, el foco sigue en la lista",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] contradicción: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] contradicción: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] contradicción: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] contradicción: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] contradicción: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: contradicción entre fuentes señalada; se aplica lo más prudente",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: la pantalla también muestra la contradicción",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A2: la cantidad llega al evaluador (detalle: «Cantidad: 2»)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] precaución: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] precaución: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] precaución: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] precaución: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] precaución: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: precaución es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] incompatible: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] incompatible: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] incompatible: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] incompatible: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] incompatible: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: incompatible es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] información insuficiente: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] información insuficiente: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] información insuficiente: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] información insuficiente: al tocar a AIRI se lee el mensaje completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] información insuficiente: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: información insuficiente es el estado real del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: insuficiente no se presenta como compatible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4 (error recuperable): volumen no válido → mensaje claro en pantalla y en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras corregir el volumen: la pantalla muestra el estado del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras corregir el volumen: la mascota dice lo que se deriva del resultado real",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras corregir el volumen: el mensaje se muestra (o queda como aviso pendiente si taparía controles) y llega al lector",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras corregir el volumen: el globo no tapa ningún control",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A6: al cambiar de escenario el resultado se marca",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A4: los ejemplos ficticios se rotulan también en la mascota",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] A6: un ejemplo no se marca como desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M4: hay ayuda rápida opcional y está cerrada por defecto",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M4: la ayuda cubre cantidad, escenarios y mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M6: contraste WCAG AA en Compatibilidad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] B3: la preferencia se guarda (sin datos sensibles)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] B3: con los avisos desactivados, cambiar de sección no abre el globo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] B3: el texto se actualiza igualmente (al tocar a AIRI se puede leer)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M3: «Volver arriba» visible, con nombre claro y sin solaparse con AIRI",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] M3: «Volver arriba» lleva al inicio de la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin peticiones a servicios externos",
+   "detalle": ""
+  }
+ ]
+}

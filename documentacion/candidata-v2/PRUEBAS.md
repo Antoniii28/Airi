@@ -1,0 +1,80 @@
+# Candidata v2 · Pruebas
+
+Ejecutadas el 2026-11-22 sobre el código final de la rama (`cab5cfa` + documentación), en Windows 11 con Chrome
+estable (Playwright). `<ruta>` = `C:/Program Files/Google/Chrome/Application/chrome.exe`.
+
+## Unitarias, integración y generadores
+
+| Suite | Comando | Resultado |
+|---|---|---|
+| Motor (Python) | `python -m unittest discover -s motor/pruebas` | **84/84** |
+| Motor (Node, paridad) | `node --test interfaz/motor/pruebas/motor.test.js` | **11/11** |
+| Chat (Node) | `node --test interfaz/chat/pruebas/habla.test.js interfaz/chat/pruebas/markdown.test.js` | **16/16** |
+| Mascota (Node) | `node --test interfaz/mascota/pruebas/*.test.js` | **42/42** |
+| Compatibilidad de Yair | `node --test compatibilidad/pruebas/compatibilidad.test.js` | **26/26** |
+| Ejemplos al día | `node compatibilidad/herramientas/generar_ejemplos.js --comprobar` | correcto |
+| Fichas de Brayan al día | `python especies/herramientas/generar_fichas.py --comprobar` | **79 validadas** |
+| Integración + explicaciones | `node --test integracion/pruebas/integracion.test.js integracion/pruebas/explicaciones.test.js` | **22/22** (antes 20) |
+| Worker del piloto | `cd publico && node --test` | **57/57** |
+| Servidor y control de uso | `python -m unittest discover -s tests` | **8/8** |
+| Servidor del chat | `python -m unittest discover -s chat/pruebas` | **32/32** (antes 29); 31/31 en 5 repeticiones seguidas antes de añadir la prueba nº 32 |
+
+## Navegador (E2E)
+
+| Prueba | Comando | Resultado final |
+|---|---|---|
+| **Uso real de la v2 (nueva)** | `python integracion/pruebas/e2e_candidata_v2.py --chrome <ruta>` | **347/347** (5 vistas: escritorio claro y oscuro, tableta, móvil claro y oscuro) |
+| Uso real de la v1 | `python integracion/pruebas/e2e_candidata.py --chrome <ruta> --capturas <carpeta> --informe <archivo>` | **319/319** |
+| Explicaciones v1.1 | `python integracion/pruebas/e2e_explicaciones.py --chrome <ruta> --evidencias <carpeta>` | **255/255** |
+| Análisis del agua | `python interfaz/motor/pruebas/e2e_analisis.py --chrome <ruta>` | **60/60** en 6 de 7 ejecuciones (véase abajo) |
+| Mascota | `python interfaz/mascota/pruebas/e2e_mascota.py --chrome <ruta>` | **76/76** |
+| Piloto con la CSP de producción | `python publico/pruebas/e2e_piloto.py --chrome <ruta>` | **37/37** |
+| Chat (Gemini simulado) | `python interfaz/chat/pruebas/e2e_chat.py --chrome <ruta>` | **35/35** (nueva en la batería) |
+| Micrófono (simulado) | `python interfaz/chat/pruebas/e2e_microfono.py --chrome <ruta>` | **41/41** (nueva en la batería) |
+| «Pensando» | `python interfaz/chat/pruebas/e2e_pensando.py --chrome <ruta>` | **17/17** (nueva en la batería) |
+| Voz del chat (simulada) | `python interfaz/chat/pruebas/e2e_voz_chat.py --chrome <ruta>` | **24/24** en 3 de 4 ejecuciones (véase abajo) |
+
+Ninguna prueba usa códigos personales reales ni el servicio público de chat: Gemini, la voz, el micrófono, Turnstile
+y Cloudflare están simulados. Ninguna hizo peticiones externas.
+
+### Qué comprueba la E2E de la v2
+
+Coherencia (en cada caso se recalcula en la página `AIRICompatibilidad.evaluar → explicarCompatibilidad →
+mensajeMascota` con la misma entrada):
+
+- La pantalla muestra el estado del evaluador y la mascota dice exactamente el mensaje derivado de él, en 6 casos:
+  compatible documentado, precaución, incompatible, información insuficiente, contradicción entre fuentes, y datos
+  no válidos o error recuperable.
+- La cantidad llega al evaluador («Cantidad: 2» en el detalle).
+- El mensaje llega a la región `aria-live` y el globo nunca deja el centro de un control debajo.
+
+Uso:
+
+- Mensaje de entrada en Compatibilidad, sin repetirse al volver.
+- − / + con ratón y teclado, límites 1 y 20, número escrito, foco tras quitar una especie y tras un error.
+- Resultado desactualizado (cantidad, quitar especie, escenario) y aviso retirado al volver a lo evaluado.
+- Globo compacto, «Ver mensaje completo» y aviso pendiente.
+- «Avisos de sección» (se guarda y se respeta).
+- «Volver arriba» (rótulo, sin solaparse con AIRI, lleva al inicio).
+- Ayuda rápida y ficha del tiburón bambú con su crédito.
+
+Accesibilidad: contraste WCAG AA de toda la sección en ambos temas, foco visible con el tabulador, objetivos de al
+menos 24 px y ningún desplazamiento horizontal.
+
+## Fallos intermitentes (no ocultos)
+
+| Prueba | Ejecuciones | Observación |
+|---|---|---|
+| `e2e_analisis.py` | 1 fallo en 7 (clic que esperó 30 s a «Validar entradas») | No se reprodujo en una sonda; las otras 6 dieron 60/60 |
+| `e2e_voz_chat.py`, «movimiento reducido: indica que habla» | 1 fallo en 4 en la v2; 0 de 1 en la v1.1 | Pasa aislado; la prueba espera 150 ms tras pulsar «Escuchar» |
+| Chat (Python) | Antes de la v2: ~1 de 5 | **Causa encontrada y corregida** (cuerpo sin leer al rechazar); 0 fallos después |
+
+## Defectos que encontraron las pruebas durante el desarrollo
+
+Están registrados en `AUDITORIA.md` (F8–F12, F17–F21). Las pruebas que se adaptaron lo hicieron por un cambio de
+comportamiento intencionado y documentado (`CAMBIOS.md`), nunca para ocultar un fallo.
+
+## Evidencias
+
+`evidencias/`: 36 capturas JPEG (2,9 MB) y `resultados_e2e_v2.json` con las 347 comprobaciones. Los nombres siguen
+el patrón `caso_vista_tema.jpg`.
