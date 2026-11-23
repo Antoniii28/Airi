@@ -88,7 +88,7 @@ test("el paquete de ejemplos contiene los 11 ejemplos con entrada y salida", () 
   const ctx = {};
   new Function("window", leer("compatibilidad/ejemplos/airi-compat-ejemplos.js"))(ctx);
   const ej = ctx.AIRICompatEjemplos;
-  assert.equal(Object.keys(ej).length, 11);
+  assert.equal(Object.keys(ej).length, 13);   // v2: + r06 (compatible documentado) y r07 (contradicción)
   for (const [k, v] of Object.entries(ej)) assert.ok(v.entrada && v.salida && v.salida.estado_global, k);
 });
 

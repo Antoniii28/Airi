@@ -291,7 +291,12 @@ test("fichas reales de Brayan: resultados esperados", { skip: CON_FICHAS ? false
   const ids = new Set(real.especies.map((e) => e.id));
   for (const id of ["amphiprion_ocellaris", "zebrasoma_flavescens", "lysmata_amboinensis", "zanclus_cornutus"]) assert.ok(ids.has(id), id);
   // Sin conflictos documentados pero sin evidencia positiva: sin_datos.
-  assert.equal(C.evaluar({ especies: ["amphiprion_ocellaris", "lysmata_amboinensis"] }, real).estado_global, "sin_datos");
+  // (Candidata v2: payaso + camarón limpiador ya tiene una relación positiva con fuente; se usa otro par sin evidencia.)
+  assert.equal(C.evaluar({ especies: ["amphiprion_ocellaris", "nemateleotris_magnifica"] }, real).estado_global, "sin_datos");
+  // Con una relación positiva verificada y sin motivos en contra: compatible, y el motivo cita su fuente.
+  const lim = C.evaluar({ especies: ["amphiprion_ocellaris", "lysmata_amboinensis"] }, real);
+  assert.equal(lim.estado_global, "compatible");
+  assert.ok(lim.pares[0].motivos.some((m) => m.criterio === "relacion" && m.efecto === "compatible" && m.fuentes.length));
   // Pacífico con semiagresivo y ambos territoriales.
   const p = C.evaluar({ especies: ["amphiprion_ocellaris", "zebrasoma_flavescens"] }, real).pares[0];
   assert.equal(p.estado, "precaucion");

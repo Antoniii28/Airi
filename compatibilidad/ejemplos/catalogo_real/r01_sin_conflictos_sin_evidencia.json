@@ -3,7 +3,7 @@
  "entrada": {
   "especies": [
    "amphiprion_ocellaris",
-   "lysmata_amboinensis"
+   "nemateleotris_magnifica"
   ]
  },
  "salida": {
@@ -20,18 +20,18 @@
     "nombre_cientifico": "Amphiprion ocellaris"
    },
    {
-    "id": "lysmata_amboinensis",
+    "id": "nemateleotris_magnifica",
     "cantidad": 1,
     "encontrada": true,
-    "nombre_comun": "Camarón limpiador",
-    "nombre_cientifico": "Lysmata amboinensis"
+    "nombre_comun": "Pez fuego",
+    "nombre_cientifico": "Nemateleotris magnifica"
    }
   ],
   "pares": [
    {
     "especies": [
      "amphiprion_ocellaris",
-     "lysmata_amboinensis"
+     "nemateleotris_magnifica"
     ],
     "estado": "sin_datos",
     "etiqueta": "Faltan datos",
@@ -42,10 +42,10 @@
       "criterio": "temperatura",
       "nombre": "Rangos de temperatura",
       "efecto": "sin_conflicto",
-      "texto": "Los rangos documentados coinciden entre 22.2 y 25.6 °C. Pez payaso común: 22.2–25.6 °C; Camarón limpiador: 22.2–25.6 °C. Compartir rango no demuestra que puedan convivir.",
+      "texto": "Los rangos documentados coinciden entre 22.2 y 25.6 °C. Pez payaso común: 22.2–25.6 °C; Pez fuego: 22.2–25.6 °C. Compartir rango no demuestra que puedan convivir.",
       "fuentes": [
        "liveaquaria_amphiprion_ocellaris",
-       "liveaquaria_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      },
@@ -53,10 +53,10 @@
       "criterio": "ph",
       "nombre": "Rangos de pH",
       "efecto": "sin_conflicto",
-      "texto": "Los rangos documentados coinciden entre 8.1 y 8.4 pH. Pez payaso común: 8.1–8.4 pH; Camarón limpiador: 8.1–8.4 pH. Compartir rango no demuestra que puedan convivir.",
+      "texto": "Los rangos documentados coinciden entre 8.1 y 8.4 pH. Pez payaso común: 8.1–8.4 pH; Pez fuego: 8.1–8.4 pH. Compartir rango no demuestra que puedan convivir.",
       "fuentes": [
        "liveaquaria_amphiprion_ocellaris",
-       "liveaquaria_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "media"
      },
@@ -64,10 +64,10 @@
       "criterio": "temperamento",
       "nombre": "Temperamento",
       "efecto": "sin_conflicto",
-      "texto": "Temperamentos documentados: Pez payaso común «pacifico», Camarón limpiador «pacifico».",
+      "texto": "Temperamentos documentados: Pez payaso común «pacifico», Pez fuego «pacifico».",
       "fuentes": [
        "liveaquaria_amphiprion_ocellaris",
-       "liveaquaria_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      }
@@ -92,52 +92,47 @@
       "confianza": "baja"
      },
      {
-      "especie": "lysmata_amboinensis",
+      "especie": "nemateleotris_magnifica",
       "tipo": "condicion",
-      "texto": "Compañeros pacíficos.",
+      "texto": "Acuario con tapa, porque salta.",
       "fuentes": [
-       "liveaquaria_lysmata_amboinensis",
-       "sealifebase_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      },
      {
-      "especie": "lysmata_amboinensis",
+      "especie": "nemateleotris_magnifica",
       "tipo": "condicion",
-      "texto": "Yodo suficiente para que mude y crezca.",
+      "texto": "Es tímido: necesita varias zonas de refugio entre las rocas.",
       "fuentes": [
-       "liveaquaria_lysmata_amboinensis",
-       "sealifebase_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      },
      {
-      "especie": "lysmata_amboinensis",
-      "tipo": "riesgo",
-      "texto": "Peces halcón, peces león y camarones o cangrejos depredadores pueden comérselo.",
+      "especie": "nemateleotris_magnifica",
+      "tipo": "condicion",
+      "texto": "Un solo ejemplar o una pareja ya formada.",
       "fuentes": [
-       "liveaquaria_lysmata_amboinensis",
-       "sealifebase_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      },
      {
-      "especie": "lysmata_amboinensis",
+      "especie": "nemateleotris_magnifica",
       "tipo": "riesgo",
-      "texto": "No tolera nitratos altos.",
+      "texto": "Agresión hacia otros ejemplares de su especie.",
       "fuentes": [
-       "liveaquaria_lysmata_amboinensis",
-       "sealifebase_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      },
      {
-      "especie": "lysmata_amboinensis",
+      "especie": "nemateleotris_magnifica",
       "tipo": "riesgo",
-      "texto": "No tolera medicamentos con cobre ni cambios bruscos de salinidad, pH u oxígeno; requiere aclimatación por goteo.",
+      "texto": "Salta fuera del acuario cuando se estresa.",
       "fuentes": [
-       "liveaquaria_lysmata_amboinensis",
-       "sealifebase_lysmata_amboinensis"
+       "liveaquaria_nemateleotris_magnifica"
       ],
       "confianza": "baja"
      }
@@ -164,15 +159,10 @@
     "url": "https://www.liveaquaria.com/products/ocellaris-clownfish",
     "tipo": "comercial"
    },
-   "liveaquaria_lysmata_amboinensis": {
-    "titulo": "LiveAquaria — Scarlet Skunk Cleaner Shrimp",
-    "url": "https://www.liveaquaria.com/products/scarlet-skunk-cleaner-shrimp",
+   "liveaquaria_nemateleotris_magnifica": {
+    "titulo": "LiveAquaria — Firefish Goby",
+    "url": "https://www.liveaquaria.com/products/firefish",
     "tipo": "comercial"
-   },
-   "sealifebase_lysmata_amboinensis": {
-    "titulo": "SeaLifeBase — Lysmata amboinensis",
-    "url": "https://www.sealifebase.se/summary/Lysmata-amboinensis.html",
-    "tipo": "biología"
    }
   },
   "aviso": "Evaluación orientativa basada en las fichas y fuentes del catálogo. No garantiza la convivencia ni el bienestar de los organismos; la falta de datos nunca equivale a compatibilidad. Las decisiones sobre introducir animales las toma una persona."

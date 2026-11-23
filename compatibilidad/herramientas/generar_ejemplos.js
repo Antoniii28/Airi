@@ -36,10 +36,14 @@ const PRUEBA = {
   }
 };
 
-// Fichas reales (catálogo de Brayan). Mientras ninguna tenga «convivencia.relaciones»,
-// ningún resultado real puede ser «compatible».
+// Fichas reales (catálogo de Brayan). Un resultado real solo es «compatible» si alguna ficha tiene una
+// relación positiva en «convivencia.relaciones» con fuente registrada y no hay motivos en contra.
+// Candidata v2: r01 usa un par que sigue sin evidencia (payaso + camarón limpiador ya la tiene, ver r06);
+// r06 y r07 muestran la primera compatibilidad documentada y una contradicción entre fuentes.
 const REALES = {
-  "r01_sin_conflictos_sin_evidencia": { especies: ["amphiprion_ocellaris", "lysmata_amboinensis"] },
+  "r01_sin_conflictos_sin_evidencia": { especies: ["amphiprion_ocellaris", "nemateleotris_magnifica"] },
+  "r06_compatible_documentado": { especies: ["amphiprion_ocellaris", "lysmata_amboinensis"] },
+  "r07_contradiccion_misma_especie": { especies: [{ id: "lysmata_amboinensis", cantidad: 2 }] },
   "r02_precaucion_temperamento": { especies: ["amphiprion_ocellaris", "zebrasoma_flavescens"] },
   "r03_precaucion_misma_especie": { especies: [{ id: "zebrasoma_flavescens", cantidad: 2 }] },
   "r04_sin_ph_documentado": { especies: ["zanclus_cornutus", "forcipiger_flavissimus"] },

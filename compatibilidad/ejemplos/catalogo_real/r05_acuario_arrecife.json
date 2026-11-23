@@ -232,10 +232,10 @@
      "amphiprion_ocellaris",
      "lysmata_amboinensis"
     ],
-    "estado": "sin_datos",
-    "etiqueta": "Faltan datos",
+    "estado": "compatible",
+    "etiqueta": "Compatible",
     "contradiccion": false,
-    "resumen": "Información insuficiente: no se detectaron conflictos, pero ninguna fuente confirma que puedan convivir.",
+    "resumen": "Compatible de forma orientativa: hay convivencia declarada con fuente y no se detectaron conflictos.",
     "motivos": [
      {
       "criterio": "temperatura",
@@ -267,6 +267,16 @@
       "fuentes": [
        "liveaquaria_amphiprion_ocellaris",
        "liveaquaria_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     },
+     {
+      "criterio": "relacion",
+      "nombre": "Convivencia declarada en la ficha",
+      "efecto": "compatible",
+      "texto": "Ficha de Camarón limpiador: La fuente incluye a los peces payaso entre los compañeros compatibles. (aplica a Pez payaso común)",
+      "fuentes": [
+       "saltwaterfish_lysmata_amboinensis"
       ],
       "confianza": "baja"
      }
@@ -863,6 +873,11 @@
     "url": "https://www.liveaquaria.com/products/scarlet-skunk-cleaner-shrimp",
     "tipo": "comercial"
    },
+   "saltwaterfish_lysmata_amboinensis": {
+    "titulo": "Saltwaterfish — Cleaner Shrimp",
+    "url": "https://www.saltwaterfish.com/product-cleaner-shrimp",
+    "tipo": "comercial"
+   },
    "sealifebase_lysmata_amboinensis": {
     "titulo": "SeaLifeBase — Lysmata amboinensis",
     "url": "https://www.sealifebase.se/summary/Lysmata-amboinensis.html",
@@ -872,11 +887,6 @@
     "titulo": "FishBase — Amphiprion ocellaris, Clown anemonefish",
     "url": "https://www.fishbase.se/summary/Amphiprion-ocellaris.html",
     "tipo": "biología"
-   },
-   "saltwaterfish_lysmata_amboinensis": {
-    "titulo": "Saltwaterfish — Cleaner Shrimp",
-    "url": "https://www.saltwaterfish.com/product-cleaner-shrimp",
-    "tipo": "comercial"
    }
   },
   "aviso": "Evaluación orientativa basada en las fichas y fuentes del catálogo. No garantiza la convivencia ni el bienestar de los organismos; la falta de datos nunca equivale a compatibilidad. Las decisiones sobre introducir animales las toma una persona."

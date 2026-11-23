@@ -23,7 +23,9 @@
     {file:"catalogo_real/r02_precaucion_temperamento.json",label:"Precaución por temperamento",ficticio:false},
     {file:"catalogo_real/r03_precaucion_misma_especie.json",label:"Precaución: misma especie (catálogo real)",ficticio:false},
     {file:"catalogo_real/r04_sin_ph_documentado.json",label:"pH sin documentar",ficticio:false},
-    {file:"catalogo_real/r05_acuario_arrecife.json",label:"Evaluación de acuario de arrecife",ficticio:false}
+    {file:"catalogo_real/r05_acuario_arrecife.json",label:"Evaluación de acuario de arrecife",ficticio:false},
+    {file:"catalogo_real/r06_compatible_documentado.json",label:"Compatibilidad documentada (pez payaso + camarón limpiador)",ficticio:false},
+    {file:"catalogo_real/r07_contradiccion_misma_especie.json",label:"Fuentes contradictorias (2 camarones limpiadores)",ficticio:false}
   ];
   const select=document.getElementById("compat-ejemplo"), escenario=document.getElementById("compat-escenario"), salida=document.getElementById("compat-resultado");
   const buscar=document.getElementById("compat-buscar"), sugerencias=document.getElementById("compat-sugerencias");

@@ -1,6 +1,6 @@
 /* ═══ AIRI · Catálogo de fichas de especies (GENERADO, no editar) ═══
    Origen: especies/datos/catalogo_inicial.json · generador: especies/herramientas/generar_fichas.py
-   catalogo_inicial.json  sha256 44767284599ad3a512694738a40ec5eb449759053c2c19455204628b27b30159 */
+   catalogo_inicial.json  sha256 477ee5751c09862065bd62d9a8f1f38b5228e82a85d24fa8c4683cb640423be7 */
 (function (raiz) {
   "use strict";
   var datos = {
@@ -1384,6 +1384,18 @@
    "tipo": "comercial",
    "titulo": "Quality Marine — A Copper Show Stopper",
    "url": "https://www.qualitymarine.com/news/a-copper-show-stopper/",
+   "fecha_consulta": "2026-11-22"
+  },
+  "saltwaterfish_nassarius_atlantic": {
+   "tipo": "comercial",
+   "titulo": "Saltwaterfish — Nassarius Snail (Atlantic)",
+   "url": "https://www.saltwaterfish.com/product-nassarius-snail-atlantic",
+   "fecha_consulta": "2026-11-22"
+  },
+  "qualitymarine_lysmata_amboinensis_articulo": {
+   "tipo": "comercial",
+   "titulo": "Quality Marine — The Kind of Skunk You Want",
+   "url": "https://www.qualitymarine.com/news/the-kind-of-skunk-you-want/",
    "fecha_consulta": "2026-11-22"
   }
  },
@@ -7761,7 +7773,92 @@
      "liveaquaria_lysmata_amboinensis",
      "sealifebase_lysmata_amboinensis"
     ],
-    "confianza": "baja"
+    "confianza": "baja",
+    "relaciones": [
+     {
+      "con": {
+       "id": "lysmata_wurdemanni"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente indica que se lleva bien con el camarón pimienta.",
+      "cita": "They get along well with peppermint shrimp (Lysmata wurdemanni), usually not noticing them at all.",
+      "fuentes": [
+       "qualitymarine_lysmata_amboinensis_articulo"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "misma_especie": true
+      },
+      "efecto": "precaucion",
+      "motivo": "Quality Marine indica que es pacífico con casi todo, salvo con otros camarones de su especie.",
+      "cita": "They are very peaceful with just about everything, with the sole exception of other Skunk Shrimp",
+      "nota": "Contradice a Saltwaterfish («can be kept with their own species»): se conservan ambas relaciones y el evaluador muestra la contradicción.",
+      "fuentes": [
+       "qualitymarine_lysmata_amboinensis_articulo"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "misma_especie": true
+      },
+      "efecto": "compatible",
+      "motivo": "Saltwaterfish indica que puede mantenerse con ejemplares de su propia especie.",
+      "cita": "They are very peaceful and can be kept with their own species",
+      "nota": "Contradice a Quality Marine («with the sole exception of other Skunk Shrimp»): se conservan ambas relaciones.",
+      "fuentes": [
+       "saltwaterfish_lysmata_amboinensis"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "genero": "Amphiprion"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente incluye a los peces payaso entre los compañeros compatibles.",
+      "cita": "Five Compatible Tank Mates for the Cleaner Shrimp: […] Peaceful and popular, clownfish are excellent tank mates for the Cleaner Shrimp.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_lysmata_amboinensis"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "id": "nemateleotris_magnifica"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente incluye al pez fuego entre los compañeros compatibles.",
+      "cita": "Five Compatible Tank Mates for the Cleaner Shrimp: […] Firefish (Nemateleotris magnifica) share a compatible tank environment with the shrimp.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_lysmata_amboinensis"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "id": "gramma_loreto"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente incluye al gramma real entre los compañeros compatibles.",
+      "cita": "Five Compatible Tank Mates for the Cleaner Shrimp: […] Royal Gramma (Gramma loreto)",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_lysmata_amboinensis"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     }
+    ]
    },
    "conservacion": {
     "uicn": "No evaluado por la UICN, según SeaLifeBase",
@@ -13324,7 +13421,51 @@
     "fuentes": [
      "liveaquaria_nassarius_sp"
     ],
-    "confianza": "baja"
+    "confianza": "baja",
+    "relaciones": [
+     {
+      "con": {
+       "id": "paguristes_cadenati"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente lo incluye entre las especies compatibles con el caracol Nassarius.",
+      "cita": "Here are five compatible species to consider: […] Scarlet Hermit Crab (Paguristes cadenati): These hermit crabs are excellent companions for Nassarius Snails",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_nassarius_atlantic"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "id": "lysmata_wurdemanni"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente lo incluye entre las especies compatibles con el caracol Nassarius.",
+      "cita": "Here are five compatible species to consider: […] Peppermint Shrimp (Lysmata wurdemanni)",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_nassarius_atlantic"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "genero": "Lysmata"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente indica que los camarones limpiadores (Lysmata) pueden convivir pacíficamente con el caracol Nassarius.",
+      "cita": "Cleaner Shrimp (Lysmata spp.): […] can peacefully coexist with Nassarius Snails.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_nassarius_atlantic"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     }
+    ]
    },
    "conservacion": {
     "uicn": "No aplica (ficha de género)",
@@ -20952,7 +21093,67 @@
     "fuentes": [
      "liveaquaria_lysmata_wurdemanni"
     ],
-    "confianza": "baja"
+    "confianza": "baja",
+    "relaciones": [
+     {
+      "con": {
+       "genero": "Amphiprion"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente indica que los peces payaso pueden convivir con el camarón pimienta.",
+      "cita": "Clownfish (Amphiprion spp.): Clownfish are peaceful and can coexist with Peppermint Shrimp in a reef environment.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_lysmata_wurdemanni"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "familia": "Blenniidae",
+       "temperamento": "pacifico"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente indica que los blenios pacíficos pueden convivir con el camarón pimienta.",
+      "cita": "Blennies (e.g., Tailspot Blenny): Peaceful blennies can cohabitate with Peppermint Shrimp, adding diversity to the tank.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_lysmata_wurdemanni"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "familia": "Gobiidae",
+       "temperamento": "pacifico"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente indica que los gobios pequeños y pacíficos pueden compartir acuario con el camarón pimienta.",
+      "cita": "Gobies (e.g., Yellow Watchman Goby): These small, peaceful fish can share the tank with Peppermint Shrimp.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja. El pez fuego figura en el catálogo con familia «Gobiidae (WoRMS)» y no se selecciona aquí.",
+      "fuentes": [
+       "saltwaterfish_lysmata_wurdemanni"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     },
+     {
+      "con": {
+       "id": "pterapogon_kauderni"
+      },
+      "efecto": "compatible",
+      "motivo": "La fuente pone al cardenal de Banggai como ejemplo de cardenal compatible con el camarón pimienta.",
+      "cita": "Cardinalfish (e.g., Banggai Cardinalfish): Peaceful and visually appealing, cardinalfish can make compatible tank mates.",
+      "nota": "Lista comercial de «compañeros compatibles»: recomendación de mantenimiento, no un estudio. Confianza baja.",
+      "fuentes": [
+       "saltwaterfish_lysmata_wurdemanni"
+      ],
+      "confianza": "baja",
+      "verificada": "2026-11-22"
+     }
+    ]
    },
    "conservacion": {
     "uicn": "No evaluado por la UICN, según SeaLifeBase",
