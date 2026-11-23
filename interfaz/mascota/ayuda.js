@@ -35,6 +35,9 @@
   // Menú de acciones. «pestana» marca la opción recomendada en cada pantalla.
   var ACCIONES = [
     { id: "proyecto", texto: "¿Qué puedes hacer?", pestana: "inicio" },
+    // Candidata v2 (resumen integral): solo aparece cuando hay algún resultado propio que resumir.
+    // El texto lo da window.airiResumen (interfaz/explicaciones/resumen-prototipo.js) a partir de AIRIResumen.
+    { id: "resumen", texto: "Resúmeme mi acuario", requiere: "resultados" },
     { id: "agua", texto: "Ayúdame con los parámetros del agua", pestana: "agua" },
     { id: "especies", texto: "Explícame las fichas de especies", pestana: "especies" },
     { id: "compatibilidad", texto: "Explícame la compatibilidad", pestana: "compatibilidad" },   // candidata v2
@@ -56,10 +59,12 @@
       texto: "Guardé los ajustes de voz. Pulsa «Activar voz» cuando quieras escucharme." }
   };
 
-  /** Acciones ordenadas: primero la que corresponde a la pestaña actual. */
-  function accionesPara(pestana) {
-    var recomendada = ACCIONES.filter(function (a) { return a.pestana === pestana; });
-    var resto = ACCIONES.filter(function (a) { return a.pestana !== pestana; });
+  /** Acciones ordenadas: primero la que corresponde a la pestaña actual. contexto.resultados: hay algo que resumir. */
+  function accionesPara(pestana, contexto) {
+    contexto = contexto || {};
+    var visibles = ACCIONES.filter(function (a) { return a.requiere !== "resultados" || contexto.resultados === true; });
+    var recomendada = visibles.filter(function (a) { return a.pestana === pestana; });
+    var resto = visibles.filter(function (a) { return a.pestana !== pestana; });
     return recomendada.concat(resto).map(function (a) {
       return { id: a.id, texto: a.texto, recomendada: a.pestana === pestana };
     });

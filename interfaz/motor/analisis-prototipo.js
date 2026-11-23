@@ -234,7 +234,17 @@
   }
 
   // ── Conexión con el formulario ────────────────────────────────────────────
-  var api = { ultimo: null, mensajeMascota: mensajeMascota, renderizar: renderizar, leerFormulario: leerFormulario };
+  // Candidata v2 (resumen integral): lo que se validó, para saber si el resultado sigue vigente.
+  function entradaActual() {
+    var origen = document.getElementById("origen");
+    var m = leerFormulario(), e = { origen: origen ? origen.value : null };
+    Object.keys(m).forEach(function (k) { e[k] = String(m[k].valor).trim(); });
+    return JSON.stringify(e);
+  }
+  /** true si el formulario ya no coincide con lo validado (se cambió algún valor o el origen después de validar). */
+  function desactualizado() { return !!(api.ultimo && api.ultimo.entrada !== entradaActual()); }
+  var api = { ultimo: null, mensajeMascota: mensajeMascota, renderizar: renderizar, leerFormulario: leerFormulario,
+    desactualizado: desactualizado };
   window.airiAnalisis = api;
 
   var boton = document.getElementById("evaluar");
@@ -246,7 +256,7 @@
       try {
         var origen = document.getElementById("origen");
         var inf = Motor.evaluar(leerFormulario(), null, origen ? origen.value : null);
-        api.ultimo = { informe: inf, mensaje: mensajeMascota(inf) };
+        api.ultimo = { informe: inf, mensaje: mensajeMascota(inf), entrada: entradaActual() };
         marcarPasoFormato();
         var contenedor = document.createElement("div");
         contenedor.className = "airi-a-contenedor";
@@ -262,7 +272,10 @@
       }
     });
   }
-  if (limpiar) limpiar.addEventListener("click", function () { api.ultimo = null; });
+  if (limpiar) limpiar.addEventListener("click", function () {
+    api.ultimo = null;
+    document.dispatchEvent(new CustomEvent("airi:analisis-limpio"));   // candidata v2: el resumen deja de mostrar el agua
+  });
 
   // Candidata v2: aquí se SOBRESCRIBÍAN en tiempo de ejecución los textos de la mascota y de la ayuda (v0.4). Esa
   // segunda lista quedó desactualizada («no evalúo compatibilidad entre especies»). Ahora todos esos textos salen de

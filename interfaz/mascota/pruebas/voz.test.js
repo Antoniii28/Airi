@@ -136,8 +136,8 @@ test("almacenamiento bloqueado no impide usar la voz", () => {
 // ── Ayuda ───────────────────────────────────────────────────────────────────
 // Candidata v2: las respuestas se generan con AIRICapacidades. Las pruebas de v0.2–v0.4 fijaban textos que ya eran falsos
 // («no evalúo compatibilidad», «no indico si un valor es adecuado», «seis fichas»); ahora exigen la verdad actual.
-test("el menú tiene las acciones de v0.2, «Explícame la compatibilidad» (v2) y «Ajustes de voz» (v0.3)", () => {
-  assert.deepEqual(A.ACCIONES.map((a) => a.texto), ["¿Qué puedes hacer?", "Ayúdame con los parámetros del agua",
+test("el menú tiene las acciones de v0.2, «Resúmeme mi acuario» y «Explícame la compatibilidad» (v2) y «Ajustes de voz» (v0.3)", () => {
+  assert.deepEqual(A.ACCIONES.map((a) => a.texto), ["¿Qué puedes hacer?", "Resúmeme mi acuario", "Ayúdame con los parámetros del agua",
     "Explícame las fichas de especies", "Explícame la compatibilidad", "¿Qué funciones llegarán después?",
     "Repetir mensaje", "Silenciar AIRI", "Ajustes de voz"]);
 });
@@ -149,6 +149,18 @@ test("la acción de la pestaña actual va primero y marcada como recomendada", (
     assert.equal(l[0].id, id); assert.equal(l[0].recomendada, true);
     assert.equal(l.length, 8); assert.equal(l.filter((a) => a.recomendada).length, 1);
   }
+});
+
+test("«Resúmeme mi acuario» solo aparece cuando hay resultados que resumir, y nunca como recomendada", () => {
+  for (const pestana of ["inicio", "agua", "especies", "compatibilidad", "futuro"]) {
+    assert.ok(!A.accionesPara(pestana).some((a) => a.id === "resumen"), pestana + ": sin resultados no debe aparecer");
+    assert.ok(!A.accionesPara(pestana, { resultados: false }).some((a) => a.id === "resumen"), pestana);
+    const l = A.accionesPara(pestana, { resultados: true });
+    assert.equal(l.length, 9);
+    const r = l.find((a) => a.id === "resumen");
+    assert.ok(r && r.recomendada === false, pestana);
+  }
+  assert.equal(A.respuesta("resumen"), null, "el texto no es fijo: lo da el resumen de la sesión");
 });
 
 test("ayuda del agua: seis parámetros con sus unidades, qué compara el motor y qué queda sin referencia", () => {

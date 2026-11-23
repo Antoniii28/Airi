@@ -66,6 +66,16 @@
         if (interaccion) interaccion.cambiarPestana(pestana);
         mascota.cambiarModo(pestana === "inicio" ? "pecera" : "flotante");
         var m = M.MENSAJES_PESTANA[pestana] || M.MENSAJES_PESTANA.inicio;
+        // Candidata v2: al volver a Inicio con resultados nuevos, un único aviso breve del resumen (nunca repetido).
+        var R = window.airiResumen, novedad = pestana === "inicio" && R && typeof R.avisoNovedad === "function" ? R.avisoNovedad() : null;
+        if (novedad) {
+          vistas[pestana] = true;
+          if (mascota.avisos === false) {
+            mascota.decir(soloTexto(novedad));
+            if (mascota.elementos && mascota.elementos.abrirGlobo) mascota.elementos.abrirGlobo(false);
+          } else mascota.decir(novedad);
+          return;
+        }
         var repetida = vistas[pestana] === true;
         vistas[pestana] = true;
         if (pestana !== "inicio" && (repetida || mascota.avisos === false)) {

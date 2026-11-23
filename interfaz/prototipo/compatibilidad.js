@@ -284,6 +284,18 @@
     }else if(!vieja&&aviso){aviso.remove();salida.removeAttribute("data-desactualizado");}
   }
   [volumenIn,tipoIn,usarMed].forEach(c=>c&&c.addEventListener(c.type==="checkbox"||c.tagName==="SELECT"?"change":"input",revisarVigencia));
+  // Candidata v2 (resumen integral, José): se conserva la ÚLTIMA comparación propia (no los ejemplos de demostración)
+  // para que «Resumen de tu acuario» la lea. No se reevalúa: se guarda la salida tal como la dio el evaluador, junto
+  // con su firma, para saber si sigue vigente aunque después se consulte un ejemplo.
+  let ultimaComparacion=null;
+  window.airiCompat={
+    ultima(){
+      if(!ultimaComparacion)return null;
+      const u=ultimaComparacion,cambioAgua=u.usaMediciones&&JSON.stringify(informeAgua()||null)!==u.agua;
+      const desactualizado=firmaActual()!==u.firma||cambioAgua;
+      return {salida:u.salida,usaMediciones:u.usaMediciones,desactualizado,motivo:desactualizado?(cambioAgua?"mediciones":"seleccion"):null};
+    }
+  };
   escenario.addEventListener("change",()=>{
     estadoSeleccion.textContent=escenario.value
       ?(escenario.value==="solo_especies"?"Escenario seleccionado. Ahora elige al menos dos especies (o varios ejemplares de una).":"Escenario seleccionado. Elige una o más especies.")
@@ -369,6 +381,8 @@
       const resultado=window.AIRICompatibilidad.evaluar(entrada,catalogo);
       const detalle=render({salida:resultado},false,"comparacion");
       firmaEvaluada=firma;
+      const conMed=!!(acuario&&acuario.condiciones);
+      ultimaComparacion={salida:resultado,firma,usaMediciones:conMed,agua:conMed?JSON.stringify(informeAgua()||null):null};
       estadoSeleccion.textContent=escenario.value==="arrecife_300"
         ?"Evaluación generada con las especies seleccionadas y la configuración del acuario de arrecife de ejemplo."
         :escenario.value==="mi_acuario"?"Evaluación generada con las especies seleccionadas y los datos de tu acuario."

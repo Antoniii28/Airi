@@ -16,7 +16,7 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
-  var VERSION = "1.1.0";   // candidata v2: mensajeMascota y mensajeMascotaError
+  var VERSION = "1.2.0";   // candidata v2: mensajeMascota, mensajeMascotaError y «comparaciones» (para AIRIResumen)
   var AVISO = "Orientación basada en datos documentados y en tus mediciones. No es un diagnóstico ni garantiza la " +
     "convivencia o el bienestar de los organismos: la decisión la toma una persona.";
 
@@ -145,10 +145,17 @@
       hacer.push({ texto: "Mientras falten estos datos, AIRI no puede confirmar la convivencia: no la des por hecha.", base: "datos_faltantes" });
     hacer = unicos(hacer, function (h) { return h.texto; });
     var etiqueta = salida.etiqueta_global || estado;
+    // v1.2 (candidata v2): cada comparación tal como la dio el evaluador (la usa AIRIResumen; aquí no se evalúa nada).
+    var comparaciones = res.map(function (x, i) {
+      var principal = lista(x.r.motivos).filter(function (m) { return m.efecto === x.r.estado; })[0] || null;
+      return { indice: i, tipo: x.tipo, titulo: x.titulo, estado: x.r.estado, etiqueta: x.r.etiqueta || x.r.estado,
+        resumen: x.r.resumen || "", contradiccion: !!x.r.contradiccion,
+        motivo: principal ? { texto: principal.texto, fuentes: lista(principal.fuentes).slice() } : null };
+    });
     return { tipo: "compatibilidad", version: VERSION, estado: estado, etiqueta: etiqueta,
       que_significa: SIGNIFICA[estado] || "", contradiccion: contradiccion,
       por_que: porQue, falta: falta, que_hacer: hacer, aviso: AVISO,
-      evaluaciones: res.length };
+      evaluaciones: res.length, comparaciones: comparaciones };
   }
 
   // ── Parámetros del agua (motor) ──────────────────────────────────────────────────────────────────

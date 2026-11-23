@@ -15,7 +15,7 @@
 })(typeof window !== "undefined" ? window : globalThis, function (raiz) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";   // el resumen integral pasa de «prevista» a «disponible»
 
   // estado: «disponible» | «limitada» (funciona, con un límite explícito) | «prevista» (no existe aún) | «nunca»
   var CAPACIDADES = [
@@ -35,8 +35,8 @@
       texto: "respondo preguntas generales en el chat (experimental, con Gemini); esas respuestas son orientativas y no sustituyen a las evaluaciones de las otras secciones" },
     { id: "voz", seccion: null, estado: "disponible", modulo: "interfaz/mascota/voz.js",
       texto: "puedo leer mis mensajes en voz alta con las voces de tu navegador" },
-    { id: "resumen_integral", seccion: null, estado: "prevista", modulo: null,
-      texto: "todavía no hay un resumen conjunto del acuario: cada sección da su propio resultado" },
+    { id: "resumen_integral", corto: "reunir en un resumen tus resultados de agua y compatibilidad", seccion: "inicio", estado: "disponible", modulo: "interfaz/explicaciones/airi-resumen.js",
+      texto: "reúno en «Resumen de tu acuario» (en Inicio) los últimos resultados de Parámetros del agua y Compatibilidad de esta sesión, sin volver a evaluarlos, con los próximos pasos y lo que todavía no puedo evaluar" },
     { id: "fotografias", corto: "identificar peces por fotografía (con tu permiso y confirmación humana)", seccion: "futuro", estado: "prevista", modulo: null,
       texto: "identificar peces por fotografía, con tu permiso y confirmación humana" },
     { id: "app_movil", corto: "una posible aplicación móvil", seccion: "futuro", estado: "prevista", modulo: null,
@@ -68,14 +68,13 @@
     /** «¿Qué puedes hacer?» */
     proyecto: function () {
       return "Soy AIRI. En esta versión de prueba puedo " + lista(["agua_referencias", "fichas", "compatibilidad", "chat"]) +
-        ". " + mayuscula(texto("resumen_integral")) + ". No diagnostico enfermedades ni garantizo que el agua o los " +
+        ". Además, puedo " + texto("resumen_integral", true) + " (en Inicio). No diagnostico enfermedades ni garantizo que el agua o los " +
         "animales estén bien; las decisiones las toma siempre una persona. En cada sección puedo explicarte más.";
     },
     /** «¿Qué funciones llegarán después?» */
     futuro: function () {
-      return "Ya puedo " + lista(["agua_referencias", "fichas", "compatibilidad", "chat"]) + ", y leer mis mensajes en voz alta. " +
-        "Están previstas, pero todavía no disponibles: " + lista(["fotografias", "app_movil"]) + ". " +
-        mayuscula(texto("resumen_integral")) + ".";
+      return "Ya puedo " + lista(["agua_referencias", "fichas", "compatibilidad", "chat"]) + ". También puedo " + texto("resumen_integral", true) + " y leer mis mensajes en voz alta. " +
+        "Están previstas, pero todavía no disponibles: " + lista(["fotografias", "app_movil"]) + ".";
     },
     agua: function () {
       return "En Parámetros del agua escribe seis valores: temperatura en °C, pH, salinidad en ppt, amoníaco total en mg/L, " +

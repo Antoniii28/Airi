@@ -84,7 +84,9 @@ test("las funciones previstas no se anuncian como disponibles, y la sección «F
   assert.match(futuro, /Fotografías/); assert.match(futuro, /Aplicación móvil/);
   assert.doesNotMatch(futuro, /Compatibilidad|Parámetros|Chat/i, "una función disponible aparece como prevista");
   for (const t of [Ayuda.respuesta("proyecto").texto, Ayuda.respuesta("futuro").texto]) {
-    assert.match(t, /Todavía no hay un resumen conjunto del acuario/);
+    // Candidata v2: el resumen integral ya existe (antes «Todavía no hay un resumen conjunto del acuario»).
+    assert.match(t, /reunir en un resumen tus resultados de agua y compatibilidad/);
+    assert.doesNotMatch(t, /no hay un resumen conjunto/i);
     assert.doesNotMatch(t, /puedo identificar|identifico peces/i);
   }
   assert.match(Ayuda.respuesta("futuro").texto, /previstas, pero todavía no disponibles: identificar peces por fotografía/);
