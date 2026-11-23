@@ -176,8 +176,9 @@
     if (sinRef.length) falta.push({ clave: "sin_referencia", texto: unirNombres(sinRef) + ": AIRI no tiene todavía una referencia verificada para este perfil.",
       ayuda: "Se muestran tus valores, pero no se comparan con nada. No depende de ti.", aportable: false });
     var hacer = lista(inf.alertas).map(function (a) {
-      return { texto: a.nombre + ": " + (recom[a.parametro] || "Repite la medición y consulta con una persona con experiencia antes de decidir.") +
-        " (Motivo: " + a.motivo + ")", base: "alerta:" + a.parametro, fuentes: lista(a.fuentes).slice() };
+      // La diferencia respecto de la referencia ya está en «¿Por qué…?» (motivo del motor): aquí solo la acción.
+      return { texto: a.nombre + ": " + (recom[a.parametro] || "Repite la medición y consulta con una persona con experiencia antes de decidir."),
+        base: "alerta:" + a.parametro, fuentes: lista(a.fuentes).slice() };
     });
     var corregir = lista(inf.solicitudes).filter(function (s) { return s.tipo === "invalido"; }).map(function (s) { return porId[s.parametro].nombre; });
     var medir = lista(inf.solicitudes).filter(function (s) { return s.tipo === "faltante"; }).map(function (s) { return porId[s.parametro].nombre; });
