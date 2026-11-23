@@ -110,17 +110,25 @@
      Nivel 1 (visible): resultado principal, qué significa, por qué, qué falta y «¿Qué puedo hacer ahora?» (AIRIExplicaciones).
      Nivel 2 (desplegable): cada comparación con sus motivos, notas, intervalos y datos faltantes (contenido de Paola, sin cambios).
      Nivel 3 (desplegable): fuentes completas y en qué comparaciones se usan. */
-  function render(json,ficticio){
+  // Candidata v2 (José): la mascota interpreta el resultado YA calculado. Se emite «airi:compatibilidad» con un
+  // mensaje breve que AIRIExplicaciones construye a partir de la misma explicación que se muestra (sin reevaluar).
+  function avisar(detalle){try{document.dispatchEvent(new CustomEvent("airi:compatibilidad",{detail:detalle}));}catch(e){}}
+  function avisarError(texto){
+    const m=X&&typeof X.mensajeMascotaError==="function"?X.mensajeMascotaError(texto):{estado:"error",tipo:"error",texto:String(texto)};
+    avisar({estado:"error",mensaje:m});
+  }
+  function render(json,ficticio,origen){
     const data=json.salida||{},sources=data.fuentes||{},species=data.especies||[],names=new Map(species.map(s=>[s.id,s.nombre_comun||s.id]));
     const resultados=[...(data.pares||[]).map(x=>({x,t:(x.especies||[]).map(id=>names.get(id)||id).join(" + ")})),
       ...(data.acuario||[]).map(x=>({x,t:(names.get(x.especie)||x.especie)+" en el acuario"}))];
     let html=ficticio
       ?'<p class="compat-origen compat-origen-demo"><strong>Demostración ficticia:</strong> especies y fuentes inventadas para mostrar cómo se presentan los resultados. No es información biológica real.</p>'
       :'<p class="compat-origen"><strong>Evaluación con datos reales</strong> del catálogo de fichas '+esc(data.catalogo_version||"")+' (módulo de compatibilidad '+esc(data.version||"")+').</p>';
-    let explicado=false;
+    let explicado=false,explicacion=null;
     if(X&&typeof X.explicarCompatibilidad==="function"){
       try{
-        html+=X.renderResumen(X.explicarCompatibilidad(data),{id:"compat-x",fuente:ids=>ids&&ids.length?'<span class="airi-x-fuentes">Fuentes: '+sourceLinks(ids,sources)+'</span>':""});
+        explicacion=X.explicarCompatibilidad(data);
+        html+=X.renderResumen(explicacion,{id:"compat-x",fuente:ids=>ids&&ids.length?'<span class="airi-x-fuentes">Fuentes: '+sourceLinks(ids,sources)+'</span>':""});
         explicado=true;
       }catch(error){
         html+='<p class="compat-error" role="alert">No se pudo preparar la explicación en lenguaje sencillo. Los detalles de la evaluación siguen disponibles abajo.</p>';
@@ -145,6 +153,10 @@
     html+='<details class="airi-nivel compat-fuentes"><summary>Fuentes ('+Object.keys(sources).length+')</summary><ul>'+Object.entries(sources).map(([id,s])=>'<li>'+sourceLinks([id],sources)+' <small>('+esc(s.tipo||"tipo no indicado")+(s.no_registrada?", no registrada":"")+')'+(usos.has(id)?' · usada en: '+esc([...usos.get(id)].join("; ")):"")+'</small></li>').join("")+(Object.keys(sources).length?"":"<li>No se registraron fuentes.</li>")+'</ul></details>';
     html+=ficticio?'<p class="compat-aviso"><strong>Importante:</strong> este es un escenario ficticio de demostración. No representa información biológica real ni una recomendación para introducir organismos.</p>':'<p class="compat-aviso"><strong>Importante:</strong> resultado orientativo basado en las fichas y fuentes disponibles. No garantiza la convivencia ni el bienestar de los organismos. Revisa los motivos, la confianza y las fuentes; la decisión final requiere revisión humana.</p>';
     salida.innerHTML=html;salida.setAttribute("aria-busy","false");
+    salida.removeAttribute("data-desactualizado");
+    if(explicacion&&typeof X.mensajeMascota==="function")
+      return {estado:explicacion.estado,origen:origen||"ejemplo",ficticio:!!ficticio,mensaje:X.mensajeMascota(explicacion,{ficticio:!!ficticio})};
+    return null;
   }
   function mostrarCarga(m){salida.innerHTML='<p class="compat-cargando" role="status">'+esc(m)+'</p>';salida.setAttribute("aria-busy","true");}
   function cargarScript(url){return new Promise((resolve,reject)=>{if(window.AIRICompatibilidad)return resolve();const script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=()=>reject(new Error("No se pudo cargar el módulo de compatibilidad."));document.head.appendChild(script);});}
@@ -154,10 +166,34 @@
   let listaEspecies=[];
   let catalogoDisponible=false;
   const seleccionadas=new Map();
+  // Candidata v2 (A2): lista ordenada (orden de selección) con «Número de ejemplares» visible, botones − / + y
+  // campo editable (1–20, el límite que valida esta pantalla). Se conservan data-cantidad y data-quitar.
+  const MIN_EJ=1,MAX_EJ=20;
   function pintarEtiquetas(){
-    etiquetas.innerHTML=seleccionadas.size?Array.from(seleccionadas.values()).map(e=>'<span class="compat-etiqueta">'+esc(e.nombre)+
-      ' <label class="compat-cantidad"><span aria-hidden="true">×</span><input type="number" min="1" max="20" step="1" inputmode="numeric" value="'+esc(e.cantidad??1)+'" data-cantidad="'+esc(e.id)+'" aria-label="Número de ejemplares de '+esc(e.nombre)+'"></label>'+
-      ' <button type="button" class="compat-quitar" data-quitar="'+esc(e.id)+'" aria-label="Quitar '+esc(e.nombre)+'">×</button></span>').join(""):'<span class="muted">Aún no has seleccionado especies.</span>';
+    etiquetas.innerHTML=seleccionadas.size?'<ol class="compat-lista">'+Array.from(seleccionadas.values()).map(e=>{
+      const c=Number(e.cantidad??1),id=esc(e.id),n=esc(e.nombre),cid="compat-cant-"+id;
+      return '<li class="compat-etiqueta"><span class="compat-nombre">'+n+(e.cientifico?' <em>('+esc(e.cientifico)+')</em>':"")+'</span>'+
+        '<span class="compat-cantidad" role="group" aria-label="Número de ejemplares de '+n+'">'+
+        '<label class="compat-cantidad-et" for="'+cid+'">Número de ejemplares</label>'+
+        '<button type="button" class="compat-paso" data-menos="'+id+'" aria-label="Un ejemplar menos de '+n+'"'+(c<=MIN_EJ?' disabled':'')+'>−</button>'+
+        '<input id="'+cid+'" type="number" min="'+MIN_EJ+'" max="'+MAX_EJ+'" step="1" inputmode="numeric" value="'+esc(e.cantidad??1)+'" data-cantidad="'+id+'" aria-label="Número de ejemplares de '+n+'" aria-describedby="compat-cantidad-ayuda">'+
+        '<button type="button" class="compat-paso" data-mas="'+id+'" aria-label="Un ejemplar más de '+n+'"'+(c>=MAX_EJ?' disabled':'')+'>+</button></span>'+
+        '<button type="button" class="compat-quitar" data-quitar="'+id+'" aria-label="Quitar '+n+'"><span aria-hidden="true">×</span> Quitar</button></li>';
+    }).join("")+'</ol><p id="compat-cantidad-ayuda" class="compat-cantidad-ayuda"><small>El número de ejemplares importa: varios individuos de la misma especie pueden competir o pelear entre sí, y AIRI lo revisa con las fichas. AIRI <strong>no</strong> calcula si caben en tu acuario.</small></p>'
+      :'<span class="muted">Aún no has seleccionado especies.</span>';
+  }
+  function botonesPaso(id,c){
+    const menos=etiquetas.querySelector('[data-menos="'+CSS.escape(id)+'"]'),mas=etiquetas.querySelector('[data-mas="'+CSS.escape(id)+'"]');
+    if(menos)menos.disabled=!(c>MIN_EJ);if(mas)mas.disabled=Number.isFinite(c)&&c>=MAX_EJ;
+  }
+  function fijarCantidad(id,valor){
+    const e=seleccionadas.get(id);if(!e)return;
+    const c=Math.min(MAX_EJ,Math.max(MIN_EJ,Math.round(Number(valor)||MIN_EJ)));
+    e.cantidad=c;
+    const campo=etiquetas.querySelector('[data-cantidad="'+CSS.escape(id)+'"]');if(campo)campo.value=String(c);
+    botonesPaso(id,c);
+    estadoSeleccion.textContent=e.nombre+": "+c+(c===1?" ejemplar.":" ejemplares.");
+    actualizarBoton();revisarVigencia();
   }
   function pintarSugerencias(){
     const q=buscar.value.trim().toLocaleLowerCase("es");
@@ -172,15 +208,24 @@
     const e=listaEspecies.find(x=>x.id===boton.dataset.especie);if(!e)return;
     seleccionadas.set(e.id,{...e,cantidad:1});pintarEtiquetas();buscar.value="";sugerencias.hidden=true;buscar.setAttribute("aria-expanded","false");buscar.focus();
     estadoSeleccion.textContent=seleccionadas.size+" especie(s) seleccionada(s).";
-    actualizarBoton();
+    actualizarBoton();revisarVigencia();
   });
   etiquetas.addEventListener("click",ev=>{
+    const paso=ev.target.closest("[data-menos],[data-mas]");
+    if(paso){const id=paso.dataset.menos||paso.dataset.mas,e=seleccionadas.get(id);if(e)fijarCantidad(id,(Number(e.cantidad)||MIN_EJ)+(paso.dataset.mas?1:-1));return;}
     const boton=ev.target.closest("[data-quitar]");if(!boton)return;
-    seleccionadas.delete(boton.dataset.quitar);pintarEtiquetas();estadoSeleccion.textContent="Selección actualizada.";actualizarBoton();
+    const quitada=seleccionadas.get(boton.dataset.quitar);
+    seleccionadas.delete(boton.dataset.quitar);pintarEtiquetas();
+    estadoSeleccion.textContent=(quitada?quitada.nombre+" retirada. ":"")+"Quedan "+seleccionadas.size+" especie(s).";
+    (etiquetas.querySelector("[data-quitar]")||buscar).focus();   // el foco no se pierde al quitar
+    actualizarBoton();revisarVigencia();
   });
   etiquetas.addEventListener("input",ev=>{
     const campo=ev.target.closest("[data-cantidad]");if(!campo)return;
-    const e=seleccionadas.get(campo.dataset.cantidad);if(e)e.cantidad=campo.value;actualizarBoton();
+    // Mientras se escribe se guarda tal cual (la validación de «Comparar» explica el error si no es 1–20).
+    const e=seleccionadas.get(campo.dataset.cantidad);if(e)e.cantidad=campo.value;
+    botonesPaso(campo.dataset.cantidad,Number(campo.value));
+    actualizarBoton();revisarVigencia();
   });
   document.addEventListener("click",ev=>{if(!ev.target.closest("#compatibilidad .compat-selector")){sugerencias.hidden=true;buscar.setAttribute("aria-expanded","false");}});
   pintarEtiquetas();
@@ -219,13 +264,32 @@
       ?"Hay mediciones validadas en «Parámetros del agua» (resultado "+inf.clasificacion+"). Si marcas la casilla, se compararán con los rangos de cada ficha."
       :"Aún no has validado mediciones en «Parámetros del agua». Puedes comparar sin ellas: aparecerán como información que falta.";
   }
-  document.addEventListener("airi:analisis",actualizarMiAcuario);
+  document.addEventListener("airi:analisis",()=>{actualizarMiAcuario();revisarVigencia();});
+  // Candidata v2 (A6): si cambia la selección, las cantidades, el escenario o los datos del acuario después de comparar,
+  // el resultado anterior se marca como desactualizado (no se borra, para poder compararlo) hasta volver a pulsar Comparar.
+  let firmaEvaluada=null;
+  function firmaActual(){
+    const conMed=escenario.value==="mi_acuario"&&usarMed&&usarMed.checked;
+    return JSON.stringify([escenario.value,Array.from(seleccionadas.values()).map(e=>[e.id,String(e.cantidad??1)]),
+      escenario.value==="mi_acuario"?[volumenIn&&volumenIn.value,tipoIn&&tipoIn.value,!!conMed,conMed?(informeAgua()||null):null]:null]);
+  }
+  function revisarVigencia(){
+    if(firmaEvaluada===null||!salida.querySelector(".airi-x, .compat-bloque"))return;
+    const vieja=firmaActual()!==firmaEvaluada;
+    let aviso=salida.querySelector(".compat-desactualizado");
+    if(vieja&&!aviso){
+      aviso=document.createElement("p");aviso.className="compat-desactualizado";aviso.setAttribute("role","status");
+      aviso.innerHTML='<strong>Resultado desactualizado:</strong> cambiaste la selección, las cantidades, el escenario o los datos del acuario. Pulsa «Comparar selección» para actualizarlo.';
+      salida.insertBefore(aviso,salida.firstChild);salida.setAttribute("data-desactualizado","1");
+    }else if(!vieja&&aviso){aviso.remove();salida.removeAttribute("data-desactualizado");}
+  }
+  [volumenIn,tipoIn,usarMed].forEach(c=>c&&c.addEventListener(c.type==="checkbox"||c.tagName==="SELECT"?"change":"input",revisarVigencia));
   escenario.addEventListener("change",()=>{
     estadoSeleccion.textContent=escenario.value
       ?(escenario.value==="solo_especies"?"Escenario seleccionado. Ahora elige al menos dos especies (o varios ejemplares de una).":"Escenario seleccionado. Elige una o más especies.")
       :"Selecciona un escenario y al menos dos especies.";
     actualizarMiAcuario();
-    actualizarBoton();
+    actualizarBoton();revisarVigencia();
   });
   async function cargarListaEspecies(){
     try{
@@ -277,18 +341,20 @@
   async function cargarEjemplo(){
     const file=select.value;if(!file){salida.innerHTML='<p class="muted">Selecciona un ejemplo de demostración para consultar un resultado preparado.</p>';salida.setAttribute("aria-busy","false");return;}
     mostrarCarga("Cargando escenario de demostración…");
-    try{const json=await leerEjemplo(file);if(!json.salida||!json.entrada)throw new Error("El archivo no tiene la estructura esperada.");render(json,select.selectedOptions[0]?.dataset.ficticio==="true");}
-    catch(error){salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">El resto de AIRI sigue funcionando. Recarga la página; si persiste, comprueba que exista compatibilidad/ejemplos/airi-compat-ejemplos.js.</p>';salida.setAttribute("aria-busy","false");}
+    firmaEvaluada=null;   // un ejemplo no depende de la selección: no se marca como desactualizado
+    try{const json=await leerEjemplo(file);if(!json.salida||!json.entrada)throw new Error("El archivo no tiene la estructura esperada.");const d=render(json,select.selectedOptions[0]?.dataset.ficticio==="true","ejemplo");if(d)avisar(d);}
+    catch(error){avisarError(error.message);salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">El resto de AIRI sigue funcionando. Recarga la página; si persiste, comprueba que exista compatibilidad/ejemplos/airi-compat-ejemplos.js.</p>';salida.setAttribute("aria-busy","false");}
   }
   select.addEventListener("change",cargarEjemplo);
 
   comparar.addEventListener("click",async()=>{
     const ids=Array.from(seleccionadas.keys()), sel=Array.from(seleccionadas.values());
-    if(!escenario.value){estadoSeleccion.textContent="Selecciona un escenario antes de comparar.";return;}
-    if(ids.length<minimoEspecies()){estadoSeleccion.textContent="Selecciona al menos dos especies (o varios ejemplares de una) para realizar la comparación.";return;}
-    if(ids.length>6){estadoSeleccion.textContent="Puedes seleccionar hasta seis especies.";return;}
-    const malo=sel.find(e=>{const c=Number(e.cantidad??1);return !Number.isInteger(c)||c<1||c>20;});
-    if(malo){estadoSeleccion.textContent="El número de ejemplares de "+malo.nombre+" debe ser un número entero entre 1 y 20.";return;}
+    const invalido=t=>{estadoSeleccion.textContent=t;avisarError(t);};
+    if(!escenario.value){invalido("Selecciona un escenario antes de comparar.");return;}
+    if(ids.length<minimoEspecies()){invalido("Selecciona al menos dos especies (o varios ejemplares de una) para realizar la comparación.");return;}
+    if(ids.length>6){invalido("Puedes seleccionar hasta seis especies.");return;}
+    const malo=sel.find(e=>{const c=Number(e.cantidad??1);return !Number.isInteger(c)||c<MIN_EJ||c>MAX_EJ;});
+    if(malo){invalido("El número de ejemplares de "+malo.nombre+" debe ser un número entero entre "+MIN_EJ+" y "+MAX_EJ+".");etiquetas.querySelector('[data-cantidad="'+CSS.escape(malo.id)+'"]')?.focus();return;}
     estadoSeleccion.textContent="Preparando la comparación…";
     mostrarCarga("Consultando el módulo, el catálogo y el escenario seleccionado…");
     comparar.disabled=true;
@@ -299,14 +365,24 @@
       const entrada={especies:sel.map(e=>Number(e.cantidad)>1?{id:e.id,cantidad:Number(e.cantidad)}:e.id)};
       const acuario=await obtenerAcuarioEscenario();
       if(acuario)entrada.acuario=acuario;
+      const firma=firmaActual();
       const resultado=window.AIRICompatibilidad.evaluar(entrada,catalogo);
-      render({salida:resultado},false);
+      const detalle=render({salida:resultado},false,"comparacion");
+      firmaEvaluada=firma;
       estadoSeleccion.textContent=escenario.value==="arrecife_300"
         ?"Evaluación generada con las especies seleccionadas y la configuración del acuario de arrecife de ejemplo."
         :escenario.value==="mi_acuario"?"Evaluación generada con las especies seleccionadas y los datos de tu acuario."
         :"Evaluación generada para la convivencia entre las especies seleccionadas.";
-      salida.querySelector(".airi-x")?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      const suave=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      salida.querySelector(".airi-x")?.scrollIntoView({block:"start",behavior:suave?"smooth":"auto"});
+      // La mascota habla cuando termina el desplazamiento (si no, el propio desplazamiento cerraría su globo).
+      // Se espera a que la posición deje de cambiar (≈150 ms quieta; máximo 2,5 s): «scrollend» no existe en todos los navegadores.
+      if(detalle){let ultimo=-1,quieto=0;const t0=performance.now();
+        const mirar=()=>{const y=window.scrollY;quieto=y===ultimo?quieto+1:0;ultimo=y;
+          if(quieto>=9||performance.now()-t0>2500)avisar(detalle);else requestAnimationFrame(mirar);};
+        if(suave)requestAnimationFrame(mirar);else avisar(detalle);}
     }catch(error){
+      firmaEvaluada=null;avisarError(error.message);
       salida.innerHTML='<p class="compat-error" role="alert">'+esc(error.message)+'</p><p class="muted">El resto de AIRI sigue funcionando. Recarga la página; si persiste, comprueba que el módulo de compatibilidad y el catálogo de fichas estén en la versión instalada.</p>';
       salida.setAttribute("aria-busy","false");
       estadoSeleccion.textContent="No fue posible completar la evaluación.";

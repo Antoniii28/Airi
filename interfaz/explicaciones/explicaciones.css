@@ -51,8 +51,45 @@ html[data-theme="dark"] .airi-nivel > summary { color: #eef6fc; }
 #compatibilidad .compat-mi-acuario legend { font-weight: 700; padding: 0 6px; }
 #compatibilidad .compat-check { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 12px; }
 #compatibilidad .compat-check input { width: 20px; height: 20px; }
-#compatibilidad .compat-cantidad { display: inline-flex; align-items: center; gap: 3px; margin: 0; font-weight: 600; }
-#compatibilidad .compat-cantidad input { width: 4.2em; min-height: 32px; padding: 3px 6px; }
 html[data-theme="dark"] #compatibilidad .compat-origen { background: #263f55; color: #e5edf5; }
 html[data-theme="dark"] #compatibilidad .compat-origen-demo { background: #594326; color: #ffe4b7; }
 html[data-theme="dark"] #compatibilidad .compat-mi-acuario { border-color: #3c5c75; }
+
+/* Candidata v2 (A2): especies seleccionadas como lista ordenada con «Número de ejemplares» y botones − / + */
+#compatibilidad .compat-etiquetas { display: block; }
+#compatibilidad .compat-lista { list-style: none; counter-reset: airi-esp; margin: 0; padding: 0; display: grid; gap: 8px; }
+#compatibilidad .compat-lista > .compat-etiqueta::before { counter-increment: airi-esp; content: counter(airi-esp) "."; font-weight: 800; color: #18394f; }
+#compatibilidad .compat-lista > .compat-etiqueta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-radius: 12px; font-size: 14px; }
+
+#compatibilidad .compat-nombre { flex: 1 1 12em; min-width: 0; }
+#compatibilidad .compat-nombre em { font-weight: 500; }
+#compatibilidad .compat-cantidad { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: 600; }
+#compatibilidad .compat-cantidad-et { margin: 0 4px 0 0; font-size: 13px; font-weight: 600; }
+#compatibilidad .compat-cantidad input { width: 3.6em; min-height: 36px; padding: 3px 6px; text-align: center; margin: 0; }
+#compatibilidad .compat-paso { flex: none; width: 36px; min-width: 36px; height: 36px; padding: 0; border-radius: 9px; font-size: 20px; line-height: 1; background: #fff; color: #155477; border: 1px solid #8fbfd2; }
+#compatibilidad .compat-paso:disabled { opacity: .45; cursor: not-allowed; }
+#compatibilidad .compat-lista .compat-quitar { width: auto; height: 36px; padding: 0 12px; border-radius: 18px; font-size: 14px; border: 1px solid #8fbfd2; }
+#compatibilidad .compat-cantidad-ayuda { margin: 8px 0 0; color: #3d5a6c; }
+html[data-theme="dark"] #compatibilidad .compat-lista > .compat-etiqueta::before { color: #e5edf5; }
+html[data-theme="dark"] #compatibilidad .compat-paso { background: #172638; color: #8bd3ff; border-color: #49647b; }
+html[data-theme="dark"] #compatibilidad .compat-lista .compat-quitar { border-color: #49647b; }
+html[data-theme="dark"] #compatibilidad .compat-cantidad-ayuda { color: #c4d3df; }
+@media (max-width: 480px) { #compatibilidad .compat-cantidad { flex: 1 1 auto; } #compatibilidad .compat-cantidad-et { flex-basis: 100%; } }
+
+/* Candidata v2 (A6): resultado que ya no corresponde a la selección actual */
+#compatibilidad .compat-desactualizado { margin: 0 0 8px; padding: 10px 12px; border-left: 5px solid #b45309; border-radius: 8px; background: #fff4e0; color: #4a2f00; }
+#compat-resultado[data-desactualizado] .airi-x { outline: 2px dashed #b45309; outline-offset: 3px; }
+html[data-theme="dark"] #compatibilidad .compat-desactualizado { background: #4a3517; color: #ffe8c2; border-left-color: #f0a34a; }
+html[data-theme="dark"] #compat-resultado[data-desactualizado] .airi-x { outline-color: #f0a34a; }
+
+/* Candidata v2 (M4): ayuda opcional para principiantes */
+.airi-ayuda-mas { margin-top: 10px; border-top: 1px solid #cfe3ec; padding-top: 8px; }
+.airi-ayuda-mas > summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.airi-ayuda-mas dl { margin: 6px 0 0; }
+.airi-ayuda-mas dt { font-weight: 700; margin-top: 8px; }
+.airi-ayuda-mas dd { margin: 2px 0 0; }
+html[data-theme="dark"] .airi-ayuda-mas { border-top-color: #3c5c75; }
+#compatibilidad .compat-paso:focus-visible, #compatibilidad .compat-lista .compat-quitar:focus-visible,
+#compatibilidad .compat-cantidad input:focus-visible, .airi-ayuda-mas > summary:focus-visible { outline: 3px solid #C25A10; outline-offset: 2px; }
+/* Candidata v2 (A5): instrucciones breves al inicio de cada sección */
+.airi-instrucciones { margin: 4px 0 14px; max-width: 70ch; }
