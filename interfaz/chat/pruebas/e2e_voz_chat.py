@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from navegacion import ir   # candidata v2: secciones dentro del menú lateral
 
 RAIZ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RAIZ / "chat")); sys.path.insert(0, str(RAIZ / "chat" / "pruebas"))
@@ -63,7 +64,7 @@ def main():
             pg.on("console", lambda m: m.type == "error" and errores.append(f"console: {m.text}"))
             pg.on("request", lambda r: not r.url.startswith(("http://127.0.0.1", "data:")) and externas.append(r.url))
             pg.goto(url); pg.wait_for_timeout(700)
-            pg.click('[data-tab="chat"]'); pg.wait_for_timeout(300)
+            ir(pg, "chat"); pg.wait_for_timeout(300)
             pg.check("#airi-chat-consentimiento")
             return ctx, pg
 

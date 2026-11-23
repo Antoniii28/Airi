@@ -40,6 +40,9 @@ PUERTO = 8765
 MODELO_PREDETERMINADO = "gemini-3.1-flash-lite"   # estable y con nivel gratuito según ai.google.dev (consulta 2026-11-12)
 BASE_GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 RUTAS_PUBLICAS = ("/interfaz/", "/identidad-visual/")   # solo se sirve lo que necesita la interfaz
+# Candidata v2: la pantalla de compatibilidad carga estos dos archivos de Yair (igual que publico/preparar-estaticos.mjs,
+# que solo publica estos dos). Sin ellos, con este servidor la comparación fallaba (404 en JSON, script bloqueado).
+ARCHIVOS_PUBLICOS = frozenset({"/compatibilidad/airi-compatibilidad.js", "/compatibilidad/ejemplos/airi-compat-ejemplos.js"})
 MAX_CUERPO = 64 * 1024
 DESCARTE_MAX = 1024 * 1024   # cuerpo demasiado grande que aún se lee (y descarta) para poder responder 413 limpiamente
 MAX_MENSAJES = 12
@@ -248,7 +251,7 @@ def crear_manejador(cfg):
                 return self._enviar(204, b"", "image/x-icon")
             if ruta == "/api/estado":
                 return self.json(200, {"clave_configurada": bool(cfg.clave), "modelo": cfg.modelo})
-            if not ruta.startswith(RUTAS_PUBLICAS) or any(s.startswith(".") for s in ruta.split("/") if s):
+            if not (ruta.startswith(RUTAS_PUBLICAS) or ruta in ARCHIVOS_PUBLICOS) or any(s.startswith(".") for s in ruta.split("/") if s):
                 return self.json(404, {"error": "No encontrado"})
             archivo = (RAIZ / ruta.lstrip("/")).resolve()
             try:

@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from navegacion import ir   # candidata v2: secciones dentro del menú lateral
 
 RAIZ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RAIZ / "chat")); sys.path.insert(0, str(RAIZ / "chat" / "pruebas"))
@@ -56,7 +57,7 @@ def main():
             pg.on("pageerror", lambda e: errores.append(str(e)))
             pg.on("console", lambda m: m.type == "error" and errores.append(m.text))
             pg.goto(url); pg.wait_for_timeout(700)
-            pg.click('[data-tab="chat"]'); pg.wait_for_timeout(300)
+            ir(pg, "chat"); pg.wait_for_timeout(300)
             pg.check("#airi-chat-consentimiento")
             return ctx, pg
 
@@ -120,7 +121,7 @@ def main():
         pg.wait_for_timeout(2000)
 
         # El análisis del agua sigue usando «analisis» (sin cambios)
-        pg.click('[data-tab="agua"]'); pg.click("#evaluar"); pg.wait_for_timeout(150)
+        ir(pg, "agua"); pg.click("#evaluar"); pg.wait_for_timeout(150)
         comprobar(estado(pg) == "analisis", "el análisis del agua conserva su animación demostrativa «analisis»")
         pg.wait_for_timeout(1200)
         ctx.close()

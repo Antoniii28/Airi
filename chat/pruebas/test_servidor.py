@@ -138,6 +138,17 @@ class ArchivosEstaticos(Base):
                      "/motor/airi_motor/motor.py", "/README.md", "/interfaz/.env", "/interfaz/no-existe.js", "/.gitignore"]:
             self.assertEqual(self.pedir("GET", ruta)[0], 404, ruta)
 
+    def test_sirve_solo_los_dos_archivos_de_compatibilidad_que_usa_la_interfaz(self):
+        """Candidata v2: sin ellos la pantalla de compatibilidad fallaba con este servidor (404 + script bloqueado)."""
+        for ruta in ["/compatibilidad/airi-compatibilidad.js", "/compatibilidad/ejemplos/airi-compat-ejemplos.js"]:
+            r = self.pedir("GET", ruta)
+            self.assertEqual(r[0], 200, ruta)
+            self.assertIn("javascript", r[2].get("Content-Type", ""), ruta)   # si no, el navegador bloquea el script
+        for ruta in ["/compatibilidad/pruebas/compatibilidad.test.js", "/compatibilidad/herramientas/generar_ejemplos.js",
+                     "/compatibilidad/README.md", "/compatibilidad/ejemplos/01_compatible_sustentado.json",
+                     "/compatibilidad/airi-compatibilidad.js/../README.md"]:
+            self.assertEqual(self.pedir("GET", ruta)[0], 404, ruta)
+
     def test_host_ajeno_rechazado_dns_rebinding(self):
         self.assertEqual(self.pedir("GET", "/interfaz/prototipo/index.html", host="evil.example:80")[0], 421)
         self.assertEqual(self.chat(PREGUNTA, host="evil.example")[0], 421)

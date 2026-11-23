@@ -17,6 +17,7 @@ import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from navegacion import ir   # candidata v2: secciones dentro del menú lateral
 
 RAIZ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RAIZ / "chat")); sys.path.insert(0, str(RAIZ / "chat" / "pruebas"))
@@ -60,7 +61,7 @@ def main():
             pg.on("pageerror", lambda e: errores.append(str(e)))
             pg.on("console", lambda m: m.type == "error" and errores.append(m.text))
             pg.goto(url); pg.wait_for_timeout(700)
-            pg.click('[data-tab="chat"]'); pg.wait_for_timeout(300)
+            ir(pg, "chat"); pg.wait_for_timeout(300)
             if consentir: pg.check("#airi-chat-consentimiento")
             return ctx, pg
 
@@ -150,9 +151,11 @@ def main():
                   "al enviar con Enter, la revisión y su aviso también desaparecen")
         pg.click("#airi-chat-voz-detener") if visible(pg, "#airi-chat-voz-detener") else None
         # Versiones visibles: chat v0.6 y motor de análisis v0.4, sin confundirlas
-        pie = pg.inner_text("footer"); inicio = pg.evaluate("document.querySelector('#inicio p').textContent")
+        # Candidata v2: el texto de Inicio ya no menciona la versión del motor desde el rediseño de Paola (c2838f4);
+        # la comprobación de ese párrafo fallaba ya en la v1.1. Las versiones siguen en el pie, el título y el chat.
+        pie = pg.inner_text("footer")
         comprobar("AIRI v0.6" in pie and "Motor de análisis v0.4" in pie and "Chat con voz v0.6" in pie
-                  and "motor de análisis del agua v0.4" in inicio and pg.title() == "AIRI · Prototipo v0.6"
+                  and pg.title() == "AIRI · Prototipo v0.6"
                   and "v0.6" in pg.inner_text("#chat h2"),
                   "textos de versión: prototipo y chat v0.6, motor de análisis v0.4")
         # AIRI empieza a hablar mientras escucha: deja de escuchar (no se oye a sí misma)

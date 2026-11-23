@@ -21,6 +21,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from navegacion import ir   # candidata v2: secciones dentro del menú lateral
 
 RAIZ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RAIZ / "chat"))
@@ -82,7 +83,7 @@ def main():
         ctx, pg = nueva()
         pg.goto(url); pg.wait_for_timeout(800)
         comprobar(pg.url.endswith("/interfaz/prototipo/index.html"), "el servidor sirve la interfaz (raíz → prototipo)")
-        pg.click('[data-tab="chat"]'); pg.wait_for_timeout(400)
+        ir(pg, "chat"); pg.wait_for_timeout(400)
         comprobar("Servidor local activo · modelo gemini-3.1-flash-lite" in pg.inner_text("#airi-chat-estado"),
                   "muestra el estado del servidor y el modelo (sin la clave)")
         comprobar("preguntas sobre acuarios marinos" in pg.inner_text(flot), "la mascota tiene un mensaje propio en Chat")
@@ -163,7 +164,7 @@ def main():
         gemini.retraso = 0
 
         # El motor v0.4 sigue funcionando servido por http
-        pg.click('[data-tab="agua"]')
+        ir(pg, "agua")
         for i, v in enumerate(["26", "8.4", "", "0.8", "0.1", "10"]):
             pg.fill(f"#p{i}", v)
         pg.click("#evaluar"); pg.wait_for_timeout(1200)
@@ -175,7 +176,7 @@ def main():
         # ── Celular ───────────────────────────────────────────────────────────
         ctx, pg = nueva(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
         pg.goto(url); pg.wait_for_timeout(800)
-        pg.tap('[data-tab="chat"]'); pg.wait_for_timeout(400)
+        ir(pg, "chat", tocar=True); pg.wait_for_timeout(400)
         pg.tap("#airi-chat-consentimiento")
         gemini.respuesta = respuesta("Necesita agua estable, rocas vivas y una dieta variada. " * 4)
         pg.tap("#airi-chat-input"); pg.fill("#airi-chat-input", "¿Qué necesita un pez payaso?"); pg.wait_for_timeout(300)
@@ -215,7 +216,7 @@ def main():
         # ── Movimiento reducido: puntos de «Pensando…» quietos ────────────────
         ctx, pg = nueva(reduced_motion="reduce")
         pg.goto(url); pg.wait_for_timeout(600)
-        pg.click('[data-tab="chat"]'); pg.check("#airi-chat-consentimiento")
+        ir(pg, "chat"); pg.check("#airi-chat-consentimiento")
         gemini.retraso = 1.0; gemini.respuesta = respuesta("Listo")
         pg.fill("#airi-chat-input", "Hola"); pg.click("#airi-chat-send"); pg.wait_for_timeout(300)
         anim = pg.eval_on_selector(".airi-chat-puntos span", "e => getComputedStyle(e).animationName")
@@ -229,7 +230,7 @@ def main():
         peticiones = []
         pg.on("request", lambda r: peticiones.append(r.url))
         pg.goto((RAIZ / "interfaz" / "prototipo" / "index.html").as_uri()); pg.wait_for_timeout(600)
-        pg.click('[data-tab="chat"]'); pg.wait_for_timeout(300)
+        ir(pg, "chat"); pg.wait_for_timeout(300)
         comprobar(pg.is_disabled("#airi-chat-input") and "python chat/servidor.py" in lineas(pg)[0] and
                   not any("127.0.0.1" in u for u in peticiones), "con file:// explica cómo usarlo y no intenta conectarse")
         pg.screenshot(path=str(cap / "03_file_sin_servidor.png"))
@@ -238,7 +239,7 @@ def main():
         # ── Servidor sin clave ────────────────────────────────────────────────
         ctx, pg = nueva()
         pg.goto(url_sin); pg.wait_for_timeout(600)
-        pg.click('[data-tab="chat"]'); pg.wait_for_timeout(400)
+        ir(pg, "chat"); pg.wait_for_timeout(400)
         pg.check("#airi-chat-consentimiento"); pg.fill("#airi-chat-input", "hola"); pg.click("#airi-chat-send"); pg.wait_for_timeout(600)
         comprobar("sin clave de Gemini" in pg.inner_text("#airi-chat-estado") and "Falta configurar la clave" in lineas(pg)[-1] and
                   gemini_sin.recibidas == [], "sin clave: lo indica y no llama a Gemini")
@@ -247,7 +248,7 @@ def main():
         # ── Servidor apagado después de cargar ────────────────────────────────
         ctx, pg = nueva()
         pg.goto(url_sin); pg.wait_for_timeout(500)
-        pg.click('[data-tab="chat"]'); pg.check("#airi-chat-consentimiento")
+        ir(pg, "chat"); pg.check("#airi-chat-consentimiento")
         srv_sin.shutdown(); srv_sin.server_close()
         pg.fill("#airi-chat-input", "hola"); pg.click("#airi-chat-send"); pg.wait_for_timeout(1500)
         comprobar("servidor local" in lineas(pg)[-1], "servidor apagado: mensaje de conexión, sin afectar a la página")
