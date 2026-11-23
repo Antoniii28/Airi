@@ -1,0 +1,58 @@
+/* AIRI · Resumen en lenguaje sencillo (primer nivel). Colores con contraste ≥ 4.5:1 en ambos temas.
+   El gris neutro se usa para «información insuficiente»: nunca un color que sugiera seguridad si el estado es incierto. */
+.airi-x { background: #f7fcfd; border: 2px solid #0873b0; border-radius: 14px; padding: 16px 18px; margin: 12px 0 16px; color: #0b2c4a; }
+.airi-x h4 { margin: 14px 0 6px; font-size: 1rem; color: #09284D; }
+.airi-x p, .airi-x li { line-height: 1.55; }
+.airi-x-cabecera { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.airi-x-rotulo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #36576b; }
+.airi-x-estado { display: inline-block; padding: 7px 12px; border-radius: 9px; font-weight: 800; font-size: 1.05rem; }
+.airi-x-compatible, .airi-x-en_rango { background: #d8f1df; color: #185b32; }
+.airi-x-precaucion, .airi-x-fuera_de_referencia { background: #ffedcf; color: #6b3d00; }
+.airi-x-incompatible { background: #fbdedc; color: #7f221c; }
+.airi-x-sin_datos { background: #e3e9ed; color: #2f4553; }
+.airi-x-origen { margin: 8px 0 0; font-size: .9rem; color: #36576b; }
+.airi-x-contradiccion { background: #fbdedc; color: #7f221c; border-radius: 9px; padding: 9px 12px; margin: 10px 0; }
+.airi-x-motivos, .airi-x-falta, .airi-x-hacer ul { margin: 4px 0; padding-left: 20px; }
+.airi-x-etiqueta { display: inline-block; font-size: .78rem; background: #e0f0f6; color: #0b3c5a; border-radius: 6px; padding: 1px 6px; }
+.airi-x-ayuda { display: block; font-size: .88rem; color: #36576b; }
+.airi-x-fuentes { display: block; font-size: .84rem; color: #36576b; }
+.airi-x details > summary { cursor: pointer; font-weight: 700; color: #075a8f; }
+.airi-x details > summary:focus-visible { outline: 3px solid #C25A10; outline-offset: 3px; border-radius: 4px; }
+.airi-x-hacer { background: #eaf6fb; border: 1px solid #b6d9e8; border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+.airi-x-hacer > summary { font-size: 1.05rem; color: #09284D; }
+.airi-x-aviso { margin: 8px 0 0; font-size: .86rem; color: #36576b; }
+.airi-x a { color: #075a8f; }
+/* Segundo y tercer nivel (detalles y fuentes) que añaden las pantallas */
+.airi-nivel { border: 1px solid #c4dce8; border-radius: 12px; padding: 8px 14px; margin: 10px 0; background: #fff; }
+.airi-nivel > summary { cursor: pointer; font-weight: 700; padding: 6px 0; color: #09284D; }
+.airi-nivel > summary:focus-visible { outline: 3px solid #C25A10; outline-offset: 3px; border-radius: 4px; }
+.airi-nivel .airi-nivel { background: #f7fcfd; }
+.airi-nivel-estado { display: inline-block; margin-left: 8px; font-size: .82rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+
+html[data-theme="dark"] .airi-x { background: #17293b; border-color: #4aa6dc; color: #e5edf5; }
+html[data-theme="dark"] .airi-x h4, html[data-theme="dark"] .airi-x-hacer > summary { color: #eef6fc; }
+html[data-theme="dark"] .airi-x-rotulo, html[data-theme="dark"] .airi-x-origen, html[data-theme="dark"] .airi-x-ayuda,
+html[data-theme="dark"] .airi-x-aviso, html[data-theme="dark"] .airi-x-fuentes { color: #bccfdf; }
+html[data-theme="dark"] .airi-x-hacer { background: #1d3448; border-color: #3c5c75; }
+html[data-theme="dark"] .airi-x details > summary, html[data-theme="dark"] .airi-x a { color: #8fd2ff; }
+html[data-theme="dark"] .airi-x-etiqueta { background: #29485f; color: #d8efff; }
+html[data-theme="dark"] .airi-nivel { background: #1a2a3c; border-color: #3b566d; }
+html[data-theme="dark"] .airi-nivel .airi-nivel { background: #17293b; }
+html[data-theme="dark"] .airi-nivel > summary { color: #eef6fc; }
+@media (max-width: 640px) { .airi-x { padding: 12px; } .airi-x-estado { font-size: .98rem; } }
+@media (prefers-reduced-motion: reduce) { .airi-x * { transition: none !important; } }
+
+/* Pantalla de compatibilidad (integración v1.1): escenario «Mi acuario», ejemplares y origen del resultado */
+.airi-x { scroll-margin-top: 96px; }
+#compatibilidad .compat-origen { margin: 0 0 6px; padding: 8px 12px; border-radius: 9px; background: #e3eef4; color: #18394f; font-size: .92rem; }
+#compatibilidad .compat-origen-demo { background: #fff1d6; color: #5c3b00; }
+#compatibilidad .compat-mi-acuario { border: 1px solid #b6d9e8; border-radius: 12px; padding: 10px 14px 12px; margin-top: 10px; }
+#compatibilidad .compat-mi-acuario[hidden] { display: none; }
+#compatibilidad .compat-mi-acuario legend { font-weight: 700; padding: 0 6px; }
+#compatibilidad .compat-check { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 12px; }
+#compatibilidad .compat-check input { width: 20px; height: 20px; }
+#compatibilidad .compat-cantidad { display: inline-flex; align-items: center; gap: 3px; margin: 0; font-weight: 600; }
+#compatibilidad .compat-cantidad input { width: 4.2em; min-height: 32px; padding: 3px 6px; }
+html[data-theme="dark"] #compatibilidad .compat-origen { background: #263f55; color: #e5edf5; }
+html[data-theme="dark"] #compatibilidad .compat-origen-demo { background: #594326; color: #ffe4b7; }
+html[data-theme="dark"] #compatibilidad .compat-mi-acuario { border-color: #3c5c75; }
