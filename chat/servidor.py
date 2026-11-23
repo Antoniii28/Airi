@@ -41,6 +41,7 @@ MODELO_PREDETERMINADO = "gemini-3.1-flash-lite"   # estable y con nivel gratuito
 BASE_GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 RUTAS_PUBLICAS = ("/interfaz/", "/identidad-visual/")   # solo se sirve lo que necesita la interfaz
 MAX_CUERPO = 64 * 1024
+DESCARTE_MAX = 1024 * 1024   # cuerpo demasiado grande que aún se lee (y descarta) para poder responder 413 limpiamente
 MAX_MENSAJES = 12
 MAX_USUARIO = 2500
 MAX_MODELO = 12000
@@ -282,6 +283,17 @@ def crear_manejador(cfg):
             except ValueError:
                 return self.json(411, {"error": "Falta Content-Length"})
             if not 1 <= largo <= MAX_CUERPO:
+                # Se lee y descarta el cuerpo antes de responder: si se cierra con datos sin leer, Windows envía un
+                # RST y el cliente ve «conexión cortada» en vez del 413 (~10 % de las veces; ver candidata-v2/AUDITORIA.md).
+                # Por encima de DESCARTE_MAX no se lee nada (evita gastar recursos con cuerpos enormes).
+                if 0 < largo <= DESCARTE_MAX:
+                    restante = largo
+                    while restante > 0:
+                        bloque = self.rfile.read(min(65536, restante))
+                        if not bloque:
+                            break
+                        restante -= len(bloque)
+                self.close_connection = True
                 return self.json(413, {"error": "Solicitud demasiado grande"})
             try:
                 datos = json.loads(self.rfile.read(largo).decode("utf-8"))

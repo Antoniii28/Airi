@@ -173,6 +173,13 @@ class Seguridad(Base):
         self.assertEqual(self.pedir("POST", "/api/chat", [1, 2])[0], 400)          # JSON que no es un objeto
         self.assertEqual(self.pedir("POST", "/otra", {"messages": PREGUNTA})[0], 404)
 
+    def test_413_llega_siempre_aunque_el_cliente_siga_enviando(self):
+        """Regresión (candidata v2): sin leer el cuerpo, el servidor cerraba con datos pendientes y en Windows el cliente
+        recibía ConnectionAbortedError en ~10 % de los intentos en vez del 413 (prueba intermitente)."""
+        for tam in (servidor.MAX_CUERPO + 1, servidor.DESCARTE_MAX):
+            for _ in range(25):
+                self.assertEqual(self.pedir("POST", "/api/chat", "x" * tam, {"Content-Type": "application/json"})[0], 413)
+
     def test_clave_enviada_solo_por_cabecera(self):
         self.chat(PREGUNTA)
         r = self.gemini.recibidas[0]
