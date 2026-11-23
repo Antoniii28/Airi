@@ -180,6 +180,20 @@ class Seguridad(Base):
             for _ in range(25):
                 self.assertEqual(self.pedir("POST", "/api/chat", "x" * tam, {"Content-Type": "application/json"})[0], 413)
 
+    def test_todos_los_rechazos_previos_llegan_siempre(self):
+        """Regresión (candidata v2): el mismo cierre con cuerpo sin leer afectaba a 403/404/415/421; en la regresión
+        apareció en test_origenes_ajenos_y_null_rechazados (1 de 5 ejecuciones). Ahora todos descartan el cuerpo."""
+        cuerpo = "x" * servidor.DESCARTE_MAX   # con cuerpos grandes el reinicio es frecuente; con pequeños, raro
+        json_ = {"Content-Type": "application/json"}
+        casos = [(403, "/api/chat", {**json_, "Origin": "https://evil.example"}, None),
+                 (404, "/api/otra", json_, None),
+                 (415, "/api/chat", {"Content-Type": "text/plain"}, None),
+                 (421, "/api/chat", json_, "evil.example")]
+        for codigo, ruta, cab, host in casos:
+            for _ in range(25):
+                self.assertEqual(self.pedir("POST", ruta, cuerpo, cab, host=host)[0], codigo, (codigo, ruta))
+        self.assertEqual(self.gemini.recibidas, [], "ningún rechazo llega a Gemini")
+
     def test_clave_enviada_solo_por_cabecera(self):
         self.chat(PREGUNTA)
         r = self.gemini.recibidas[0]

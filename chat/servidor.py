@@ -268,33 +268,42 @@ def crear_manejador(cfg):
             self.json(405, {"error": "Método no permitido"})
 
         # ── API del chat ────────────────────────────────────────────────────
+        def _rechazar(self, codigo, cuerpo):
+            """Rechazo ANTES de leer el cuerpo (Host, ruta, origen, tipo, tamaño).
+
+            Se lee y descarta el cuerpo antes de responder: si se cierra con datos sin leer, Windows envía un RST y el
+            cliente ve «conexión cortada» en vez del código (~10 % de las veces; ver documentacion/candidata-v2/AUDITORIA.md).
+            Por encima de DESCARTE_MAX no se lee nada (evita gastar recursos con cuerpos enormes)."""
+            try:
+                largo = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                largo = 0
+            if 0 < largo <= DESCARTE_MAX:
+                restante = largo
+                while restante > 0:
+                    bloque = self.rfile.read(min(65536, restante))
+                    if not bloque:
+                        break
+                    restante -= len(bloque)
+            self.close_connection = True
+            return self.json(codigo, cuerpo)
+
         def do_POST(self):
-            if not self._host_valido():
-                return
+            if self.headers.get("Host") not in hosts:
+                return self._rechazar(421, {"error": "Host no permitido"})
             if urllib.parse.urlsplit(self.path).path != "/api/chat":
-                return self.json(404, {"error": "Ruta inexistente"})
+                return self._rechazar(404, {"error": "Ruta inexistente"})
             origen = self.headers.get("Origin")
             if origen is not None and origen not in origenes:   # incluye «null»
-                return self.json(403, {"error": "Origen no permitido"})
+                return self._rechazar(403, {"error": "Origen no permitido"})
             if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
-                return self.json(415, {"error": "Se esperaba JSON"})
+                return self._rechazar(415, {"error": "Se esperaba JSON"})
             try:
                 largo = int(self.headers.get("Content-Length", ""))
             except ValueError:
-                return self.json(411, {"error": "Falta Content-Length"})
+                return self._rechazar(411, {"error": "Falta Content-Length"})
             if not 1 <= largo <= MAX_CUERPO:
-                # Se lee y descarta el cuerpo antes de responder: si se cierra con datos sin leer, Windows envía un
-                # RST y el cliente ve «conexión cortada» en vez del 413 (~10 % de las veces; ver candidata-v2/AUDITORIA.md).
-                # Por encima de DESCARTE_MAX no se lee nada (evita gastar recursos con cuerpos enormes).
-                if 0 < largo <= DESCARTE_MAX:
-                    restante = largo
-                    while restante > 0:
-                        bloque = self.rfile.read(min(65536, restante))
-                        if not bloque:
-                            break
-                        restante -= len(bloque)
-                self.close_connection = True
-                return self.json(413, {"error": "Solicitud demasiado grande"})
+                return self._rechazar(413, {"error": "Solicitud demasiado grande"})
             try:
                 datos = json.loads(self.rfile.read(largo).decode("utf-8"))
             except (ValueError, UnicodeDecodeError):
