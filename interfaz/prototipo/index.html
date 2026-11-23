@@ -222,6 +222,7 @@ html[data-theme="dark"] header.encabezado-desplazado{
 .airi-m-flotante .airi-m-pez > .airi-m-giro { transform: scaleX(-1); }
 </style>
 <link rel="stylesheet" href="../motor/analisis.css">
+<link rel="stylesheet" href="../explicaciones/explicaciones.css">
 <link rel="stylesheet" href="../chat/chat.css">
 <link rel="stylesheet" href="fichas/fichas.css">
 <style>
@@ -340,8 +341,18 @@ html[data-theme="dark"] body.arriba-con-mascota #volver-arriba{color:#04324f}
 <option value="">Selecciona un escenario</option>
 <option value="solo_especies">Comparación entre especies (sin datos del acuario)</option>
 <option value="arrecife_300">Acuario de arrecife · 300 litros y mediciones de ejemplo</option>
+<option value="mi_acuario">Mi acuario (volumen, tipo y mis mediciones)</option>
 </select>
 <p><small>El escenario de arrecife incorpora el volumen, tipo de acuario y condiciones de agua del ejemplo real. La evaluación se realizará con las especies que selecciones.</small></p>
+<fieldset id="compat-mi-acuario" class="compat-mi-acuario" hidden>
+<legend>Datos de mi acuario <small>(opcionales: los que falten aparecerán como «información que falta»)</small></legend>
+<label for="compat-volumen">Volumen (litros)</label>
+<input id="compat-volumen" type="number" inputmode="decimal" min="1" max="100000" step="any" placeholder="Por ejemplo, 300" aria-describedby="compat-mi-acuario-estado">
+<label for="compat-tipo">Tipo de acuario</label>
+<select id="compat-tipo"><option value="">Sin indicar</option><option value="arrecife">Arrecife (con corales e invertebrados)</option><option value="solo_peces">Solo peces</option></select>
+<label class="compat-check"><input id="compat-usar-mediciones" type="checkbox"> Usar mis mediciones de «Parámetros del agua»</label>
+<p id="compat-mi-acuario-estado" class="muted" role="status" aria-live="polite"></p>
+</fieldset>
 </div>
 <div class="compat-selector">
 <button type="button" class="primary" id="compat-comparar" disabled>Comparar selección</button>
@@ -385,6 +396,7 @@ document.getElementById('limpiar').addEventListener('click',()=>{params.forEach(
 <script src="../mascota/ajustes-voz.js"></script>
 <script src="../motor/airi-motor-datos.js"></script>
 <script src="../motor/airi-motor.js"></script>
+<script src="../explicaciones/airi-explicaciones.js"></script>
 <script src="../motor/analisis-prototipo.js"></script>
 <script src="../chat/markdown.js"></script>
 <script src="../chat/habla-markdown.js"></script>

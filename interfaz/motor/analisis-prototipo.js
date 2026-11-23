@@ -129,6 +129,16 @@
     var h = [];
     h.push('<section class="airi-a airi-paso airi-paso-referencias" aria-labelledby="airi-a-titulo" data-clasificacion="' + inf.clasificacion + '">');
     h.push('<h3 id="airi-a-titulo"><span class="airi-paso-num" aria-hidden="true">2</span>Evaluación con referencias científicas</h3>');
+    // v1.1 (candidata): primer nivel en lenguaje sencillo; el detalle técnico de siempre queda en «Detalles técnicos».
+    var X = window.AIRIExplicaciones, conResumen = false;
+    if (X && typeof X.explicarAgua === "function") {
+      try {
+        h.push(X.renderResumen(X.explicarAgua(inf), { id: "airi-a-x", sinAviso: true, fuente: function (ids) { return ids && ids.length ? " " + enlacesFuentes(ids) : ""; } }));
+        conResumen = true;
+      } catch (e) { /* sin resumen: el detalle se muestra abierto, como antes */ }
+    }
+    h.push('<details class="airi-nivel airi-a-detalles"' + (conResumen ? "" : " open") +
+      "><summary>Detalles técnicos: referencias, sugerencias del motor, cada parámetro y recorrido del grafo</summary>");
     h.push('<p class="airi-paso-que">Compara los datos <strong>válidos</strong> con referencias documentadas (Manual ' +
       'Veterinario MSD, UF/IFAS). Solo se evalúan los parámetros que tienen una referencia verificada.</p>');
     h.push('<p class="airi-a-perfil"><strong>Perfil:</strong> ' + safe(inf.perfil.nombre) + ". " + safe(inf.perfil.aplica_a) + "</p>");
@@ -178,6 +188,7 @@
       .map(function (t) { return t.a === "FIN" ? "FIN" : t.a + " «" + t.etiqueta + "»"; });
     h.push('<p class="airi-a-ruta">Decisión global: C1 → Q7 (' + safe(q7 ? q7.etiqueta : "") + ") → " + inf.clasificacion +
       " → " + safe(salidas.join(" y ")) + (salidas[0] === "FIN" ? "" : " → FIN") + "</p>");
+    h.push("</details>");
     h.push('<p class="airi-a-aviso">' + safe(inf.aviso) + "</p>");
     h.push("</section>");
     return h.join("");

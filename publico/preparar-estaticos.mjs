@@ -51,7 +51,7 @@ function archivos(d) {
 
 export function preparar(raiz = resolve(AQUI, ".."), dist = join(AQUI, "dist")) {
   // Compatibilidad (Yair): solo el módulo y el paquete de ejemplos que carga la interfaz; sin herramientas ni datos de prueba.
-  const COPIAR = ["interfaz/prototipo", "interfaz/chat", "interfaz/mascota", "interfaz/motor",
+  const COPIAR = ["interfaz/prototipo", "interfaz/chat", "interfaz/mascota", "interfaz/motor", "interfaz/explicaciones",
     "compatibilidad/airi-compatibilidad.js", "compatibilidad/ejemplos/airi-compat-ejemplos.js"];
   const EXCLUIR = (ruta) => /(^|\/)(pruebas|__pycache__)(\/|$)|\.md$|\.py$/.test(ruta);
   rmSync(dist, { recursive: true, force: true });
