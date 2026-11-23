@@ -174,8 +174,13 @@ def main():
         # ── 3. Asistente flotante y estados de validación ────────────────────
         for tab in ["agua", "especies", "futuro"]:
             _ir(pg, tab)
-            comprobar(pg.is_visible(".airi-m-flotante") and pg.is_visible(".airi-m-flotante .airi-m-globo"),
-                      f"pestaña {tab}: asistente flotante visible con mensaje")
+            # Candidata v2: si el globo taparía controles (p. ej. los botones «Ver ficha»), no se abre solo: queda un
+            # aviso pendiente sobre AIRI y el texto llega por aria-live. Se exige una de las dos cosas, y el texto correcto.
+            pendiente = pg.evaluate("document.querySelector('.airi-m-avatar').classList.contains('airi-m-pendiente')")
+            vivo = pg.evaluate("document.querySelector('.airi-m-solo-lector').textContent")
+            comprobar(pg.is_visible(".airi-m-flotante") and (pg.is_visible(".airi-m-flotante .airi-m-globo") or pendiente)
+                      and vivo == pg.evaluate(f"AIRIMascota.MENSAJES_PESTANA.{tab}.texto"),
+                      f"pestaña {tab}: asistente flotante visible con mensaje (o aviso pendiente si taparía controles)")
         comprobar("planeadas para próximas versiones" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "mensaje contextual de Próximas versiones")
         _ir(pg, 'inicio')
         comprobar(pg.is_visible(".airi-m-pecera .airi-m-agua") and pg.is_hidden(".airi-m-flotante"),
@@ -272,6 +277,9 @@ def main():
         _ir(pg, 'agua')
         comprobar(pg.is_visible(".airi-m-flotante"), "y el asistente flotante")
         pg.evaluate("window.airiMascota.decir(AIRIMascota.MENSAJES_PESTANA.agua)")
+        # Candidata v2: el globo puede quedar como aviso pendiente; se abre como lo haría una persona (tocando a AIRI).
+        if not pg.is_visible(".airi-m-flotante .airi-m-btn-ocultar"):
+            pg.click(".airi-m-avatar", force=True); pg.wait_for_timeout(150)
         pg.focus(".airi-m-flotante .airi-m-btn-ocultar")
         pg.keyboard.press("Enter")
         comprobar(pg.is_hidden(".airi-m-flotante"), "los controles funcionan con teclado (Enter)")

@@ -348,8 +348,10 @@
       }, opciones.duracionGlobo || (raiz.innerWidth && raiz.innerWidth <= 600 ? 6000 : 8000));
     }
     avatar.addEventListener("click", function () {
-      if (globoFlotante.hidden) expandidoAMano = true;   // lo pidió la persona: mensaje completo
-      abrirGlobo(globoFlotante.hidden);
+      // Lo pidió la persona: mensaje completo. Si el globo estaba compacto, tocar a AIRI lo expande (no lo cierra).
+      var compacto = !globoFlotante.hidden && globoFlotante.classList.contains("airi-m-compacto");
+      if (globoFlotante.hidden || compacto) expandidoAMano = true;
+      abrirGlobo(globoFlotante.hidden || compacto);
       emitir("airi:mascota-pulsada", { modo: "flotante", abierto: !globoFlotante.hidden });
     });
     // Para no tapar la interfaz: el globo se contrae en cuanto la persona usa un
