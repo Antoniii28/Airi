@@ -70,7 +70,11 @@ def main():
 
         def preguntar(pg, texto, resp=TABLA, espera=600):
             gemini.respuesta = respuesta(resp)
-            pg.fill("#airi-chat-input", texto); pg.click("#airi-chat-send"); pg.wait_for_timeout(espera)
+            pg.fill("#airi-chat-input", texto); pg.click("#airi-chat-send")
+            # Espera a que llegue la respuesta (el chat quita aria-busy) en vez de suponer que tarda menos de «espera»:
+            # con poca memoria libre la respuesta simulada llegó a tardar más de 600 ms. Las comprobaciones no cambian.
+            pg.wait_for_selector('#airi-chat-log[aria-busy="false"]', state="attached", timeout=10000)
+            pg.wait_for_timeout(espera)
 
         habladas = lambda pg: pg.evaluate("window.__voz.habladas")
         hablando = lambda pg: pg.evaluate("document.querySelector('.airi-m-flotante .airi-m-pez').classList.contains('airi-m-hablando')")
