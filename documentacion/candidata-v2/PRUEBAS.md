@@ -144,3 +144,71 @@ Se corrigió además el método de una comprobación. La del foco visible usaba 
 no activa `:focus-visible`; ahora usa el tabulador real. El foco ya era visible.
 
 Evidencias: 13 capturas `resumen_*.jpg` y `resultados_e2e_resumen.json` en `evidencias/`.
+
+
+## Cuarta revisión: batería completa y fallos intermitentes (2026-11-28)
+
+Sobre `32d2921` (resumen integral), sin cambios en el código de AIRI. Las E2E se ejecutaron **de una en una**: antes de
+cada una se midió la memoria libre (mínimo exigido: 450 MB) y después se cerraron los navegadores automatizados que
+quedaran abiertos. La memoria libre antes de cada prueba estuvo entre 685 MB y 1478 MB; ninguna se detuvo.
+
+### Las siete E2E que no terminaron en la tercera revisión
+
+| Prueba | Resultado |
+|---|---|
+| Análisis del agua | **60/60** |
+| Mascota | **76/76** |
+| Piloto con la CSP de producción | **37/37** |
+| Chat (Gemini simulado) | **35/35** |
+| Micrófono (simulado) | **41/41** |
+| «Pensando» | **17/17** |
+| Voz del chat (simulada) | **24/24** |
+
+### Fallos intermitentes
+
+| Prueba | Ejecuciones hoy | Conclusión |
+|---|---|---|
+| `e2e_analisis.py` (F16, clic que esperó 30 s) | 6 de 6 con 60/60 | No se reprodujo. En total, 1 fallo en 13 ejecuciones desde que se registró. Sin causa identificada; se mantiene en `PENDIENTES.md` |
+| `e2e_voz_chat.py`, «movimiento reducido» (F21) | 0 fallos en 11 | No se reprodujo |
+| `e2e_voz_chat.py`, «con la lectura desactivada no habla» (**F22, nuevo**) | 1 fallo en 6 antes de la corrección; 5 de 5 después | **Causa encontrada: la prueba**, no AIRI. Véase abajo |
+
+**F22.** La prueba enviaba la pregunta y esperaba 600 ms fijos antes de comprobar que había un botón «Escuchar». En la
+ejecución que falló había 685 MB libres, el mínimo de toda la batería. Una sonda aparte midió el tiempo real hasta que
+aparece «Escuchar»: entre 117 y 339 ms en 12 intentos, y en ninguno habló AIRI con la lectura desactivada. Con el
+equipo sin memoria, la respuesta simulada puede tardar más de 600 ms y el botón aún no existe.
+
+Corrección (`interfaz/chat/pruebas/e2e_voz_chat.py`, función `preguntar`): espera a que el chat termine de responder
+(`#airi-chat-log` con `aria-busy="false"`, que el chat pone en el mismo envío) y después la misma espera de antes.
+**No se cambió ninguna comprobación.**
+
+Para confirmar que la prueba sigue detectando el defecto real, se hizo que AIRI leyera las respuestas aunque la
+lectura estuviera desactivada (`voz-chat.js`): la prueba falló en 2 comprobaciones («con la lectura desactivada no
+habla» y «al desactivar la lectura, las respuestas ya no se leen»). Después se restauró el original.
+
+### Revisión integral (repetida hoy)
+
+| Prueba | Resultado |
+|---|---|
+| Resumen integral, en escritorio, tableta y móvil (claro y oscuro) | **316/316** |
+| Uso real de la v2 (5 vistas) | **356/356** |
+| Uso real de la v1 | **319/319** |
+| Explicaciones v1.1 | **255/255** |
+
+### Unitarias (repetidas hoy)
+
+Motor 84/84, motor Node 11/11, chat Node 16/16, mascota 43/43, compatibilidad 26/26 con los ejemplos al día,
+79 fichas validadas, integración (con el resumen) 36/36, `tests` 8/8, chat Python 32/32 y Worker 57/57.
+
+Las capturas de la v2 en `evidencias/` se regeneraron con esta ejecución. Las de la v1 y la v1.1 también se
+regeneran al ejecutar sus pruebas, pero se restauraron: son la evidencia de esas versiones.
+
+### Incidencias del proceso (corregidas, registradas por transparencia)
+
+- Un script auxiliar de una sesión anterior, que estaba en la carpeta temporal y se llamaba `html.py`, se ejecutó por
+  error al lanzar la sonda desde esa carpeta: Python lo cargó en lugar del módulo estándar `html`. El script duplicó
+  dos líneas `<script>` del resumen en `interfaz/prototipo/index.html`. Se detectó con `git status`, se restauró el
+  archivo y se apartaron los scripts viejos. Ninguna de las pruebas de la tabla se ejecutó con el archivo duplicado.
+- El primer intento de comprobar la prueba de voz con un defecto introducido usó una ruta relativa que se resolvió
+  en otra copia local del proyecto (`Airi-oficial`). Esa copia tuvo modificada una línea de `voz-chat.js` durante
+  unos minutos. Se restauró con `git checkout` y su estado volvió a ser el original (solo los cambios locales del
+  propietario). No afectó a esta rama, y la comprobación se repitió con rutas absolutas.

@@ -124,6 +124,15 @@ Véase `CAPACIDADES_Y_DIAGNOSTICO.md`, parte 3.
     prueba nueva de cuándo aparece) y `capacidades.test.js` (ya no exige «Todavía no hay un resumen conjunto», que
     ahora sería falso).
 
+## Cuarta revisión: batería completa (2026-11-28)
+
+Sin cambios en el código de AIRI. Un único cambio en una prueba:
+
+- `interfaz/chat/pruebas/e2e_voz_chat.py` (prueba de la voz del chat, v0.6): `preguntar` espera a que el chat termine
+  de responder (`aria-busy="false"`) antes de la espera fija. **Por qué:** la prueba suponía que la respuesta llegaba
+  en menos de 600 ms y falló una vez con poca memoria libre (F22). No cambia ninguna comprobación, y se verificó que
+  sigue fallando si AIRI lee con la lectura desactivada. Detalle en `PRUEBAS.md`.
+
 ## Sin cambios
 
 Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,

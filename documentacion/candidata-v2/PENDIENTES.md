@@ -28,9 +28,11 @@
 - Salinidad: no se compara (las fichas no tienen rangos con fuente en la misma unidad).
 - No se probó con lectores de pantalla reales ni en Firefox o Safari.
 - Voz: los mensajes nuevos usan la voz existente. No se probó la voz real (solo el simulador de las pruebas).
-- `e2e_voz_chat.py`, «movimiento reducido: indica que habla»: falló 1 de 3 veces en la v2 (pasa aislado y en la
-  v1.1). Probable temporización de la prueba (espera 150 ms); no se ha confirmado.
-- `e2e_analisis.py`: un clic esperó 30 s una vez (véase `PRUEBAS.md`). Si se repite, conviene investigarlo con una
-  traza de Playwright.
+- `e2e_voz_chat.py`, «movimiento reducido: indica que habla»: falló 1 de 3 veces en la v2; 0 de 11 el 2026-11-28.
+  Sin causa confirmada (la prueba espera 150 ms tras pulsar «Escuchar»).
+- `e2e_analisis.py`: un clic esperó 30 s una vez; 0 fallos en 6 ejecuciones el 2026-11-28 (1 en 13 en total). Si se
+  repite, conviene investigarlo con una traza de Playwright.
+- Con poca memoria libre (menos de ~700 MB) conviene ejecutar las E2E de una en una: la batería completa en paralelo
+  se detuvo una vez por falta de memoria.
 - «Detroit: Become Human» se usó solo como referencia conceptual (la mascota comunica su estado sin palabras: brillo y señal). No se copió
   ningún elemento.
