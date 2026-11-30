@@ -15,8 +15,8 @@
     if (inicio) {
       contenedor = document.createElement("div");
       contenedor.className = "airi-m-contenedor-pecera";
-      var parrafo = inicio.querySelector("p");
-      inicio.insertBefore(contenedor, parrafo ? parrafo.nextSibling : null);
+      var encabezado = inicio.querySelector(".inicio-hero");
+      inicio.insertBefore(contenedor, encabezado ? encabezado.nextSibling : inicio.firstChild);
     }
     var pestanaActiva = function () {
       var b = document.querySelector('[data-tab][aria-selected="true"]');
@@ -48,13 +48,42 @@
       return copia;
     };
 
+    // v1.2 (candidata v2): la mascota resume el resultado de Compatibilidad. El mensaje llega hecho desde
+    // AIRIExplicaciones (derivado del resultado real); aquí no se evalúa nada ni se cambia el texto.
+    document.addEventListener("airi:compatibilidad", function (ev) {
+      var d = ev.detail || {};
+      if (!d.mensaje || !d.mensaje.texto || pestanaActiva() !== "compatibilidad") return;
+      mascota.decir(d.mensaje);
+    });
+
     // Pestañas: pecera en Inicio, asistente flotante en las demás
+    // v1.2 (candidata v2): el aviso de cada sección se muestra (y se lee) solo la primera vez; después, o con
+    // «Avisos de sección: no», el texto se actualiza sin abrir el globo ni hablar. Así no se repite ni interrumpe.
+    var vistas = {};
     document.querySelectorAll("[data-tab]").forEach(function (boton) {
       boton.addEventListener("click", function () {
         var pestana = boton.getAttribute("data-tab");
         if (interaccion) interaccion.cambiarPestana(pestana);
         mascota.cambiarModo(pestana === "inicio" ? "pecera" : "flotante");
-        mascota.decir(M.MENSAJES_PESTANA[pestana] || M.MENSAJES_PESTANA.inicio);
+        var m = M.MENSAJES_PESTANA[pestana] || M.MENSAJES_PESTANA.inicio;
+        // Candidata v2: al volver a Inicio con resultados nuevos, un único aviso breve del resumen (nunca repetido).
+        var R = window.airiResumen, novedad = pestana === "inicio" && R && typeof R.avisoNovedad === "function" ? R.avisoNovedad() : null;
+        if (novedad) {
+          vistas[pestana] = true;
+          if (mascota.avisos === false) {
+            mascota.decir(soloTexto(novedad));
+            if (mascota.elementos && mascota.elementos.abrirGlobo) mascota.elementos.abrirGlobo(false);
+          } else mascota.decir(novedad);
+          return;
+        }
+        var repetida = vistas[pestana] === true;
+        vistas[pestana] = true;
+        if (pestana !== "inicio" && (repetida || mascota.avisos === false)) {
+          mascota.decir(soloTexto(m));
+          if (mascota.elementos && mascota.elementos.abrirGlobo) mascota.elementos.abrirGlobo(false);
+        } else {
+          mascota.decir(m);
+        }
       });
     });
 

@@ -29,6 +29,17 @@ LINEAS_MASCOTA = [
 resultados = []
 
 
+def _ir(pg, tab):
+    """Abre una sección como una persona: con el menú lateral (v0.8, Paola), primero se abre el menú."""
+    boton = pg.locator("#menu-toggle")
+    if boton.count() and boton.is_visible():
+        if not pg.evaluate("document.body.classList.contains('menu-abierto')"):
+            pg.wait_for_timeout(350)  # deja terminar la animación de cierre anterior (0.3 s)
+            boton.click(); pg.wait_for_timeout(350)
+        pg.locator(f'nav [data-tab="{tab}"]').first.click(); pg.wait_for_timeout(450)
+    else:
+        pg.locator(f'[data-tab="{tab}"]').first.click()
+
 def comprobar(cond, nombre):
     resultados.append((bool(cond), nombre))
     print(("OK    " if cond else "FALLA ") + nombre)
@@ -47,6 +58,12 @@ def prototipo_sin_mascota(tmp):
     shutil.copytree(RAIZ / "interfaz" / "motor", Path(tmp) / "interfaz" / "motor")
     # v0.5: el chat también forma parte del prototipo
     shutil.copytree(RAIZ / "interfaz" / "chat", Path(tmp) / "interfaz" / "chat")
+    # v1.1: resumen en lenguaje sencillo (motor y compatibilidad)
+    shutil.copytree(RAIZ / "interfaz" / "explicaciones", Path(tmp) / "interfaz" / "explicaciones")
+    # v0.8: las fichas de Brayan y la compatibilidad de Yair también forman parte del prototipo
+    shutil.copytree(RAIZ / "interfaz" / "prototipo" / "fichas", Path(tmp) / "interfaz" / "prototipo" / "fichas")
+    shutil.copy(RAIZ / "interfaz" / "prototipo" / "compatibilidad.js", Path(tmp) / "interfaz" / "prototipo")
+    shutil.copytree(RAIZ / "compatibilidad", Path(tmp) / "compatibilidad")
     return destino.as_uri()
 
 
@@ -55,10 +72,10 @@ def recorrido_funcional(pagina):
     obs = {}
     obs["logo"] = pagina.evaluate("document.querySelector('header img').naturalWidth > 0")
     for tab in ["agua", "especies", "futuro", "inicio"]:
-        pagina.click(f'[data-tab="{tab}"]')
+        _ir(pagina, tab)
         obs[f"pestana_{tab}"] = pagina.evaluate(
             "t => [...document.querySelectorAll('main section')].filter(s => !s.classList.contains('hidden')).map(s => s.id)", tab)
-    pagina.click('[data-tab="agua"]')
+    _ir(pagina, 'agua')
     casos = {"vacio": ["", "", "", "", "", ""],
              "invalido": ["abc", "-1", "35", "0,1", "15", ""],
              "validos": ["25", "8.1", "35", "0.02", "0,05", "10"]}
@@ -69,11 +86,11 @@ def recorrido_funcional(pagina):
         obs[f"validar_{nombre}"] = pagina.inner_text("#resultado")
     pagina.click("#limpiar")
     obs["limpiar"] = (pagina.inner_text("#resultado"), [pagina.input_value(f"#p{i}") for i in range(6)])
-    pagina.click('[data-tab="especies"]')
-    for q in ["", "payaso", "Zebrasoma", "zzz"]:
+    _ir(pagina, 'especies')
+    for q in ["", "ocellaris", "Zebrasoma", "zzz"]:
         pagina.fill("#buscar", q)
         obs[f"buscar_{q or 'todo'}"] = pagina.inner_text("#catalogo")
-    pagina.click('[data-tab="inicio"]')
+    _ir(pagina, 'inicio')
     return obs
 
 
@@ -106,8 +123,8 @@ def main():
         pg.goto(url); despues = recorrido_funcional(pg)
         for clave in antes:
             comprobar(antes[clave] == despues[clave], f"regresión · {clave}: igual con y sin mascota")
-        comprobar(antes["buscar_payaso"].count("Ficha preliminar") == 1 and "No hay coincidencias" in antes["buscar_zzz"],
-                  "regresión · el buscador filtra (1 resultado para «payaso», ninguno para «zzz»)")
+        comprobar(antes["buscar_ocellaris"].count("Ver ficha") == 1 and "No hay coincidencias" in antes["buscar_zzz"],
+                  "regresión · el buscador filtra (1 resultado para «ocellaris», ninguno para «zzz»)")
         comprobar(antes["validar_vacio"].count("INFORMACIÓN INSUFICIENTE") == 6 and "VALOR INVÁLIDO" in antes["validar_invalido"],
                   "regresión · el formulario valida como antes")
         ctx.close()
@@ -156,15 +173,20 @@ def main():
 
         # ── 3. Asistente flotante y estados de validación ────────────────────
         for tab in ["agua", "especies", "futuro"]:
-            pg.click(f'[data-tab="{tab}"]')
-            comprobar(pg.is_visible(".airi-m-flotante") and pg.is_visible(".airi-m-flotante .airi-m-globo"),
-                      f"pestaña {tab}: asistente flotante visible con mensaje")
+            _ir(pg, tab)
+            # Candidata v2: si el globo taparía controles (p. ej. los botones «Ver ficha»), no se abre solo: queda un
+            # aviso pendiente sobre AIRI y el texto llega por aria-live. Se exige una de las dos cosas, y el texto correcto.
+            pendiente = pg.evaluate("document.querySelector('.airi-m-avatar').classList.contains('airi-m-pendiente')")
+            vivo = pg.evaluate("document.querySelector('.airi-m-solo-lector').textContent")
+            comprobar(pg.is_visible(".airi-m-flotante") and (pg.is_visible(".airi-m-flotante .airi-m-globo") or pendiente)
+                      and vivo == pg.evaluate(f"AIRIMascota.MENSAJES_PESTANA.{tab}.texto"),
+                      f"pestaña {tab}: asistente flotante visible con mensaje (o aviso pendiente si taparía controles)")
         comprobar("planeadas para próximas versiones" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "mensaje contextual de Próximas versiones")
-        pg.click('[data-tab="inicio"]')
+        _ir(pg, 'inicio')
         comprobar(pg.is_visible(".airi-m-pecera .airi-m-agua") and pg.is_hidden(".airi-m-flotante"),
                   "al volver a Inicio reaparece la pecera y se oculta el flotante")
-        pg.click('[data-tab="futuro"]')
-        pg.click('[data-tab="agua"]')
+        _ir(pg, 'futuro')
+        _ir(pg, 'agua')
         comprobar("Validar entradas" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "mensaje contextual de Parámetros del agua")
         pez = ".airi-m-flotante .airi-m-pez"
         pg.click("#evaluar")
@@ -206,8 +228,8 @@ def main():
         comprobar("Formulario limpio" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "«Limpiar» actualiza el mensaje")
         comprobar(not pg.evaluate("document.querySelector('.airi-m-pez.airi-m-estado-alerta')"),
                   "tras «Limpiar» no queda ninguna alerta activa")
-        pg.click('[data-tab="especies"]'); pg.fill("#buscar", "payaso"); pg.wait_for_timeout(900)
-        comprobar("1 ficha para «payaso»" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "buscador: mensaje con el resultado real (1 ficha)")
+        _ir(pg, 'especies'); pg.fill("#buscar", "ocellaris"); pg.wait_for_timeout(900)
+        comprobar("1 ficha para «ocellaris»" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "buscador: mensaje con el resultado real (1 ficha)")
         pg.fill("#buscar", "zzz"); pg.wait_for_timeout(900)
         comprobar("No encontré fichas" in pg.inner_text(".airi-m-flotante .airi-m-texto"), "buscador: mensaje cuando no hay coincidencias")
         pg.fill("#buscar", ""); pg.wait_for_timeout(900)
@@ -216,7 +238,7 @@ def main():
         # ── 4. No tapa botones, formularios ni fichas ────────────────────────
         def sin_obstruccion(pagina, etiqueta):
             for tab, selector in [("agua", "#agua input, #agua select, #agua button"), ("especies", "#especies input, #catalogo article")]:
-                pagina.click(f'[data-tab="{tab}"]')
+                _ir(pagina, tab)
                 for globo_abierto in (True, False):
                     if globo_abierto:
                         pagina.evaluate("window.airiMascota.decir(AIRIMascota.MENSAJES_PESTANA.agua)")
@@ -239,22 +261,25 @@ def main():
         sin_obstruccion(pg, "escritorio")
 
         # ── 5. Ocultar y mostrar ─────────────────────────────────────────────
-        pg.click('[data-tab="agua"]')
+        _ir(pg, 'agua')
         pg.evaluate("window.airiMascota.decir(AIRIMascota.MENSAJES_PESTANA.agua)")
         pg.click(".airi-m-flotante .airi-m-btn-ocultar")
         comprobar(pg.is_hidden(".airi-m-flotante") and pg.is_visible(".airi-m-mostrar"), "«Ocultar mascota» oculta el asistente y deja «Mostrar AIRI»")
         comprobar(pg.evaluate("document.activeElement.classList.contains('airi-m-mostrar')"), "el foco pasa a «Mostrar AIRI» (teclado)")
-        pg.reload(); pg.click('[data-tab="agua"]')
+        pg.reload(); _ir(pg, 'agua')
         comprobar(pg.is_hidden(".airi-m-flotante"), "la preferencia de ocultar se conserva al recargar")
-        pg.click('[data-tab="inicio"]')
+        _ir(pg, 'inicio')
         comprobar(pg.is_hidden(".airi-m-agua") and pg.inner_text(".airi-m-pecera .airi-m-btn-ocultar") == "Mostrar AIRI",
                   "oculta también en Inicio; la pecera ofrece «Mostrar AIRI»")
         pg.screenshot(path=str(capturas / "06_inicio_oculta.png"))
         pg.click(".airi-m-pecera .airi-m-btn-ocultar")
         comprobar(pg.is_visible(".airi-m-agua"), "«Mostrar AIRI» vuelve a mostrar la pecera")
-        pg.click('[data-tab="agua"]')
+        _ir(pg, 'agua')
         comprobar(pg.is_visible(".airi-m-flotante"), "y el asistente flotante")
         pg.evaluate("window.airiMascota.decir(AIRIMascota.MENSAJES_PESTANA.agua)")
+        # Candidata v2: el globo puede quedar como aviso pendiente; se abre como lo haría una persona (tocando a AIRI).
+        if not pg.is_visible(".airi-m-flotante .airi-m-btn-ocultar"):
+            pg.click(".airi-m-avatar", force=True); pg.wait_for_timeout(150)
         pg.focus(".airi-m-flotante .airi-m-btn-ocultar")
         pg.keyboard.press("Enter")
         comprobar(pg.is_hidden(".airi-m-flotante"), "los controles funcionan con teclado (Enter)")
@@ -274,10 +299,10 @@ def main():
         comprobar(a == b, "con movimiento reducido AIRI queda quieto")
         comprobar(pg.is_hidden(".airi-m-burbuja"), "sin burbujas en movimiento")
         pg.screenshot(path=str(capturas / "07_movimiento_reducido.png"))
-        pg.click('[data-tab="agua"]'); pg.click("#evaluar"); pg.wait_for_timeout(150)
+        _ir(pg, 'agua'); pg.click("#evaluar"); pg.wait_for_timeout(150)
         comprobar(pg.evaluate("document.querySelector('.airi-m-flotante .airi-m-pez').classList.contains('airi-m-estado-insuficiente')"),
                   "con movimiento reducido el resultado se muestra sin pausa y las señales de estado siguen visibles")
-        pg.click('[data-tab="inicio"]')
+        _ir(pg, 'inicio')
         pg.click(".airi-m-pecera .airi-m-btn-reducir")
         pg.wait_for_timeout(600); a = posicion(); pg.wait_for_timeout(800); b = posicion()
         comprobar(a != b and pg.get_attribute(".airi-m-pecera .airi-m-btn-reducir", "aria-pressed") == "false",
@@ -294,12 +319,12 @@ def main():
         ancho = pg.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
         comprobar(ancho[0] <= ancho[1], f"celular: sin desplazamiento horizontal {ancho}")
         pg.screenshot(path=str(capturas / "08_celular_inicio.png"))
-        pg.click('[data-tab="especies"]'); pg.wait_for_timeout(500)
+        _ir(pg, 'especies'); pg.wait_for_timeout(500)
         pg.screenshot(path=str(capturas / "09_celular_especies.png"))
         caja = pg.evaluate("(() => { const r = document.querySelector('.airi-m-flotante').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()")
         comprobar(caja[0] >= 0 and caja[1] <= caja[2], f"celular: el asistente cabe en la pantalla {caja}")
         sin_obstruccion(pg, "celular")
-        pg.click('[data-tab="agua"]'); pg.tap("#evaluar"); pg.wait_for_timeout(1200)
+        _ir(pg, 'agua'); pg.tap("#evaluar"); pg.wait_for_timeout(1200)
         pg.screenshot(path=str(capturas / "10_celular_agua.png"))
         ctx.close()
 

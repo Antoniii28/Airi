@@ -4,7 +4,7 @@ Pruebas de integración de extremo a extremo del motor de análisis v0.4 en el p
 Uso, desde la raíz del repositorio:
     python interfaz/motor/pruebas/e2e_analisis.py [--chrome RUTA] [--capturas CARPETA]
 
-Cubre: carga del motor en el navegador, conformidad de los 34 casos DENTRO de la página, validación de
+Cubre: carga del motor en el navegador, conformidad de todos los casos (43 desde v0.4.1) DENTRO de la página, validación de
 formato conservada, panel de análisis (R3, R4, inválidos), mensajes y estados de la mascota, voz (simulada
 para medir tono y velocidad, y real para detectar errores), movimiento reducido, accesibilidad básica,
 celular, respaldo sin motor y ausencia de peticiones externas.
@@ -28,6 +28,17 @@ FLOT = ".airi-m-flotante"
 PEZ = f"{FLOT} .airi-m-pez"
 resultados = []
 
+
+def _ir(pg, tab):
+    """Abre una sección como una persona: con el menú lateral (v0.8, Paola), primero se abre el menú."""
+    boton = pg.locator("#menu-toggle")
+    if boton.count() and boton.is_visible():
+        if not pg.evaluate("document.body.classList.contains('menu-abierto')"):
+            pg.wait_for_timeout(350)  # deja terminar la animación de cierre anterior (0.3 s)
+            boton.click(); pg.wait_for_timeout(350)
+        pg.locator(f'nav [data-tab="{tab}"]').first.click(); pg.wait_for_timeout(450)
+    else:
+        pg.locator(f'[data-tab="{tab}"]').first.click()
 
 def comprobar(cond, nombre):
     resultados.append((bool(cond), nombre))
@@ -71,7 +82,8 @@ def main():
         # ── 1. Carga y conformidad dentro del navegador ──────────────────────
         ctx, pg = nueva()
         pg.goto(URL); pg.wait_for_timeout(1200)
-        comprobar(pg.evaluate("window.AIRIMotor && window.AIRIMotor.VERSION") == "0.4.0", "el motor JavaScript v0.4.0 se carga en la página")
+        comprobar(pg.evaluate("window.AIRIMotor && window.AIRIMotor.VERSION") == CASOS["version_motor"],
+                  f"el motor JavaScript v{CASOS['version_motor']} se carga en la página")
         fallos = pg.evaluate("""(casos) => {
             const r6 = (v) => typeof v === "number" ? Math.round(v * 1e6) / 1e6 : Array.isArray(v) ? v.map(r6) : v;
             const proy = (inf) => { const res = {}; inf.resultados.forEach((r) => res[r.parametro] = {estado: r.estado,
@@ -81,7 +93,7 @@ def main():
                 traza: inf.traza.map((t) => [t.de, t.a, t.etiqueta].concat(t.parametro ? [t.parametro] : []))}; };
             return casos.filter((c) => JSON.stringify(proy(AIRIMotor.evaluar(c.mediciones, c.perfil || null))) !== JSON.stringify(c.esperado)).map((c) => c.id);
         }""", CASOS["casos"])
-        comprobar(fallos == [], f"los 34 casos de conformidad se reproducen dentro del navegador {fallos}")
+        comprobar(fallos == [], f"los {len(CASOS['casos'])} casos de conformidad se reproducen dentro del navegador {fallos}")
         comprobar("referencias documentadas" in pg.inner_text(".airi-m-pecera .airi-m-texto") and
                   "no observo un acuario real ni hago diagnósticos" in pg.inner_text(".airi-m-pecera .airi-m-texto"),
                   "el saludo de Inicio describe la v0.4 sin prometer diagnósticos")
@@ -89,7 +101,7 @@ def main():
         n_inicio = len(habladas(pg))
 
         # ── 2. Valores típicos del prototipo → R3 (sin alerta) ───────────────
-        pg.click('[data-tab="agua"]'); pg.wait_for_timeout(200)
+        _ir(pg, 'agua'); pg.wait_for_timeout(200)
         comprobar("Validar entradas" in texto(pg) and "referencias documentadas" in texto(pg), "mensaje de Parámetros del agua actualizado")
         llenar(pg, ["25", "8.1", "35", "0", "0", "10"])
         pg.click("#evaluar")
@@ -148,6 +160,13 @@ def main():
                   "Temperatura y Nitratos no se evalúan" in t and "No es un diagnóstico" in t,
                   f"mensaje R4: anomalías y datos insuficientes a la vez: {t!r}")
         comprobar(len(t.split()) <= 45, f"mensaje breve para el globo y la voz ({len(t.split())} palabras; antes de E5, 75)")
+        # v1.1: primer nivel en lenguaje sencillo; el detalle técnico está en el desplegable «Detalles técnicos»
+        comprobar(pg.locator(".airi-a .airi-x").is_visible() and "¿Qué puedo hacer ahora?" in pg.inner_text(".airi-a .airi-x"),
+                  "panel: resumen en lenguaje sencillo con «¿Qué puedo hacer ahora?» visible")
+        comprobar(not pg.evaluate("document.querySelector('.airi-a-detalles').open"), "panel: el detalle técnico empieza plegado")
+        # Se despliega sin desplazar la página (desplazarse pliega el globo de la mascota, que se prueba a continuación);
+        # la apertura con teclado se comprueba en la sección 6.
+        pg.evaluate("document.querySelector('.airi-a-detalles').open = true"); pg.wait_for_timeout(150)
         detalle = pg.inner_text(".airi-a")
         comprobar(all(f in detalle for f in ["TAN ≥ 0.5 mg/L como N", "Las fuentes discrepan", "Presencia detectable (0.1 mg/L NO2−)",
                                                  "Sugerencia (informativa)", "Proporciona la medición de salinidad"]),
@@ -195,6 +214,8 @@ def main():
         pg.click("#evaluar"); pg.wait_for_timeout(1100)
         comprobar(pg.get_attribute("#resultado", "aria-live") == "polite" and pg.locator("#resultado .airi-a h3").count() == 1,
                   "el panel está dentro de la región aria-live y tiene encabezado")
+        pg.focus(".airi-a-detalles > summary"); pg.keyboard.press("Enter")   # el detalle técnico se despliega con el teclado
+        comprobar(pg.evaluate("document.querySelector('.airi-a-detalles').open"), "el detalle técnico se despliega con el teclado")
         pg.focus(".airi-a-contexto summary"); pg.keyboard.press("Enter")
         comprobar(pg.evaluate("document.querySelector('.airi-a-contexto').open"), "el contexto científico se abre con el teclado")
         comprobar("no se usa para evaluar" in pg.inner_text(".airi-a-contexto summary"), "el contexto se rotula como no evaluativo")
@@ -202,7 +223,7 @@ def main():
         comprobar(not PROHIBIDO.search(txt_panel) and "No diagnostica" in txt_panel, "el panel no afirma seguridad ni diagnostica")
         comprobar(not pg.evaluate("document.body.innerHTML.includes('SIN REFERENCIA BIOLÓGICA VERIFICADA')"),
                   "ya no aparece la frase de v0.1 que contradecía el análisis del pH")
-        pg.click('[data-tab="especies"]'); pg.fill("#buscar", "payaso"); pg.wait_for_timeout(900)
+        _ir(pg, 'especies'); pg.fill("#buscar", "ocellaris"); pg.wait_for_timeout(900)
         comprobar(pg.locator("#catalogo article.card").count() == 1 and "1 ficha" in texto(pg), "fichas de especies: sin cambios")
         pg.click(".airi-m-avatar", force=True); pg.click('#airi-m-menu-flotante [data-accion="agua"]'); pg.wait_for_timeout(150)
         comprobar("temperatura en °C" in texto(pg) and "Manual Veterinario MSD" in texto(pg), "ayuda del agua actualizada a v0.4")
@@ -211,7 +232,7 @@ def main():
         # ── 7. Movimiento reducido ───────────────────────────────────────────
         ctx, pg = nueva(reduced_motion="reduce")
         pg.goto(URL); pg.wait_for_timeout(600)
-        pg.click('[data-tab="agua"]'); llenar(pg, ["26", "8.1", "35", "1", "0", "5"])
+        _ir(pg, 'agua'); llenar(pg, ["26", "8.1", "35", "1", "0", "5"])
         pg.click("#evaluar"); pg.wait_for_timeout(150)
         comprobar(estado(pg, "alerta"), "con movimiento reducido la alerta aparece sin pausa")
         ctx.close()
@@ -219,7 +240,7 @@ def main():
         # ── 8. Celular ───────────────────────────────────────────────────────
         ctx, pg = nueva({"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
         pg.goto(URL); pg.wait_for_timeout(1000)
-        pg.tap('[data-tab="agua"]'); llenar(pg, ["26", "8.4", "", "0.8", "0.1", "10"])
+        _ir(pg, 'agua'); llenar(pg, ["26", "8.4", "", "0.8", "0.1", "10"])
         pg.tap("#evaluar"); pg.wait_for_timeout(1300)
         comprobar(estado(pg, "alerta") and pg.get_attribute(".airi-a", "data-clasificacion") == "R4", "celular: R4 con mascota en alerta")
         alto = pg.evaluate("(() => { const g = document.querySelector('.airi-m-flotante .airi-m-globo').getBoundingClientRect(); return [g.height, innerHeight]; })()")
@@ -230,6 +251,7 @@ def main():
         comprobar(ancho[0] <= ancho[1], f"celular: sin desplazamiento horizontal {ancho}")
         caja = pg.evaluate("(() => { const r = document.querySelector('.airi-m-flotante').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()")
         comprobar(caja[0] >= 0 and caja[1] <= caja[2], f"celular: el asistente cabe en la pantalla {caja}")
+        pg.evaluate("document.querySelector('.airi-a-detalles').open = true")   # para medir las tarjetas desplegadas
         anchos = pg.eval_on_selector_all(".airi-a-param", "l => l.map(e => e.getBoundingClientRect().right <= window.innerWidth)")
         comprobar(anchos and all(anchos), "celular: las tarjetas de parámetros caben en el ancho")
         comprobar("Equivale a 0.6212–0.8 mg/L TAN-N" in pg.inner_text('.airi-a-param[data-parametro="amoniaco"]') and
@@ -256,7 +278,7 @@ def main():
         # ── 9. Respaldo: si el motor no carga, todo sigue como en v0.3 ────────
         ctx, pg = nueva(bloquear_motor=True)
         pg.goto(URL); pg.wait_for_timeout(800)
-        pg.click('[data-tab="agua"]'); llenar(pg, ["26", "8.4", "35", "0.8", "0.1", "10"]); pg.click("#evaluar"); pg.wait_for_timeout(1100)
+        _ir(pg, 'agua'); llenar(pg, ["26", "8.4", "35", "0.8", "0.1", "10"]); pg.click("#evaluar"); pg.wait_for_timeout(1100)
         comprobar(pg.evaluate("typeof window.AIRIMotor") == "undefined" and pg.locator(".airi-a").count() == 0 and
                   "formato válido" in texto(pg) and estado(pg, "espera"),
                   "sin motor: validación y mascota funcionan como en v0.3 (sin alerta inventada)")
@@ -266,7 +288,7 @@ def main():
         ctx, pg = nueva(simular=False)
         pg.goto(URL); pg.wait_for_timeout(800)
         pg.click(".airi-m-pecera .airi-m-btn-voz")
-        pg.click('[data-tab="agua"]'); llenar(pg, ["26", "8.4", "", "0.8", "0.1", "10"]); pg.click("#evaluar"); pg.wait_for_timeout(1500)
+        _ir(pg, 'agua'); llenar(pg, ["26", "8.4", "", "0.8", "0.1", "10"]); pg.click("#evaluar"); pg.wait_for_timeout(1500)
         comprobar(estado(pg, "alerta"), "con la síntesis real de Chrome el flujo de alerta funciona sin errores")
         ctx.close()
 

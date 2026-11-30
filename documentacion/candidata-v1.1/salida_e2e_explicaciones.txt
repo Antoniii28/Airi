@@ -1,0 +1,257 @@
+OK    [escritorio · claro] agua: el resultado principal es el del motor (R4)
+OK    [escritorio · claro] agua: cada alerta del motor aparece en «¿Por qué…?»
+OK    [escritorio · claro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos
+OK    [escritorio · claro] agua: el detalle técnico empieza plegado
+OK    [escritorio · claro] agua: texto legible (WCAG AA)
+OK    [escritorio · claro] mi acuario: formulario visible y detecta las mediciones validadas
+OK    [escritorio · claro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)
+OK    [escritorio · claro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)
+OK    [escritorio · claro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [escritorio · claro] 04_resultado_precaucion: «¿Qué información falta?» completo
+OK    [escritorio · claro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)
+OK    [escritorio · claro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página
+OK    [escritorio · claro] 04_resultado_precaucion: la contradicción se muestra si existe
+OK    [escritorio · claro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos
+OK    [escritorio · claro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado
+OK    [escritorio · claro] «Ver motivos más» se despliega
+OK    [escritorio · claro] la mascota no tapa «¿Qué puedo hacer ahora?»
+OK    [escritorio · claro] detalles: una comparación muestra sus motivos técnicos
+OK    [escritorio · claro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan
+OK    [escritorio · claro] compatibilidad (precaución): texto legible (WCAG AA)
+OK    [escritorio · claro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)
+OK    [escritorio · claro] volumen inválido: mensaje comprensible
+OK    [escritorio · claro] número de ejemplares inválido: mensaje comprensible
+OK    [escritorio · claro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)
+OK    [escritorio · claro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)
+OK    [escritorio · claro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [escritorio · claro] 08_resultado_incompatible: «¿Qué información falta?» completo
+OK    [escritorio · claro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)
+OK    [escritorio · claro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página
+OK    [escritorio · claro] 08_resultado_incompatible: la contradicción se muestra si existe
+OK    [escritorio · claro] incompatible: recomienda evitar la combinación, sin positivos
+OK    [escritorio · claro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)
+OK    [escritorio · claro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)
+OK    [escritorio · claro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [escritorio · claro] 09_resultado_sin_datos: «¿Qué información falta?» completo
+OK    [escritorio · claro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)
+OK    [escritorio · claro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página
+OK    [escritorio · claro] 09_resultado_sin_datos: la contradicción se muestra si existe
+OK    [escritorio · claro] sin datos: advierte que no se confirma la convivencia
+OK    [escritorio · claro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)
+OK    [escritorio · claro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)
+OK    [escritorio · claro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [escritorio · claro] 10_resultado_contradiccion: «¿Qué información falta?» completo
+OK    [escritorio · claro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)
+OK    [escritorio · claro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página
+OK    [escritorio · claro] 10_resultado_contradiccion: la contradicción se muestra si existe
+OK    [escritorio · claro] compatibilidad (contradicción): texto legible (WCAG AA)
+OK    [escritorio · claro] sin desplazamiento horizontal
+OK    [escritorio · claro] consola sin errores
+OK    [escritorio · claro] sin recursos faltantes
+OK    [escritorio · claro] sin peticiones externas
+OK    [escritorio · oscuro] agua: el resultado principal es el del motor (R4)
+OK    [escritorio · oscuro] agua: cada alerta del motor aparece en «¿Por qué…?»
+OK    [escritorio · oscuro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos
+OK    [escritorio · oscuro] agua: el detalle técnico empieza plegado
+OK    [escritorio · oscuro] agua: texto legible (WCAG AA)
+OK    [escritorio · oscuro] mi acuario: formulario visible y detecta las mediciones validadas
+OK    [escritorio · oscuro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)
+OK    [escritorio · oscuro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)
+OK    [escritorio · oscuro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [escritorio · oscuro] 04_resultado_precaucion: «¿Qué información falta?» completo
+OK    [escritorio · oscuro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)
+OK    [escritorio · oscuro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página
+OK    [escritorio · oscuro] 04_resultado_precaucion: la contradicción se muestra si existe
+OK    [escritorio · oscuro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos
+OK    [escritorio · oscuro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado
+OK    [escritorio · oscuro] «Ver motivos más» se despliega
+OK    [escritorio · oscuro] la mascota no tapa «¿Qué puedo hacer ahora?»
+OK    [escritorio · oscuro] detalles: una comparación muestra sus motivos técnicos
+OK    [escritorio · oscuro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan
+OK    [escritorio · oscuro] compatibilidad (precaución): texto legible (WCAG AA)
+OK    [escritorio · oscuro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)
+OK    [escritorio · oscuro] volumen inválido: mensaje comprensible
+OK    [escritorio · oscuro] número de ejemplares inválido: mensaje comprensible
+OK    [escritorio · oscuro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)
+OK    [escritorio · oscuro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)
+OK    [escritorio · oscuro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [escritorio · oscuro] 08_resultado_incompatible: «¿Qué información falta?» completo
+OK    [escritorio · oscuro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)
+OK    [escritorio · oscuro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página
+OK    [escritorio · oscuro] 08_resultado_incompatible: la contradicción se muestra si existe
+OK    [escritorio · oscuro] incompatible: recomienda evitar la combinación, sin positivos
+OK    [escritorio · oscuro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)
+OK    [escritorio · oscuro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)
+OK    [escritorio · oscuro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [escritorio · oscuro] 09_resultado_sin_datos: «¿Qué información falta?» completo
+OK    [escritorio · oscuro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)
+OK    [escritorio · oscuro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página
+OK    [escritorio · oscuro] 09_resultado_sin_datos: la contradicción se muestra si existe
+OK    [escritorio · oscuro] sin datos: advierte que no se confirma la convivencia
+OK    [escritorio · oscuro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)
+OK    [escritorio · oscuro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)
+OK    [escritorio · oscuro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [escritorio · oscuro] 10_resultado_contradiccion: «¿Qué información falta?» completo
+OK    [escritorio · oscuro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)
+OK    [escritorio · oscuro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página
+OK    [escritorio · oscuro] 10_resultado_contradiccion: la contradicción se muestra si existe
+OK    [escritorio · oscuro] compatibilidad (contradicción): texto legible (WCAG AA)
+OK    [escritorio · oscuro] sin desplazamiento horizontal
+OK    [escritorio · oscuro] consola sin errores
+OK    [escritorio · oscuro] sin recursos faltantes
+OK    [escritorio · oscuro] sin peticiones externas
+OK    [tableta · claro] agua: el resultado principal es el del motor (R4)
+OK    [tableta · claro] agua: cada alerta del motor aparece en «¿Por qué…?»
+OK    [tableta · claro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos
+OK    [tableta · claro] agua: el detalle técnico empieza plegado
+OK    [tableta · claro] agua: texto legible (WCAG AA)
+OK    [tableta · claro] mi acuario: formulario visible y detecta las mediciones validadas
+OK    [tableta · claro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)
+OK    [tableta · claro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)
+OK    [tableta · claro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [tableta · claro] 04_resultado_precaucion: «¿Qué información falta?» completo
+OK    [tableta · claro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)
+OK    [tableta · claro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página
+OK    [tableta · claro] 04_resultado_precaucion: la contradicción se muestra si existe
+OK    [tableta · claro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos
+OK    [tableta · claro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado
+OK    [tableta · claro] «Ver motivos más» se despliega
+OK    [tableta · claro] la mascota no tapa «¿Qué puedo hacer ahora?»
+OK    [tableta · claro] detalles: una comparación muestra sus motivos técnicos
+OK    [tableta · claro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan
+OK    [tableta · claro] compatibilidad (precaución): texto legible (WCAG AA)
+OK    [tableta · claro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)
+OK    [tableta · claro] volumen inválido: mensaje comprensible
+OK    [tableta · claro] número de ejemplares inválido: mensaje comprensible
+OK    [tableta · claro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)
+OK    [tableta · claro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)
+OK    [tableta · claro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [tableta · claro] 08_resultado_incompatible: «¿Qué información falta?» completo
+OK    [tableta · claro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)
+OK    [tableta · claro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página
+OK    [tableta · claro] 08_resultado_incompatible: la contradicción se muestra si existe
+OK    [tableta · claro] incompatible: recomienda evitar la combinación, sin positivos
+OK    [tableta · claro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)
+OK    [tableta · claro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)
+OK    [tableta · claro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [tableta · claro] 09_resultado_sin_datos: «¿Qué información falta?» completo
+OK    [tableta · claro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)
+OK    [tableta · claro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página
+OK    [tableta · claro] 09_resultado_sin_datos: la contradicción se muestra si existe
+OK    [tableta · claro] sin datos: advierte que no se confirma la convivencia
+OK    [tableta · claro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)
+OK    [tableta · claro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)
+OK    [tableta · claro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [tableta · claro] 10_resultado_contradiccion: «¿Qué información falta?» completo
+OK    [tableta · claro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)
+OK    [tableta · claro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página
+OK    [tableta · claro] 10_resultado_contradiccion: la contradicción se muestra si existe
+OK    [tableta · claro] compatibilidad (contradicción): texto legible (WCAG AA)
+OK    [tableta · claro] sin desplazamiento horizontal
+OK    [tableta · claro] consola sin errores
+OK    [tableta · claro] sin recursos faltantes
+OK    [tableta · claro] sin peticiones externas
+OK    [movil · claro] agua: el resultado principal es el del motor (R4)
+OK    [movil · claro] agua: cada alerta del motor aparece en «¿Por qué…?»
+OK    [movil · claro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos
+OK    [movil · claro] agua: el detalle técnico empieza plegado
+OK    [movil · claro] agua: texto legible (WCAG AA)
+OK    [movil · claro] mi acuario: formulario visible y detecta las mediciones validadas
+OK    [movil · claro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)
+OK    [movil · claro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)
+OK    [movil · claro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [movil · claro] 04_resultado_precaucion: «¿Qué información falta?» completo
+OK    [movil · claro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)
+OK    [movil · claro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página
+OK    [movil · claro] 04_resultado_precaucion: la contradicción se muestra si existe
+OK    [movil · claro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos
+OK    [movil · claro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado
+OK    [movil · claro] «Ver motivos más» se despliega
+OK    [movil · claro] la mascota no tapa «¿Qué puedo hacer ahora?»
+OK    [movil · claro] detalles: una comparación muestra sus motivos técnicos
+OK    [movil · claro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan
+OK    [movil · claro] compatibilidad (precaución): texto legible (WCAG AA)
+OK    [movil · claro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)
+OK    [movil · claro] volumen inválido: mensaje comprensible
+OK    [movil · claro] número de ejemplares inválido: mensaje comprensible
+OK    [movil · claro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)
+OK    [movil · claro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)
+OK    [movil · claro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [movil · claro] 08_resultado_incompatible: «¿Qué información falta?» completo
+OK    [movil · claro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)
+OK    [movil · claro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página
+OK    [movil · claro] 08_resultado_incompatible: la contradicción se muestra si existe
+OK    [movil · claro] incompatible: recomienda evitar la combinación, sin positivos
+OK    [movil · claro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)
+OK    [movil · claro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)
+OK    [movil · claro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [movil · claro] 09_resultado_sin_datos: «¿Qué información falta?» completo
+OK    [movil · claro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)
+OK    [movil · claro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página
+OK    [movil · claro] 09_resultado_sin_datos: la contradicción se muestra si existe
+OK    [movil · claro] sin datos: advierte que no se confirma la convivencia
+OK    [movil · claro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)
+OK    [movil · claro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)
+OK    [movil · claro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [movil · claro] 10_resultado_contradiccion: «¿Qué información falta?» completo
+OK    [movil · claro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)
+OK    [movil · claro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página
+OK    [movil · claro] 10_resultado_contradiccion: la contradicción se muestra si existe
+OK    [movil · claro] compatibilidad (contradicción): texto legible (WCAG AA)
+OK    [movil · claro] sin desplazamiento horizontal
+OK    [movil · claro] consola sin errores
+OK    [movil · claro] sin recursos faltantes
+OK    [movil · claro] sin peticiones externas
+OK    [movil · oscuro] agua: el resultado principal es el del motor (R4)
+OK    [movil · oscuro] agua: cada alerta del motor aparece en «¿Por qué…?»
+OK    [movil · oscuro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos
+OK    [movil · oscuro] agua: el detalle técnico empieza plegado
+OK    [movil · oscuro] agua: texto legible (WCAG AA)
+OK    [movil · oscuro] mi acuario: formulario visible y detecta las mediciones validadas
+OK    [movil · oscuro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)
+OK    [movil · oscuro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)
+OK    [movil · oscuro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [movil · oscuro] 04_resultado_precaucion: «¿Qué información falta?» completo
+OK    [movil · oscuro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)
+OK    [movil · oscuro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página
+OK    [movil · oscuro] 04_resultado_precaucion: la contradicción se muestra si existe
+OK    [movil · oscuro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos
+OK    [movil · oscuro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado
+OK    [movil · oscuro] «Ver motivos más» se despliega
+OK    [movil · oscuro] la mascota no tapa «¿Qué puedo hacer ahora?»
+OK    [movil · oscuro] detalles: una comparación muestra sus motivos técnicos
+OK    [movil · oscuro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan
+OK    [movil · oscuro] compatibilidad (precaución): texto legible (WCAG AA)
+OK    [movil · oscuro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)
+OK    [movil · oscuro] volumen inválido: mensaje comprensible
+OK    [movil · oscuro] número de ejemplares inválido: mensaje comprensible
+OK    [movil · oscuro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)
+OK    [movil · oscuro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)
+OK    [movil · oscuro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [movil · oscuro] 08_resultado_incompatible: «¿Qué información falta?» completo
+OK    [movil · oscuro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)
+OK    [movil · oscuro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página
+OK    [movil · oscuro] 08_resultado_incompatible: la contradicción se muestra si existe
+OK    [movil · oscuro] incompatible: recomienda evitar la combinación, sin positivos
+OK    [movil · oscuro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)
+OK    [movil · oscuro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)
+OK    [movil · oscuro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)
+OK    [movil · oscuro] 09_resultado_sin_datos: «¿Qué información falta?» completo
+OK    [movil · oscuro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)
+OK    [movil · oscuro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página
+OK    [movil · oscuro] 09_resultado_sin_datos: la contradicción se muestra si existe
+OK    [movil · oscuro] sin datos: advierte que no se confirma la convivencia
+OK    [movil · oscuro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)
+OK    [movil · oscuro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)
+OK    [movil · oscuro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)
+OK    [movil · oscuro] 10_resultado_contradiccion: «¿Qué información falta?» completo
+OK    [movil · oscuro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)
+OK    [movil · oscuro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página
+OK    [movil · oscuro] 10_resultado_contradiccion: la contradicción se muestra si existe
+OK    [movil · oscuro] compatibilidad (contradicción): texto legible (WCAG AA)
+OK    [movil · oscuro] sin desplazamiento horizontal
+OK    [movil · oscuro] consola sin errores
+OK    [movil · oscuro] sin recursos faltantes
+OK    [movil · oscuro] sin peticiones externas
+
+255 de 255 comprobaciones superadas · 50 capturas en %USERPROFILE%\Proyectos\Airi-candidata\documentacion\candidata-v1.1\evidencias

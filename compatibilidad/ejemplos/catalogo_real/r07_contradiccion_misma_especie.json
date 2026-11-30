@@ -1,0 +1,149 @@
+{
+ "_nota": "EJEMPLO CON LAS FICHAS REALES del catálogo 0.8 (especies/datos/catalogo_inicial.json). Resultado orientativo; no es un dictamen.",
+ "entrada": {
+  "especies": [
+   {
+    "id": "lysmata_amboinensis",
+    "cantidad": 2
+   }
+  ]
+ },
+ "salida": {
+  "version": "0.3.0",
+  "catalogo_version": "0.8",
+  "estado_global": "precaucion",
+  "etiqueta_global": "Precaución: revisar convivencia",
+  "especies": [
+   {
+    "id": "lysmata_amboinensis",
+    "cantidad": 2,
+    "encontrada": true,
+    "nombre_comun": "Camarón limpiador",
+    "nombre_cientifico": "Lysmata amboinensis"
+   }
+  ],
+  "pares": [
+   {
+    "especies": [
+     "lysmata_amboinensis",
+     "lysmata_amboinensis"
+    ],
+    "estado": "precaucion",
+    "etiqueta": "Precaución: revisar convivencia",
+    "contradiccion": true,
+    "resumen": "Requiere precaución por: convivencia declarada en la ficha. Hay evidencia contradictoria: se aplica el resultado más restrictivo y conviene revisarlo.",
+    "motivos": [
+     {
+      "criterio": "relacion",
+      "nombre": "Convivencia declarada en la ficha",
+      "efecto": "precaucion",
+      "texto": "Ficha de Camarón limpiador: Quality Marine indica que es pacífico con casi todo, salvo con otros camarones de su especie.",
+      "fuentes": [
+       "qualitymarine_lysmata_amboinensis_articulo"
+      ],
+      "confianza": "baja"
+     },
+     {
+      "criterio": "relacion",
+      "nombre": "Convivencia declarada en la ficha",
+      "efecto": "compatible",
+      "texto": "Ficha de Camarón limpiador: Saltwaterfish indica que puede mantenerse con ejemplares de su propia especie.",
+      "fuentes": [
+       "saltwaterfish_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     }
+    ],
+    "notas_convivencia": [
+     {
+      "especie": "lysmata_amboinensis",
+      "tipo": "condicion",
+      "texto": "Compañeros pacíficos.",
+      "fuentes": [
+       "liveaquaria_lysmata_amboinensis",
+       "sealifebase_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     },
+     {
+      "especie": "lysmata_amboinensis",
+      "tipo": "condicion",
+      "texto": "Yodo suficiente para que mude y crezca.",
+      "fuentes": [
+       "liveaquaria_lysmata_amboinensis",
+       "sealifebase_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     },
+     {
+      "especie": "lysmata_amboinensis",
+      "tipo": "riesgo",
+      "texto": "Peces halcón, peces león y camarones o cangrejos depredadores pueden comérselo.",
+      "fuentes": [
+       "liveaquaria_lysmata_amboinensis",
+       "sealifebase_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     },
+     {
+      "especie": "lysmata_amboinensis",
+      "tipo": "riesgo",
+      "texto": "No tolera nitratos altos.",
+      "fuentes": [
+       "liveaquaria_lysmata_amboinensis",
+       "sealifebase_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     },
+     {
+      "especie": "lysmata_amboinensis",
+      "tipo": "riesgo",
+      "texto": "No tolera medicamentos con cobre ni cambios bruscos de salinidad, pH u oxígeno; requiere aclimatación por goteo.",
+      "fuentes": [
+       "liveaquaria_lysmata_amboinensis",
+       "sealifebase_lysmata_amboinensis"
+      ],
+      "confianza": "baja"
+     }
+    ],
+    "datos_faltantes": []
+   }
+  ],
+  "acuario": [],
+  "intervalo_comun": {
+   "temperatura_c": {
+    "min": 22.2,
+    "max": 25.6
+   },
+   "ph": {
+    "min": 8.1,
+    "max": 8.4
+   },
+   "nota": "Intersección de los rangos documentados. Que exista no demuestra que las especies puedan convivir."
+  },
+  "datos_faltantes": [],
+  "fuentes": {
+   "qualitymarine_lysmata_amboinensis_articulo": {
+    "titulo": "Quality Marine — The Kind of Skunk You Want",
+    "url": "https://www.qualitymarine.com/news/the-kind-of-skunk-you-want/",
+    "tipo": "comercial"
+   },
+   "saltwaterfish_lysmata_amboinensis": {
+    "titulo": "Saltwaterfish — Cleaner Shrimp",
+    "url": "https://www.saltwaterfish.com/product-cleaner-shrimp",
+    "tipo": "comercial"
+   },
+   "liveaquaria_lysmata_amboinensis": {
+    "titulo": "LiveAquaria — Scarlet Skunk Cleaner Shrimp",
+    "url": "https://www.liveaquaria.com/products/scarlet-skunk-cleaner-shrimp",
+    "tipo": "comercial"
+   },
+   "sealifebase_lysmata_amboinensis": {
+    "titulo": "SeaLifeBase — Lysmata amboinensis",
+    "url": "https://www.sealifebase.se/summary/Lysmata-amboinensis.html",
+    "tipo": "biología"
+   }
+  },
+  "aviso": "Evaluación orientativa basada en las fichas y fuentes del catálogo. No garantiza la convivencia ni el bienestar de los organismos; la falta de datos nunca equivale a compatibilidad. Las decisiones sobre introducir animales las toma una persona."
+ }
+}

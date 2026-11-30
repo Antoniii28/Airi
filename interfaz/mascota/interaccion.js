@@ -54,7 +54,9 @@
     }
     function pintarMenu(registro) {
       registro.lista.textContent = "";
-      Ayuda.accionesPara(estado.pestana).forEach(function (accion) {
+      var R = window.airiResumen;   // candidata v2: «Resúmeme mi acuario» solo si hay resultados
+      var contexto = { resultados: !!(R && typeof R.hayResultados === "function" && R.hayResultados()) };
+      Ayuda.accionesPara(estado.pestana, contexto).forEach(function (accion) {
         if (accion.id === "ajustes" && !ajustes) return;
         var b = document.createElement("button");
         b.type = "button";
@@ -209,6 +211,12 @@
         voz.activar(false);
         mascota.decir(voz.soportada ? Ayuda.MENSAJES_VOZ.silenciada : Ayuda.MENSAJES_VOZ.noDisponible);
         pintarControles();
+        return;
+      }
+      if (id === "resumen") {
+        // Respuesta pedida: se muestra completa y, si la voz está activada, se lee (evento airi:mascota).
+        var R = window.airiResumen;
+        if (R && typeof R.mensaje === "function") { mascota.decir(R.mensaje()); if (origen === "flotante") el.abrirGlobo(true); }
         return;
       }
       var r = Ayuda.respuesta(id);

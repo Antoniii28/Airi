@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from navegacion import ir   # candidata v2: secciones dentro del menú lateral
 
 RAIZ = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RAIZ / "chat")); sys.path.insert(0, str(RAIZ / "chat" / "pruebas"))
@@ -63,13 +64,17 @@ def main():
             pg.on("console", lambda m: m.type == "error" and errores.append(f"console: {m.text}"))
             pg.on("request", lambda r: not r.url.startswith(("http://127.0.0.1", "data:")) and externas.append(r.url))
             pg.goto(url); pg.wait_for_timeout(700)
-            pg.click('[data-tab="chat"]'); pg.wait_for_timeout(300)
+            ir(pg, "chat"); pg.wait_for_timeout(300)
             pg.check("#airi-chat-consentimiento")
             return ctx, pg
 
         def preguntar(pg, texto, resp=TABLA, espera=600):
             gemini.respuesta = respuesta(resp)
-            pg.fill("#airi-chat-input", texto); pg.click("#airi-chat-send"); pg.wait_for_timeout(espera)
+            pg.fill("#airi-chat-input", texto); pg.click("#airi-chat-send")
+            # Espera a que llegue la respuesta (el chat quita aria-busy) en vez de suponer que tarda menos de «espera»:
+            # con poca memoria libre la respuesta simulada llegó a tardar más de 600 ms. Las comprobaciones no cambian.
+            pg.wait_for_selector('#airi-chat-log[aria-busy="false"]', state="attached", timeout=10000)
+            pg.wait_for_timeout(espera)
 
         habladas = lambda pg: pg.evaluate("window.__voz.habladas")
         hablando = lambda pg: pg.evaluate("document.querySelector('.airi-m-flotante .airi-m-pez').classList.contains('airi-m-hablando')")

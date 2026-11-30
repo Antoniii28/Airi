@@ -81,7 +81,7 @@
   padding: 6px 10px; font: 600 13px/1.2 Inter, system-ui, sans-serif; background: white;
   color: var(--airi-azul-profundo); }
 .airi-m-boton:hover { background: #e0f6fa; }
-.airi-m-boton[aria-pressed="true"] { background: var(--airi-azul-oceano); color: white; }
+.airi-m-boton[aria-pressed="true"] { background: #075a8f; color: white; }   /* v1.2: antes azul océano (4,18:1 con blanco); ahora ≥ 4,5:1 */
 .airi-m-boton:focus-visible, .airi-m-avatar:focus-visible { outline: 3px solid var(--airi-naranja); outline-offset: 2px; }
 
 /* ── Pecera (pestaña Inicio) ─────────────────────────────────────────────── */
@@ -255,3 +255,26 @@ body.airi-m-dialogo-abierto { overflow: hidden; }
 .airi-m-punto:nth-child(3) { animation-delay: .5s; }
 @keyframes airi-m-pensar { 0%, 70%, 100% { opacity: .35; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-12%); } }
 .airi-m-reducido .airi-m-punto { opacity: .9; }
+
+/* v1.2 (candidata v2): globo compacto cuando taparía controles de la página. Se expande a petición. */
+.airi-m-flotante .airi-m-globo.airi-m-compacto .airi-m-texto { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4px; }
+.airi-m-flotante .airi-m-globo.airi-m-compacto .airi-m-controles,
+.airi-m-flotante .airi-m-globo.airi-m-compacto .airi-m-etiqueta { display: none; }
+.airi-m-ver-mas { border: 0; background: none; padding: 6px 2px; min-height: 32px; font: inherit; font-size: .85rem; font-weight: 700; color: inherit; cursor: pointer; text-decoration: underline; }
+.airi-m-ver-mas[hidden] { display: none; }
+.airi-m-ver-mas:focus-visible { outline: 3px solid #C25A10; outline-offset: 2px; border-radius: 4px; }
+/* v1.2: estados para interpretar resultados (sin animaciones nuevas: solo brillo y señal) */
+.airi-m-estado-ayuda .airi-m-capas { filter: drop-shadow(0 0 9px rgba(128,234,242,.85)); }
+.airi-m-estado-ayuda .airi-m-senal, .airi-m-estado-resultado .airi-m-senal { display: flex; background: white; color: #075a8f; border-color: #80EAF2; font-family: Georgia, serif; font-style: italic; }
+.airi-m-estado-resultado .airi-m-capas { filter: drop-shadow(0 0 9px rgba(120,210,150,.85)); }
+.airi-m-estado-precaucion .airi-m-capas { filter: drop-shadow(0 0 10px rgba(241,212,149,.95)); }
+.airi-m-estado-precaucion .airi-m-senal { display: flex; background: var(--airi-arena); color: #4a2f00; }
+.airi-m-estado-conflicto .airi-m-capas { filter: drop-shadow(0 0 12px rgba(233,122,37,1)); }
+.airi-m-estado-conflicto .airi-m-senal { display: flex; background: var(--airi-naranja); color: white; }
+/* v1.2: mensaje nuevo que no se abrió para no tapar controles (se lee al tocar a AIRI; el texto ya llegó por aria-live) */
+
+.airi-m-avatar.airi-m-pendiente::after { content: ""; position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: #C25A10; border: 2px solid #fff; box-shadow: 0 0 0 2px #075a8f; animation: airi-m-aviso 1.6s ease-in-out 3; }
+@keyframes airi-m-aviso { 50% { transform: scale(1.25); } }
+.airi-m-reducido .airi-m-avatar.airi-m-pendiente::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .airi-m-avatar.airi-m-pendiente::after { animation: none; } }

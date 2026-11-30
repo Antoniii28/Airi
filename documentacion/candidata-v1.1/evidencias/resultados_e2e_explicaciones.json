@@ -1,0 +1,1684 @@
+{
+ "fecha": "2026-11-22 18:10",
+ "aprobadas": 255,
+ "total": 255,
+ "comprobaciones": [
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: el resultado principal es el del motor (R4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: cada alerta del motor aparece en «¿Por qué…?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: el detalle técnico empieza plegado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] mi acuario: formulario visible y detecta las mediciones validadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 04_resultado_precaucion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «Ver motivos más» se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] la mascota no tapa «¿Qué puedo hacer ahora?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] detalles: una comparación muestra sus motivos técnicos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad (precaución): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volumen inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] número de ejemplares inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 08_resultado_incompatible: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] incompatible: recomienda evitar la combinación, sin positivos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 09_resultado_sin_datos: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin datos: advierte que no se confirma la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] 10_resultado_contradiccion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad (contradicción): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] consola sin errores",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: el resultado principal es el del motor (R4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: cada alerta del motor aparece en «¿Por qué…?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: el detalle técnico empieza plegado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] mi acuario: formulario visible y detecta las mediciones validadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 04_resultado_precaucion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «Ver motivos más» se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] la mascota no tapa «¿Qué puedo hacer ahora?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] detalles: una comparación muestra sus motivos técnicos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad (precaución): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volumen inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] número de ejemplares inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 08_resultado_incompatible: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] incompatible: recomienda evitar la combinación, sin positivos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 09_resultado_sin_datos: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin datos: advierte que no se confirma la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] 10_resultado_contradiccion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad (contradicción): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] consola sin errores",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: el resultado principal es el del motor (R4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: cada alerta del motor aparece en «¿Por qué…?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: el detalle técnico empieza plegado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] mi acuario: formulario visible y detecta las mediciones validadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 04_resultado_precaucion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «Ver motivos más» se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] la mascota no tapa «¿Qué puedo hacer ahora?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] detalles: una comparación muestra sus motivos técnicos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad (precaución): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volumen inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] número de ejemplares inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 08_resultado_incompatible: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] incompatible: recomienda evitar la combinación, sin positivos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 09_resultado_sin_datos: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin datos: advierte que no se confirma la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] 10_resultado_contradiccion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad (contradicción): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] consola sin errores",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: el resultado principal es el del motor (R4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: cada alerta del motor aparece en «¿Por qué…?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: el detalle técnico empieza plegado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] mi acuario: formulario visible y detecta las mediciones validadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 04_resultado_precaucion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «Ver motivos más» se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] la mascota no tapa «¿Qué puedo hacer ahora?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] detalles: una comparación muestra sus motivos técnicos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad (precaución): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volumen inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] número de ejemplares inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 08_resultado_incompatible: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] incompatible: recomienda evitar la combinación, sin positivos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 09_resultado_sin_datos: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin datos: advierte que no se confirma la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] 10_resultado_contradiccion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad (contradicción): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] consola sin errores",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin peticiones externas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: el resultado principal es el del motor (R4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: cada alerta del motor aparece en «¿Por qué…?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: «¿Qué puedo hacer ahora?» usa las recomendaciones del motor y pide no hacer cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: el detalle técnico empieza plegado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] mi acuario: formulario visible y detecta las mediciones validadas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: «¿Por qué…?» = motivos reales del evaluador (5)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: todas las comparaciones están en «Detalles» (4)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 04_resultado_precaucion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] precaución: recomienda repetir la medición de temperatura (29 °C fuera de rango) sin cambios bruscos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «¿Qué puedo hacer ahora?» se pliega y despliega con el teclado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «Ver motivos más» se despliega",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] la mascota no tapa «¿Qué puedo hacer ahora?»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] detalles: una comparación muestra sus motivos técnicos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] fuentes: enlaces https en pestaña nueva y en qué comparaciones se usan",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad (precaución): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] cambiar el volumen cambia los motivos (40 L → precaución por volumen; 600 L → no)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volumen inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] número de ejemplares inválido: mensaje comprensible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: estado mostrado = evaluador (incompatible)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: «¿Por qué…?» = motivos reales del evaluador (2)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 08_resultado_incompatible: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] incompatible: recomienda evitar la combinación, sin positivos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: estado mostrado = evaluador (sin_datos)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: «¿Por qué…?» = motivos reales del evaluador (0)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 09_resultado_sin_datos: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin datos: advierte que no se confirma la convivencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: estado mostrado = evaluador (precaucion)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: «¿Por qué…?» = motivos reales del evaluador (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: «¿Qué puedo hacer ahora?» = recomendaciones calculadas (3)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: «¿Qué información falta?» completo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: todas las comparaciones están en «Detalles» (1)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: el resultado principal se ve sin recorrer la página",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] 10_resultado_contradiccion: la contradicción se muestra si existe",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad (contradicción): texto legible (WCAG AA)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] consola sin errores",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin recursos faltantes",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin peticiones externas",
+   "detalle": ""
+  }
+ ],
+ "capturas": [
+  {
+   "escenario": "01_vista_inicial",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "01_vista_inicial__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_parametros_resultado",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "02_parametros_resultado__escritorio__claro.jpg",
+   "observaciones": "temperatura 29 °C, pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "03_seleccion_especies",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "03_seleccion_especies__escritorio__claro.jpg",
+   "observaciones": "Mi acuario: 200 L, arrecife, mis mediciones; Pez payaso + 3 Cardenales de Banggai"
+  },
+  {
+   "escenario": "04_resultado_precaucion",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "04_resultado_precaucion__escritorio__claro.jpg",
+   "observaciones": "riesgos de comportamiento, varios ejemplares y temperatura medida fuera de rango"
+  },
+  {
+   "escenario": "05_que_puedo_hacer_ahora",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "05_que_puedo_hacer_ahora__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "06_detalles_desplegados",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "06_detalles_desplegados__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_fuentes",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "07_fuentes__escritorio__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_resultado_incompatible",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "08_resultado_incompatible__escritorio__claro.jpg",
+   "observaciones": "Pez león + Camarón limpiador: relación documentada (Saltwaterfish y Quality Marine)"
+  },
+  {
+   "escenario": "09_resultado_sin_datos",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "09_resultado_sin_datos__escritorio__claro.jpg",
+   "observaciones": "Pez payaso + Pez fuego: sin conflictos, pero sin evidencia de convivencia"
+  },
+  {
+   "escenario": "10_resultado_contradiccion",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "claro",
+   "captura": "10_resultado_contradiccion__escritorio__claro.jpg",
+   "observaciones": "Cirujano polvo azul + Gramma real: evidencia positiva y riesgos a la vez"
+  },
+  {
+   "escenario": "01_vista_inicial",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "01_vista_inicial__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_parametros_resultado",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "02_parametros_resultado__escritorio__oscuro.jpg",
+   "observaciones": "temperatura 29 °C, pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "03_seleccion_especies",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "03_seleccion_especies__escritorio__oscuro.jpg",
+   "observaciones": "Mi acuario: 200 L, arrecife, mis mediciones; Pez payaso + 3 Cardenales de Banggai"
+  },
+  {
+   "escenario": "04_resultado_precaucion",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "04_resultado_precaucion__escritorio__oscuro.jpg",
+   "observaciones": "riesgos de comportamiento, varios ejemplares y temperatura medida fuera de rango"
+  },
+  {
+   "escenario": "05_que_puedo_hacer_ahora",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "05_que_puedo_hacer_ahora__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "06_detalles_desplegados",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "06_detalles_desplegados__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_fuentes",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "07_fuentes__escritorio__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_resultado_incompatible",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "08_resultado_incompatible__escritorio__oscuro.jpg",
+   "observaciones": "Pez león + Camarón limpiador: relación documentada (Saltwaterfish y Quality Marine)"
+  },
+  {
+   "escenario": "09_resultado_sin_datos",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "09_resultado_sin_datos__escritorio__oscuro.jpg",
+   "observaciones": "Pez payaso + Pez fuego: sin conflictos, pero sin evidencia de convivencia"
+  },
+  {
+   "escenario": "10_resultado_contradiccion",
+   "vista": "escritorio",
+   "resolucion": "1366x900",
+   "tema": "oscuro",
+   "captura": "10_resultado_contradiccion__escritorio__oscuro.jpg",
+   "observaciones": "Cirujano polvo azul + Gramma real: evidencia positiva y riesgos a la vez"
+  },
+  {
+   "escenario": "01_vista_inicial",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "01_vista_inicial__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_parametros_resultado",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "02_parametros_resultado__tableta__claro.jpg",
+   "observaciones": "temperatura 29 °C, pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "03_seleccion_especies",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "03_seleccion_especies__tableta__claro.jpg",
+   "observaciones": "Mi acuario: 200 L, arrecife, mis mediciones; Pez payaso + 3 Cardenales de Banggai"
+  },
+  {
+   "escenario": "04_resultado_precaucion",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "04_resultado_precaucion__tableta__claro.jpg",
+   "observaciones": "riesgos de comportamiento, varios ejemplares y temperatura medida fuera de rango"
+  },
+  {
+   "escenario": "05_que_puedo_hacer_ahora",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "05_que_puedo_hacer_ahora__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "06_detalles_desplegados",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "06_detalles_desplegados__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_fuentes",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "07_fuentes__tableta__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_resultado_incompatible",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "08_resultado_incompatible__tableta__claro.jpg",
+   "observaciones": "Pez león + Camarón limpiador: relación documentada (Saltwaterfish y Quality Marine)"
+  },
+  {
+   "escenario": "09_resultado_sin_datos",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "09_resultado_sin_datos__tableta__claro.jpg",
+   "observaciones": "Pez payaso + Pez fuego: sin conflictos, pero sin evidencia de convivencia"
+  },
+  {
+   "escenario": "10_resultado_contradiccion",
+   "vista": "tableta",
+   "resolucion": "820x1180",
+   "tema": "claro",
+   "captura": "10_resultado_contradiccion__tableta__claro.jpg",
+   "observaciones": "Cirujano polvo azul + Gramma real: evidencia positiva y riesgos a la vez"
+  },
+  {
+   "escenario": "01_vista_inicial",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "01_vista_inicial__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_parametros_resultado",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "02_parametros_resultado__movil__claro.jpg",
+   "observaciones": "temperatura 29 °C, pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "03_seleccion_especies",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "03_seleccion_especies__movil__claro.jpg",
+   "observaciones": "Mi acuario: 200 L, arrecife, mis mediciones; Pez payaso + 3 Cardenales de Banggai"
+  },
+  {
+   "escenario": "04_resultado_precaucion",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "04_resultado_precaucion__movil__claro.jpg",
+   "observaciones": "riesgos de comportamiento, varios ejemplares y temperatura medida fuera de rango"
+  },
+  {
+   "escenario": "05_que_puedo_hacer_ahora",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "05_que_puedo_hacer_ahora__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "06_detalles_desplegados",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "06_detalles_desplegados__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_fuentes",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "07_fuentes__movil__claro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_resultado_incompatible",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "08_resultado_incompatible__movil__claro.jpg",
+   "observaciones": "Pez león + Camarón limpiador: relación documentada (Saltwaterfish y Quality Marine)"
+  },
+  {
+   "escenario": "09_resultado_sin_datos",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "09_resultado_sin_datos__movil__claro.jpg",
+   "observaciones": "Pez payaso + Pez fuego: sin conflictos, pero sin evidencia de convivencia"
+  },
+  {
+   "escenario": "10_resultado_contradiccion",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "claro",
+   "captura": "10_resultado_contradiccion__movil__claro.jpg",
+   "observaciones": "Cirujano polvo azul + Gramma real: evidencia positiva y riesgos a la vez"
+  },
+  {
+   "escenario": "01_vista_inicial",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "01_vista_inicial__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "02_parametros_resultado",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "02_parametros_resultado__movil__oscuro.jpg",
+   "observaciones": "temperatura 29 °C, pH 8.4, amoníaco 0.6, nitritos 0.1, sin nitratos"
+  },
+  {
+   "escenario": "03_seleccion_especies",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "03_seleccion_especies__movil__oscuro.jpg",
+   "observaciones": "Mi acuario: 200 L, arrecife, mis mediciones; Pez payaso + 3 Cardenales de Banggai"
+  },
+  {
+   "escenario": "04_resultado_precaucion",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "04_resultado_precaucion__movil__oscuro.jpg",
+   "observaciones": "riesgos de comportamiento, varios ejemplares y temperatura medida fuera de rango"
+  },
+  {
+   "escenario": "05_que_puedo_hacer_ahora",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "05_que_puedo_hacer_ahora__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "06_detalles_desplegados",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "06_detalles_desplegados__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "07_fuentes",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "07_fuentes__movil__oscuro.jpg",
+   "observaciones": ""
+  },
+  {
+   "escenario": "08_resultado_incompatible",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "08_resultado_incompatible__movil__oscuro.jpg",
+   "observaciones": "Pez león + Camarón limpiador: relación documentada (Saltwaterfish y Quality Marine)"
+  },
+  {
+   "escenario": "09_resultado_sin_datos",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "09_resultado_sin_datos__movil__oscuro.jpg",
+   "observaciones": "Pez payaso + Pez fuego: sin conflictos, pero sin evidencia de convivencia"
+  },
+  {
+   "escenario": "10_resultado_contradiccion",
+   "vista": "movil",
+   "resolucion": "390x844",
+   "tema": "oscuro",
+   "captura": "10_resultado_contradiccion__movil__oscuro.jpg",
+   "observaciones": "Cirujano polvo azul + Gramma real: evidencia positiva y riesgos a la vez"
+  }
+ ]
+}

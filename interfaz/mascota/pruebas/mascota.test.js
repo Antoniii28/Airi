@@ -10,8 +10,9 @@ test("define los estados de v0.1", () => {
   }
 });
 
-test("hay un mensaje contextual para cada una de las cuatro pestañas", () => {
-  assert.deepEqual(Object.keys(M.MENSAJES_PESTANA).sort(), ["agua", "especies", "futuro", "inicio"]);
+test("hay un mensaje contextual para cada pestaña (v1.2: también Compatibilidad)", () => {
+  // Antes solo había cuatro pestañas; Compatibilidad caía en el saludo de Inicio por no tener mensaje propio.
+  assert.deepEqual(Object.keys(M.MENSAJES_PESTANA).sort(), ["agua", "compatibilidad", "especies", "futuro", "inicio"]);
   for (const m of Object.values(M.MENSAJES_PESTANA)) {
     assert.ok(M.ESTADOS.includes(m.estado));
     assert.ok(m.texto.length > 20);
@@ -46,7 +47,9 @@ test("todos válidos → no declara normalidad ni seguridad", () => {
   assert.equal(r.estado, "espera");
   assert.equal(r.tipo, "implementado");
   assert.match(r.texto, /formato válido/);
-  assert.match(r.texto, /no evalúo/);
+  // Candidata v2: ya no dice «no evalúo» (el motor SÍ compara pH, amoníaco y nitritos y lo comunica él mismo).
+  // Lo que se exige es que la validación de formato no afirme nada sobre la calidad del agua.
+  assert.doesNotMatch(r.texto, /normal|adecuad|segur|sano|saludable|en rango|bien\b/i);
 });
 
 test("ningún mensaje inventa diagnósticos (normal, saludable, seguro, compatible afirmados)", () => {

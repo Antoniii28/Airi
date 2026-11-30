@@ -1,0 +1,141 @@
+/* AIRI · Resumen en lenguaje sencillo (primer nivel). Colores con contraste ≥ 4.5:1 en ambos temas.
+   El gris neutro se usa para «información insuficiente»: nunca un color que sugiera seguridad si el estado es incierto. */
+.airi-x { background: #f7fcfd; border: 2px solid #0873b0; border-radius: 14px; padding: 16px 18px; margin: 12px 0 16px; color: #0b2c4a; }
+.airi-x h4 { margin: 14px 0 6px; font-size: 1rem; color: #09284D; }
+.airi-x p, .airi-x li { line-height: 1.55; }
+.airi-x-cabecera { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.airi-x-rotulo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #36576b; }
+.airi-x-estado { display: inline-block; padding: 7px 12px; border-radius: 9px; font-weight: 800; font-size: 1.05rem; }
+.airi-x-compatible, .airi-x-en_rango { background: #d8f1df; color: #185b32; }
+.airi-x-precaucion, .airi-x-fuera_de_referencia { background: #ffedcf; color: #6b3d00; }
+.airi-x-incompatible { background: #fbdedc; color: #7f221c; }
+.airi-x-sin_datos { background: #e3e9ed; color: #2f4553; }
+.airi-x-origen { margin: 8px 0 0; font-size: .9rem; color: #36576b; }
+.airi-x-contradiccion { background: #fbdedc; color: #7f221c; border-radius: 9px; padding: 9px 12px; margin: 10px 0; }
+.airi-x-motivos, .airi-x-falta, .airi-x-hacer ul { margin: 4px 0; padding-left: 20px; }
+.airi-x-etiqueta { display: inline-block; font-size: .78rem; background: #e0f0f6; color: #0b3c5a; border-radius: 6px; padding: 1px 6px; }
+.airi-x-ayuda { display: block; font-size: .88rem; color: #36576b; }
+.airi-x-fuentes { display: block; font-size: .84rem; color: #36576b; }
+.airi-x details > summary { cursor: pointer; font-weight: 700; color: #075a8f; }
+.airi-x details > summary:focus-visible { outline: 3px solid #C25A10; outline-offset: 3px; border-radius: 4px; }
+.airi-x-hacer { background: #eaf6fb; border: 1px solid #b6d9e8; border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+.airi-x-hacer > summary { font-size: 1.05rem; color: #09284D; }
+.airi-x-aviso { margin: 8px 0 0; font-size: .86rem; color: #36576b; }
+.airi-x a { color: #075a8f; }
+/* Segundo y tercer nivel (detalles y fuentes) que añaden las pantallas */
+.airi-nivel { border: 1px solid #c4dce8; border-radius: 12px; padding: 8px 14px; margin: 10px 0; background: #fff; }
+.airi-nivel > summary { cursor: pointer; font-weight: 700; padding: 6px 0; color: #09284D; }
+.airi-nivel > summary:focus-visible { outline: 3px solid #C25A10; outline-offset: 3px; border-radius: 4px; }
+.airi-nivel .airi-nivel { background: #f7fcfd; }
+.airi-nivel-estado { display: inline-block; margin-left: 8px; font-size: .82rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+
+html[data-theme="dark"] .airi-x { background: #17293b; border-color: #4aa6dc; color: #e5edf5; }
+html[data-theme="dark"] .airi-x h4, html[data-theme="dark"] .airi-x-hacer > summary { color: #eef6fc; }
+html[data-theme="dark"] .airi-x-rotulo, html[data-theme="dark"] .airi-x-origen, html[data-theme="dark"] .airi-x-ayuda,
+html[data-theme="dark"] .airi-x-aviso, html[data-theme="dark"] .airi-x-fuentes { color: #bccfdf; }
+html[data-theme="dark"] .airi-x-hacer { background: #1d3448; border-color: #3c5c75; }
+html[data-theme="dark"] .airi-x details > summary, html[data-theme="dark"] .airi-x a { color: #8fd2ff; }
+html[data-theme="dark"] .airi-x-etiqueta { background: #29485f; color: #d8efff; }
+html[data-theme="dark"] .airi-nivel { background: #1a2a3c; border-color: #3b566d; }
+html[data-theme="dark"] .airi-nivel .airi-nivel { background: #17293b; }
+html[data-theme="dark"] .airi-nivel > summary { color: #eef6fc; }
+@media (max-width: 640px) { .airi-x { padding: 12px; } .airi-x-estado { font-size: .98rem; } }
+@media (prefers-reduced-motion: reduce) { .airi-x * { transition: none !important; } }
+
+/* Pantalla de compatibilidad (integración v1.1): escenario «Mi acuario», ejemplares y origen del resultado */
+.airi-x { scroll-margin-top: 96px; }
+#compatibilidad .compat-origen { margin: 0 0 6px; padding: 8px 12px; border-radius: 9px; background: #e3eef4; color: #18394f; font-size: .92rem; }
+#compatibilidad .compat-origen-demo { background: #fff1d6; color: #5c3b00; }
+#compatibilidad .compat-mi-acuario { border: 1px solid #b6d9e8; border-radius: 12px; padding: 10px 14px 12px; margin-top: 10px; }
+#compatibilidad .compat-mi-acuario[hidden] { display: none; }
+#compatibilidad .compat-mi-acuario legend { font-weight: 700; padding: 0 6px; }
+#compatibilidad .compat-check { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 12px; }
+#compatibilidad .compat-check input { width: 20px; height: 20px; }
+html[data-theme="dark"] #compatibilidad .compat-origen { background: #263f55; color: #e5edf5; }
+html[data-theme="dark"] #compatibilidad .compat-origen-demo { background: #594326; color: #ffe4b7; }
+html[data-theme="dark"] #compatibilidad .compat-mi-acuario { border-color: #3c5c75; }
+
+/* Candidata v2 (A2): especies seleccionadas como lista ordenada con «Número de ejemplares» y botones − / + */
+#compatibilidad .compat-etiquetas { display: block; }
+#compatibilidad .compat-lista { list-style: none; counter-reset: airi-esp; margin: 0; padding: 0; display: grid; gap: 8px; }
+#compatibilidad .compat-lista > .compat-etiqueta::before { counter-increment: airi-esp; content: counter(airi-esp) "."; font-weight: 800; color: #18394f; }
+#compatibilidad .compat-lista > .compat-etiqueta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px; border-radius: 12px; font-size: 14px; }
+
+#compatibilidad .compat-nombre { flex: 1 1 12em; min-width: 0; }
+#compatibilidad .compat-nombre em { font-weight: 500; }
+#compatibilidad .compat-cantidad { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-weight: 600; }
+#compatibilidad .compat-cantidad-et { margin: 0 4px 0 0; font-size: 13px; font-weight: 600; }
+#compatibilidad .compat-cantidad input { width: 3.6em; min-height: 36px; padding: 3px 6px; text-align: center; margin: 0; }
+#compatibilidad .compat-paso { flex: none; width: 36px; min-width: 36px; height: 36px; padding: 0; border-radius: 9px; font-size: 20px; line-height: 1; background: #fff; color: #155477; border: 1px solid #8fbfd2; }
+#compatibilidad .compat-paso:disabled { opacity: .45; cursor: not-allowed; }
+#compatibilidad .compat-lista .compat-quitar { width: auto; height: 36px; padding: 0 12px; border-radius: 18px; font-size: 14px; border: 1px solid #8fbfd2; }
+#compatibilidad .compat-cantidad-ayuda { margin: 8px 0 0; color: #3d5a6c; }
+html[data-theme="dark"] #compatibilidad .compat-lista > .compat-etiqueta::before { color: #e5edf5; }
+html[data-theme="dark"] #compatibilidad .compat-paso { background: #172638; color: #8bd3ff; border-color: #49647b; }
+html[data-theme="dark"] #compatibilidad .compat-lista .compat-quitar { border-color: #49647b; }
+html[data-theme="dark"] #compatibilidad .compat-cantidad-ayuda { color: #c4d3df; }
+@media (max-width: 480px) { #compatibilidad .compat-cantidad { flex: 1 1 auto; } #compatibilidad .compat-cantidad-et { flex-basis: 100%; } }
+
+/* Candidata v2 (A6): resultado que ya no corresponde a la selección actual */
+#compatibilidad .compat-desactualizado { margin: 0 0 8px; padding: 10px 12px; border-left: 5px solid #b45309; border-radius: 8px; background: #fff4e0; color: #4a2f00; }
+#compat-resultado[data-desactualizado] .airi-x { outline: 2px dashed #b45309; outline-offset: 3px; }
+html[data-theme="dark"] #compatibilidad .compat-desactualizado { background: #4a3517; color: #ffe8c2; border-left-color: #f0a34a; }
+html[data-theme="dark"] #compat-resultado[data-desactualizado] .airi-x { outline-color: #f0a34a; }
+
+/* Candidata v2 (M4): ayuda opcional para principiantes */
+.airi-ayuda-mas { margin-top: 10px; border-top: 1px solid #cfe3ec; padding-top: 8px; }
+.airi-ayuda-mas > summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.airi-ayuda-mas dl { margin: 6px 0 0; }
+.airi-ayuda-mas dt { font-weight: 700; margin-top: 8px; }
+.airi-ayuda-mas dd { margin: 2px 0 0; }
+html[data-theme="dark"] .airi-ayuda-mas { border-top-color: #3c5c75; }
+#compatibilidad .compat-paso:focus-visible, #compatibilidad .compat-lista .compat-quitar:focus-visible,
+#compatibilidad .compat-cantidad input:focus-visible, .airi-ayuda-mas > summary:focus-visible { outline: 3px solid #C25A10; outline-offset: 2px; }
+/* Candidata v2 (A5): instrucciones breves al inicio de cada sección */
+.airi-instrucciones { margin: 4px 0 14px; max-width: 70ch; }
+/* Candidata v2 · «Resumen de tu acuario» en Inicio (resumen-prototipo.js). Mismos colores de estado que .airi-x;
+   contraste ≥ 4.5:1 en ambos temas. Alertas y precauciones abiertas; el resto, plegado. */
+.airi-r { position: relative; z-index: 2; background: #f7fcfd; border: 2px solid #0873b0; border-radius: 14px; padding: 16px 18px; margin: 0 0 18px; color: #0b2c4a; }
+.airi-r h3 { margin: 0 0 4px; color: #09284D; }
+.airi-r h4 { margin: 0 0 6px; font-size: 1rem; color: #09284D; }
+.airi-r p, .airi-r li { line-height: 1.55; }
+.airi-r-que, .airi-r-aviso, .airi-r-sin, .airi-r-especies { color: #36576b; }
+.airi-r-que { margin: 0 0 12px; }
+.airi-r-aviso { margin: 12px 0 0; font-size: .86rem; }
+.airi-r-bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 0 0 12px; }
+.airi-r-bloque { background: #fff; border: 1px solid #c4dce8; border-radius: 12px; padding: 12px 14px; }
+.airi-r-bloque p { margin: 4px 0 8px; }
+.airi-r-estado { display: inline-block; padding: 5px 10px; border-radius: 8px; font-weight: 800; }
+.airi-r-viejo { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: .8rem; font-weight: 700; background: #fff4e0; color: #4a2f00; border: 1px solid #b45309; }
+.airi-r-aviso-viejo { margin: 0 0 12px; padding: 10px 12px; border-left: 5px solid #b45309; border-radius: 8px; background: #fff4e0; color: #4a2f00; }
+.airi-r-sec { display: inline-block; font-size: .78rem; background: #e0f0f6; color: #0b3c5a; border-radius: 6px; padding: 1px 6px; }
+.airi-r-cat { border: 1px solid #c4dce8; border-left-width: 6px; border-radius: 10px; padding: 6px 12px; margin: 8px 0; background: #fff; }
+.airi-r-cat > summary { cursor: pointer; font-weight: 800; padding: 4px 0; color: #09284D; }
+.airi-r-cat ul { margin: 4px 0 6px; padding-left: 20px; }
+.airi-r-cat li { margin: 6px 0; }
+.airi-r-cat-alerta { border-left-color: #b3261e; }
+.airi-r-cat-precaucion { border-left-color: #b45309; }
+.airi-r-cat-insuficiente { border-left-color: #5b7282; }
+.airi-r-cat-verificado { border-left-color: #2e7d4f; }
+.airi-r-cat-no_evaluable { border-left-color: #7a8a96; border-left-style: dashed; }
+.airi-r-pasos-t { margin-top: 14px !important; }
+.airi-r-pasos { margin: 4px 0; padding-left: 22px; }
+.airi-r-pasos li { margin: 6px 0; }
+.airi-r-ir { margin: 2px 0; padding: 6px 10px; min-height: 32px; font-size: .88rem; background: #e0f6fa; color: #09284D; border: 1px solid #9cc9da; }
+.airi-r-ir:hover { background: #c9ecf4; }
+.airi-r-mas > summary { cursor: pointer; font-weight: 700; color: #075a8f; padding: 6px 0; min-height: 32px; }
+.airi-r summary:focus-visible, .airi-r-ir:focus-visible { outline: 3px solid #C25A10; outline-offset: 2px; border-radius: 4px; }
+html[data-theme="dark"] .airi-r { background: #17293b; border-color: #4aa6dc; color: #e5edf5; }
+html[data-theme="dark"] .airi-r h3, html[data-theme="dark"] .airi-r h4, html[data-theme="dark"] .airi-r-cat > summary { color: #eef6fc; }
+html[data-theme="dark"] .airi-r-que, html[data-theme="dark"] .airi-r-aviso, html[data-theme="dark"] .airi-r-sin, html[data-theme="dark"] .airi-r-especies { color: #bccfdf; }
+html[data-theme="dark"] .airi-r-bloque, html[data-theme="dark"] .airi-r-cat { background: #1a2a3c; border-color: #3b566d; }
+html[data-theme="dark"] .airi-r-cat-alerta { border-left-color: #ff8a80; }
+html[data-theme="dark"] .airi-r-cat-precaucion { border-left-color: #f0a34a; }
+html[data-theme="dark"] .airi-r-cat-verificado { border-left-color: #6fcf97; }
+html[data-theme="dark"] .airi-r-cat-insuficiente, html[data-theme="dark"] .airi-r-cat-no_evaluable { border-left-color: #9fb3c2; }
+html[data-theme="dark"] .airi-r-sec { background: #29485f; color: #d8efff; }
+html[data-theme="dark"] .airi-r-viejo, html[data-theme="dark"] .airi-r-aviso-viejo { background: #4a3517; color: #ffe8c2; border-color: #f0a34a; }
+html[data-theme="dark"] .airi-r-ir { background: #22364a; color: #e5edf5; border-color: #4f6f88; }
+html[data-theme="dark"] .airi-r-ir:hover { background: #304b62; }
+html[data-theme="dark"] .airi-r-mas > summary { color: #8fd2ff; }
+@media (max-width: 640px) { .airi-r { padding: 12px; } }

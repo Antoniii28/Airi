@@ -1,0 +1,1586 @@
+{
+ "total": 316,
+ "fallos": 0,
+ "resultados": [
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] vacío: sin resultados no se muestra ninguna categoría",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] vacío: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] vacío: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] vacío: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] vacío: la tarjeta indica por dónde empezar en lugar de un resumen vacío",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] la tarjeta está en Inicio, antes de las tarjetas informativas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin resultados no aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «Ir a Parámetros del agua» abre esa sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] al volver a Inicio, AIRI avisa una vez del resumen nuevo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: pH en alertas, amoníaco verificado, salinidad insuficiente, temperatura sin referencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: el estado del bloque es el del análisis",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua: el primer paso es la recomendación del motor para la alerta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] el aviso del resumen no se repite al volver otra vez",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] con resultados aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «Resúmeme mi acuario»: la mascota dice el mensaje del resumen real (estado alerta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «Resúmeme mi acuario»: ≤ 300 caracteres, completo y en la región accesible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] con la voz desactivada no se lee en voz alta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] con la voz activada, AIRI lee el resumen en voz alta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras comparar, un nuevo aviso único en Inicio",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua + compatibilidad: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua + compatibilidad: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua + compatibilidad: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua + compatibilidad: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: el bloque muestra el estado global del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: se indica que usó tus mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] compatibilidad: la temperatura medida fuera del rango de las fichas aparece como precaución",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] consultar un ejemplo de demostración no cambia el resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua desactualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua desactualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua desactualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] agua desactualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] cambiar una medición sin validar marca el agua como desactualizada y lo pone como primer paso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación con mediciones antiguas: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación con mediciones antiguas: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación con mediciones antiguas: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación con mediciones antiguas: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] si cambian las mediciones, la comparación que las usó queda desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación actualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación actualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación actualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] comparación actualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] al volver a comparar, desaparece el aviso de desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] selección cambiada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] selección cambiada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] selección cambiada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] selección cambiada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] cambiar el número de ejemplares deja la comparación desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] volver a la selección comparada retira el aviso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] contraste WCAG AA en la tarjeta del resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] botones y desplegables de al menos 24 px",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] foco visible en los botones de la tarjeta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras limpiar: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras limpiar: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras limpiar: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] tras limpiar: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] «Limpiar» retira el agua del resumen y marca la comparación que la usaba",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · claro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] vacío: sin resultados no se muestra ninguna categoría",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] vacío: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] vacío: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] vacío: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] vacío: la tarjeta indica por dónde empezar en lugar de un resumen vacío",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] la tarjeta está en Inicio, antes de las tarjetas informativas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin resultados no aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «Ir a Parámetros del agua» abre esa sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] al volver a Inicio, AIRI avisa una vez del resumen nuevo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: pH en alertas, amoníaco verificado, salinidad insuficiente, temperatura sin referencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: el estado del bloque es el del análisis",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua: el primer paso es la recomendación del motor para la alerta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] el aviso del resumen no se repite al volver otra vez",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] con resultados aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «Resúmeme mi acuario»: la mascota dice el mensaje del resumen real (estado alerta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «Resúmeme mi acuario»: ≤ 300 caracteres, completo y en la región accesible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] con la voz desactivada no se lee en voz alta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras comparar, un nuevo aviso único en Inicio",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua + compatibilidad: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua + compatibilidad: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua + compatibilidad: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua + compatibilidad: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: el bloque muestra el estado global del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: se indica que usó tus mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] compatibilidad: la temperatura medida fuera del rango de las fichas aparece como precaución",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] consultar un ejemplo de demostración no cambia el resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua desactualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua desactualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua desactualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] agua desactualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] cambiar una medición sin validar marca el agua como desactualizada y lo pone como primer paso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación con mediciones antiguas: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación con mediciones antiguas: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación con mediciones antiguas: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación con mediciones antiguas: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] si cambian las mediciones, la comparación que las usó queda desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación actualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación actualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación actualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] comparación actualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] al volver a comparar, desaparece el aviso de desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] selección cambiada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] selección cambiada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] selección cambiada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] selección cambiada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] cambiar el número de ejemplares deja la comparación desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] volver a la selección comparada retira el aviso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] contraste WCAG AA en la tarjeta del resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] botones y desplegables de al menos 24 px",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] foco visible en los botones de la tarjeta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras limpiar: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras limpiar: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras limpiar: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] tras limpiar: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] «Limpiar» retira el agua del resumen y marca la comparación que la usaba",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[escritorio · oscuro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] vacío: sin resultados no se muestra ninguna categoría",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] vacío: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] vacío: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] vacío: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] vacío: la tarjeta indica por dónde empezar en lugar de un resumen vacío",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] la tarjeta está en Inicio, antes de las tarjetas informativas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin resultados no aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «Ir a Parámetros del agua» abre esa sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] al volver a Inicio, AIRI avisa una vez del resumen nuevo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: pH en alertas, amoníaco verificado, salinidad insuficiente, temperatura sin referencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: el estado del bloque es el del análisis",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua: el primer paso es la recomendación del motor para la alerta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] el aviso del resumen no se repite al volver otra vez",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] con resultados aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «Resúmeme mi acuario»: la mascota dice el mensaje del resumen real (estado alerta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «Resúmeme mi acuario»: ≤ 300 caracteres, completo y en la región accesible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] con la voz desactivada no se lee en voz alta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras comparar, un nuevo aviso único en Inicio",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua + compatibilidad: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua + compatibilidad: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua + compatibilidad: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua + compatibilidad: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: el bloque muestra el estado global del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: se indica que usó tus mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] compatibilidad: la temperatura medida fuera del rango de las fichas aparece como precaución",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] consultar un ejemplo de demostración no cambia el resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua desactualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua desactualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua desactualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] agua desactualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] cambiar una medición sin validar marca el agua como desactualizada y lo pone como primer paso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación con mediciones antiguas: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación con mediciones antiguas: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación con mediciones antiguas: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación con mediciones antiguas: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] si cambian las mediciones, la comparación que las usó queda desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación actualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación actualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación actualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] comparación actualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] al volver a comparar, desaparece el aviso de desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] selección cambiada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] selección cambiada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] selección cambiada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] selección cambiada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] cambiar el número de ejemplares deja la comparación desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] volver a la selección comparada retira el aviso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] contraste WCAG AA en la tarjeta del resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] botones y desplegables de al menos 24 px",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] foco visible en los botones de la tarjeta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras limpiar: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras limpiar: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras limpiar: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] tras limpiar: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] «Limpiar» retira el agua del resumen y marca la comparación que la usaba",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[tableta · claro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] vacío: sin resultados no se muestra ninguna categoría",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] vacío: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] vacío: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] vacío: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] vacío: la tarjeta indica por dónde empezar en lugar de un resumen vacío",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] la tarjeta está en Inicio, antes de las tarjetas informativas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin resultados no aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «Ir a Parámetros del agua» abre esa sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] al volver a Inicio, AIRI avisa una vez del resumen nuevo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: pH en alertas, amoníaco verificado, salinidad insuficiente, temperatura sin referencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: el estado del bloque es el del análisis",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua: el primer paso es la recomendación del motor para la alerta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] el aviso del resumen no se repite al volver otra vez",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] con resultados aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «Resúmeme mi acuario»: la mascota dice el mensaje del resumen real (estado alerta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «Resúmeme mi acuario»: ≤ 300 caracteres, completo y en la región accesible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] con la voz desactivada no se lee en voz alta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras comparar, un nuevo aviso único en Inicio",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua + compatibilidad: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua + compatibilidad: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua + compatibilidad: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua + compatibilidad: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: el bloque muestra el estado global del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: se indica que usó tus mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] compatibilidad: la temperatura medida fuera del rango de las fichas aparece como precaución",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] consultar un ejemplo de demostración no cambia el resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua desactualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua desactualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua desactualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] agua desactualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] cambiar una medición sin validar marca el agua como desactualizada y lo pone como primer paso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación con mediciones antiguas: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación con mediciones antiguas: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación con mediciones antiguas: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación con mediciones antiguas: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] si cambian las mediciones, la comparación que las usó queda desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación actualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación actualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación actualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] comparación actualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] al volver a comparar, desaparece el aviso de desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] selección cambiada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] selección cambiada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] selección cambiada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] selección cambiada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] cambiar el número de ejemplares deja la comparación desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] volver a la selección comparada retira el aviso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] contraste WCAG AA en la tarjeta del resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] botones y desplegables de al menos 24 px",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] foco visible en los botones de la tarjeta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras limpiar: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras limpiar: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras limpiar: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] tras limpiar: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] «Limpiar» retira el agua del resumen y marca la comparación que la usaba",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · claro] sin peticiones a servicios externos",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] vacío: sin resultados no se muestra ninguna categoría",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] vacío: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] vacío: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] vacío: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] vacío: la tarjeta indica por dónde empezar en lugar de un resumen vacío",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] la tarjeta está en Inicio, antes de las tarjetas informativas",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin resultados no aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «Ir a Parámetros del agua» abre esa sección",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] al volver a Inicio, AIRI avisa una vez del resumen nuevo",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: pH en alertas, amoníaco verificado, salinidad insuficiente, temperatura sin referencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: el estado del bloque es el del análisis",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua: el primer paso es la recomendación del motor para la alerta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] el aviso del resumen no se repite al volver otra vez",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] con resultados aparece «Resúmeme mi acuario»",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «Resúmeme mi acuario»: la mascota dice el mensaje del resumen real (estado alerta)",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «Resúmeme mi acuario»: ≤ 300 caracteres, completo y en la región accesible",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] con la voz desactivada no se lee en voz alta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras comparar, un nuevo aviso único en Inicio",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua + compatibilidad: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua + compatibilidad: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua + compatibilidad: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua + compatibilidad: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: el bloque muestra el estado global del evaluador",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: se indica que usó tus mediciones",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] compatibilidad: la temperatura medida fuera del rango de las fichas aparece como precaución",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] consultar un ejemplo de demostración no cambia el resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua desactualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua desactualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua desactualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] agua desactualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] cambiar una medición sin validar marca el agua como desactualizada y lo pone como primer paso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación con mediciones antiguas: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación con mediciones antiguas: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación con mediciones antiguas: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación con mediciones antiguas: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] si cambian las mediciones, la comparación que las usó queda desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación actualizada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación actualizada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación actualizada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] comparación actualizada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] al volver a comparar, desaparece el aviso de desactualizado",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] selección cambiada: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] selección cambiada: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] selección cambiada: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] selección cambiada: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] cambiar el número de ejemplares deja la comparación desactualizada",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] volver a la selección comparada retira el aviso",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] contraste WCAG AA en la tarjeta del resumen",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] botones y desplegables de al menos 24 px",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin desplazamiento horizontal",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] foco visible en los botones de la tarjeta",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras limpiar: la tarjeta muestra exactamente lo que da AIRIResumen con los resultados reales",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras limpiar: próximos pasos en el mismo orden",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras limpiar: pasos ordenados por prioridad",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] tras limpiar: sin veredicto global y con la advertencia",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] «Limpiar» retira el agua del resumen y marca la comparación que la usaba",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin errores de consola",
+   "detalle": ""
+  },
+  {
+   "ok": true,
+   "prueba": "[movil · oscuro] sin peticiones a servicios externos",
+   "detalle": ""
+  }
+ ]
+}

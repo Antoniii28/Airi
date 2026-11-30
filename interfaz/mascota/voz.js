@@ -49,6 +49,10 @@
     insuficiente: { tono: -0.03, velocidad: -0.05 },  // tranquilo
     error:        { tono: -0.08, velocidad: -0.06 },  // serio, sin alarmar
     alerta:       { tono: -0.08, velocidad: -0.07 },
+    ayuda:        { tono: 0.02,  velocidad: -0.02 },  // v1.2: explica una sección
+    resultado:    { tono: 0,     velocidad: -0.03 },  // v1.2: resultado informativo, sin euforia
+    precaucion:   { tono: -0.05, velocidad: -0.05 },  // v1.2: riesgos que revisar
+    conflicto:    { tono: -0.08, velocidad: -0.07 },  // v1.2: como «alerta», sin alarmar
     conversacion: { tono: -0.03, velocidad: -0.04 }   // v0.6: respuestas largas del chat, más pausadas
   };
 

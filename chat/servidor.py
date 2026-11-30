@@ -40,7 +40,11 @@ PUERTO = 8765
 MODELO_PREDETERMINADO = "gemini-3.1-flash-lite"   # estable y con nivel gratuito según ai.google.dev (consulta 2026-11-12)
 BASE_GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 RUTAS_PUBLICAS = ("/interfaz/", "/identidad-visual/")   # solo se sirve lo que necesita la interfaz
+# Candidata v2: la pantalla de compatibilidad carga estos dos archivos de Yair (igual que publico/preparar-estaticos.mjs,
+# que solo publica estos dos). Sin ellos, con este servidor la comparación fallaba (404 en JSON, script bloqueado).
+ARCHIVOS_PUBLICOS = frozenset({"/compatibilidad/airi-compatibilidad.js", "/compatibilidad/ejemplos/airi-compat-ejemplos.js"})
 MAX_CUERPO = 64 * 1024
+DESCARTE_MAX = 1024 * 1024   # cuerpo demasiado grande que aún se lee (y descarta) para poder responder 413 limpiamente
 MAX_MENSAJES = 12
 MAX_USUARIO = 2500
 MAX_MODELO = 12000
@@ -67,7 +71,8 @@ SISTEMA = (
     "o tratamientos, recomienda consultar a un veterinario o a una persona experta en acuarios marinos.\n"
     "- No ordenes ni ejecutes acciones físicas sobre el acuario.\n"
     "- Las evaluaciones de los parámetros del agua corresponden exclusivamente al motor de reglas de AIRI v0.4 "
-    "(pestaña «Parámetros del agua»): no afirmes haberlas calculado ni propongas otros umbrales como si fueran de AIRI."
+    "(pestaña «Parámetros del agua»): no afirmes haberlas calculado ni propongas otros umbrales como si fueran de AIRI.\n"
+    "- La compatibilidad entre especies la evalúa exclusivamente el módulo de compatibilidad de AIRI (pestaña «Compatibilidad»), con las fichas y sus fuentes: no afirmes que unas especies son compatibles según AIRI; si te lo preguntan, da solo orientación general y sugiere usar esa pestaña."
 )
 
 
@@ -247,7 +252,7 @@ def crear_manejador(cfg):
                 return self._enviar(204, b"", "image/x-icon")
             if ruta == "/api/estado":
                 return self.json(200, {"clave_configurada": bool(cfg.clave), "modelo": cfg.modelo})
-            if not ruta.startswith(RUTAS_PUBLICAS) or any(s.startswith(".") for s in ruta.split("/") if s):
+            if not (ruta.startswith(RUTAS_PUBLICAS) or ruta in ARCHIVOS_PUBLICOS) or any(s.startswith(".") for s in ruta.split("/") if s):
                 return self.json(404, {"error": "No encontrado"})
             archivo = (RAIZ / ruta.lstrip("/")).resolve()
             try:
@@ -267,22 +272,42 @@ def crear_manejador(cfg):
             self.json(405, {"error": "Método no permitido"})
 
         # ── API del chat ────────────────────────────────────────────────────
+        def _rechazar(self, codigo, cuerpo):
+            """Rechazo ANTES de leer el cuerpo (Host, ruta, origen, tipo, tamaño).
+
+            Se lee y descarta el cuerpo antes de responder: si se cierra con datos sin leer, Windows envía un RST y el
+            cliente ve «conexión cortada» en vez del código (~10 % de las veces; ver documentacion/candidata-v2/AUDITORIA.md).
+            Por encima de DESCARTE_MAX no se lee nada (evita gastar recursos con cuerpos enormes)."""
+            try:
+                largo = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                largo = 0
+            if 0 < largo <= DESCARTE_MAX:
+                restante = largo
+                while restante > 0:
+                    bloque = self.rfile.read(min(65536, restante))
+                    if not bloque:
+                        break
+                    restante -= len(bloque)
+            self.close_connection = True
+            return self.json(codigo, cuerpo)
+
         def do_POST(self):
-            if not self._host_valido():
-                return
+            if self.headers.get("Host") not in hosts:
+                return self._rechazar(421, {"error": "Host no permitido"})
             if urllib.parse.urlsplit(self.path).path != "/api/chat":
-                return self.json(404, {"error": "Ruta inexistente"})
+                return self._rechazar(404, {"error": "Ruta inexistente"})
             origen = self.headers.get("Origin")
             if origen is not None and origen not in origenes:   # incluye «null»
-                return self.json(403, {"error": "Origen no permitido"})
+                return self._rechazar(403, {"error": "Origen no permitido"})
             if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
-                return self.json(415, {"error": "Se esperaba JSON"})
+                return self._rechazar(415, {"error": "Se esperaba JSON"})
             try:
                 largo = int(self.headers.get("Content-Length", ""))
             except ValueError:
-                return self.json(411, {"error": "Falta Content-Length"})
+                return self._rechazar(411, {"error": "Falta Content-Length"})
             if not 1 <= largo <= MAX_CUERPO:
-                return self.json(413, {"error": "Solicitud demasiado grande"})
+                return self._rechazar(413, {"error": "Solicitud demasiado grande"})
             try:
                 datos = json.loads(self.rfile.read(largo).decode("utf-8"))
             except (ValueError, UnicodeDecodeError):

@@ -49,7 +49,7 @@ test("version.json: versión, commit y huella estable entre LF y CRLF", () => {
     preparar(RAIZ, join(base, "a"));
     const v = JSON.parse(readFileSync(join(base, "a/version.json"), "utf-8"));
     assert.equal(v.version, VERSION); assert.match(v.commit, /^[0-9a-f]{7}|desconocido/); assert.match(v.huella, /^[0-9a-f]{64}$/);
-    for (const d of ["interfaz", "identidad-visual"]) cpSync(join(RAIZ, d), join(base, "crlf", d), { recursive: true });
+    for (const d of ["interfaz", "identidad-visual", "compatibilidad"]) cpSync(join(RAIZ, d), join(base, "crlf", d), { recursive: true });
     for (const f of ["interfaz/chat/chat.js", "interfaz/chat/chat.css", "interfaz/prototipo/index.html"]) {
       const p = join(base, "crlf", f); writeFileSync(p, readFileSync(p, "utf-8").replace(/\r?\n/g, "\r\n"));
     }
@@ -70,7 +70,7 @@ test("verificar-despliegue.mjs: despliegue al día → todo OK; interfaz anterio
     assert.doesNotMatch(bien.stdout, /FALLA/);
 
     // «Despliegue» desactualizado: interfaz sin la corrección del PR #11 (commit 5e68c60)
-    for (const d of ["interfaz", "identidad-visual"]) cpSync(join(RAIZ, d), join(base, "viejo", d), { recursive: true });
+    for (const d of ["interfaz", "identidad-visual", "compatibilidad"]) cpSync(join(RAIZ, d), join(base, "viejo", d), { recursive: true });
     writeFileSync(join(base, "viejo/interfaz/chat/acceso-publico.js"),
       execFileSync("git", ["show", "5e68c60:interfaz/chat/acceso-publico.js"], { cwd: RAIZ, encoding: "utf-8" }));
     preparar(join(base, "viejo"), join(base, "dist-viejo"));

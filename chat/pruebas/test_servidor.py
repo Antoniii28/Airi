@@ -138,6 +138,17 @@ class ArchivosEstaticos(Base):
                      "/motor/airi_motor/motor.py", "/README.md", "/interfaz/.env", "/interfaz/no-existe.js", "/.gitignore"]:
             self.assertEqual(self.pedir("GET", ruta)[0], 404, ruta)
 
+    def test_sirve_solo_los_dos_archivos_de_compatibilidad_que_usa_la_interfaz(self):
+        """Candidata v2: sin ellos la pantalla de compatibilidad fallaba con este servidor (404 + script bloqueado)."""
+        for ruta in ["/compatibilidad/airi-compatibilidad.js", "/compatibilidad/ejemplos/airi-compat-ejemplos.js"]:
+            r = self.pedir("GET", ruta)
+            self.assertEqual(r[0], 200, ruta)
+            self.assertIn("javascript", r[2].get("Content-Type", ""), ruta)   # si no, el navegador bloquea el script
+        for ruta in ["/compatibilidad/pruebas/compatibilidad.test.js", "/compatibilidad/herramientas/generar_ejemplos.js",
+                     "/compatibilidad/README.md", "/compatibilidad/ejemplos/01_compatible_sustentado.json",
+                     "/compatibilidad/airi-compatibilidad.js/../README.md"]:
+            self.assertEqual(self.pedir("GET", ruta)[0], 404, ruta)
+
     def test_host_ajeno_rechazado_dns_rebinding(self):
         self.assertEqual(self.pedir("GET", "/interfaz/prototipo/index.html", host="evil.example:80")[0], 421)
         self.assertEqual(self.chat(PREGUNTA, host="evil.example")[0], 421)
@@ -172,6 +183,27 @@ class Seguridad(Base):
         self.assertEqual(self.pedir("POST", "/api/chat", "{no json", {"Content-Type": "application/json"})[0], 400)
         self.assertEqual(self.pedir("POST", "/api/chat", [1, 2])[0], 400)          # JSON que no es un objeto
         self.assertEqual(self.pedir("POST", "/otra", {"messages": PREGUNTA})[0], 404)
+
+    def test_413_llega_siempre_aunque_el_cliente_siga_enviando(self):
+        """Regresión (candidata v2): sin leer el cuerpo, el servidor cerraba con datos pendientes y en Windows el cliente
+        recibía ConnectionAbortedError en ~10 % de los intentos en vez del 413 (prueba intermitente)."""
+        for tam in (servidor.MAX_CUERPO + 1, servidor.DESCARTE_MAX):
+            for _ in range(25):
+                self.assertEqual(self.pedir("POST", "/api/chat", "x" * tam, {"Content-Type": "application/json"})[0], 413)
+
+    def test_todos_los_rechazos_previos_llegan_siempre(self):
+        """Regresión (candidata v2): el mismo cierre con cuerpo sin leer afectaba a 403/404/415/421; en la regresión
+        apareció en test_origenes_ajenos_y_null_rechazados (1 de 5 ejecuciones). Ahora todos descartan el cuerpo."""
+        cuerpo = "x" * servidor.DESCARTE_MAX   # con cuerpos grandes el reinicio es frecuente; con pequeños, raro
+        json_ = {"Content-Type": "application/json"}
+        casos = [(403, "/api/chat", {**json_, "Origin": "https://evil.example"}, None),
+                 (404, "/api/otra", json_, None),
+                 (415, "/api/chat", {"Content-Type": "text/plain"}, None),
+                 (421, "/api/chat", json_, "evil.example")]
+        for codigo, ruta, cab, host in casos:
+            for _ in range(25):
+                self.assertEqual(self.pedir("POST", ruta, cuerpo, cab, host=host)[0], codigo, (codigo, ruta))
+        self.assertEqual(self.gemini.recibidas, [], "ningún rechazo llega a Gemini")
 
     def test_clave_enviada_solo_por_cabecera(self):
         self.chat(PREGUNTA)
@@ -216,7 +248,8 @@ class Instrucciones(unittest.TestCase):
         for frase in ["extensión proporcional", "No saludes ni te presentes en cada respuesta",
                       "No repitas advertencias generales", "No inventes estudios, referencias ni enlaces",
                       "No tienes acceso a internet", "No diagnostiques", "veterinario",
-                      "motor de reglas de AIRI v0.4", "no uses HTML"]:
+                      "motor de reglas de AIRI v0.4", "no uses HTML",
+                      "módulo de compatibilidad de AIRI"]:   # candidata v2
             self.assertIn(frase, t)
 
 
