@@ -212,3 +212,41 @@ regeneran al ejecutar sus pruebas, pero se restauraron: son la evidencia de esas
   en otra copia local del proyecto (`Airi-oficial`). Esa copia tuvo modificada una línea de `voz-chat.js` durante
   unos minutos. Se restauró con `git checkout` y su estado volvió a ser el original (solo los cambios locales del
   propietario). No afectó a esta rama, y la comprobación se repitió con rutas absolutas.
+
+## Quinta revisión: cierre (menú, Soporte y PR #20), 2026-11-29/30
+
+### Ejecutadas sobre el código final (`f793484`: cierre + PR #20 fusionada)
+
+| Suite | Resultado |
+|---|---|
+| **Cierre (nueva)** `python integracion/pruebas/e2e_cierre.py --chrome <ruta>` | **160/160** en 5 vistas (escritorio claro y oscuro, tableta, móvil claro y oscuro). Se ejecutó antes de fusionar la PR #20, que no toca la interfaz |
+| Worker del piloto + accesos de la PR #20 | **77/77** (antes 57; la PR #20 añade 20) |
+| Motor Python 84/84 · motor Node 11/11 · chat Node 16/16 · mascota 43/43 | correctas |
+| Compatibilidad 26/26 y ejemplos al día · fichas 79 validadas | correctas |
+| Integración, explicaciones, capacidades y resumen | 36/36 |
+| `tests` 8/8 · chat Python 32/32 | correctas |
+
+La E2E del cierre encontró un defecto en lo nuevo: en tableta y móvil, el encabezado fijo (98–114 px) tapaba los
+títulos al usar el índice de Soporte. Se corrigió el margen de desplazamiento y la prueba no se cambió.
+
+### No ejecutadas sobre el código final
+
+La regresión E2E completa (resumen, v2, v1, explicaciones, análisis, mascota, piloto, chat, micrófono, «pensando» y
+voz) se lanzó una vez, de una en una, y **el sistema la detuvo por falta de memoria durante la primera prueba**. El
+equipo tenía a la vez un emulador de Android y otros procesos ajenos a AIRI. No se relanzó sin autorización. Su
+última ejecución completa es la de la cuarta revisión (`c7355fa`), anterior al menú y a Soporte.
+
+Las capturas que esa ejecución interrumpida llegó a regenerar se restauraron. Las nuevas `cierre_*.jpg` y
+`resultados_e2e_cierre.json` proceden de la ejecución que dio 160/160.
+
+### Decisión
+
+**No se integró en `main`.** El criterio era integrar solo con las pruebas satisfactorias, y la regresión E2E no se ha
+podido ejecutar sobre el código final. No hay ningún defecto conocido, pero el cambio del menú y la nueva sección
+afectan a toda la navegación, que es justo lo que comprueban esas pruebas. Las dos ramas quedan intactas:
+
+- `main` sin cambios (`312ee0d`).
+- `integracion/airi-candidata-v2` con el cierre y la PR #20 (`f793484` y la documentación posterior).
+
+Para integrar falta solo esto: con memoria suficiente (sin el emulador; al menos ~1 GB libre), ejecutar las 11 E2E de
+una en una y, si pasan, fusionar la candidata en `main` con `--no-ff` y repetir las pruebas críticas sobre `main`.

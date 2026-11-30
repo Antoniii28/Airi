@@ -10,14 +10,15 @@ Abre el archivo `interfaz/prototipo/index.html` con un navegador actualizado. La
 
 El chat es una excepción: necesita iniciar el servidor local de AIRI y tener conexión a internet. Sus instrucciones de configuración están en el [README del chat](../chat/README.md).
 
-En la parte superior encontrarás seis secciones:
+En el menú encontrarás siete secciones, en este orden:
 
 - **Inicio**
+- **Chat con AIRI**
 - **Parámetros del agua**
 - **Fichas de especies**
 - **Compatibilidad**
 - **Próximas versiones**
-- **Chat con AIRI**
+- **Soporte**
 
 Pulsa el botón **Menú** (icono de tres líneas), situado en la parte superior derecha, para abrir el panel de navegación desde el lado derecho. Selecciona una sección para cambiar de pantalla. Para cerrar el panel, pulsa la **×** de la esquina superior derecha o presiona Escape; al elegir una sección también se cierra. El logotipo de AIRI permite volver a Inicio.
 
@@ -61,7 +62,7 @@ El resultado puede incluir valores que conviene revisar, explicaciones, fuentes 
 
 ## 4. Fichas de especies
 
-Esta sección contiene seis fichas preliminares. Puedes buscar por nombre común o científico; por ejemplo, escribe «payaso» o «Amphiprion ocellaris».
+Esta sección contiene 79 fichas de especies, cada una con sus fuentes. Puedes buscar por nombre común o científico; por ejemplo, escribe «payaso» o «Amphiprion ocellaris».
 
 Selecciona una ficha para ampliarla. Cuando está abierta puedes:
 
@@ -138,12 +139,16 @@ La mascota presenta mensajes y estados de la interfaz; no realiza por sí misma 
 - La validación del formato no demuestra que una medición sea segura.
 - El motor solo evalúa los parámetros que tienen referencias documentadas en esta versión.
 - Las fichas de especies son preliminares y no determinan compatibilidad.
-- La comparación entre especies depende de un módulo y un catálogo externos; su integración funcional todavía requiere pruebas en navegador.
+- La comparación entre especies es orientativa y depende de las fichas y sus fuentes; «compatible» no garantiza la convivencia.
 - Los seis escenarios de compatibilidad son ejemplos ficticios de demostración.
 - El chat es experimental, requiere un servicio externo y puede proporcionar información incorrecta.
 - Las funciones de identificación por fotografías y aplicación móvil todavía no están implementadas.
 
 Los resultados de AIRI son informativos. Verifica las mediciones y consulta fuentes especializadas o personal con experiencia antes de tomar decisiones sobre los organismos y las condiciones del acuario.
+
+## 10. Soporte
+
+La sección **Soporte** reúne una guía de uso breve, preguntas frecuentes, la solución de problemas del chat, el micrófono, la voz y la navegación, la lista de capacidades y limitaciones (generada con la misma fuente que usa AIRI para explicar lo que puede hacer) y la información del proyecto con las versiones de sus módulos. AIRI es un prototipo académico: no tiene un servicio de atención ni un canal de contacto propio.
 
 ## Documentación relacionada
 

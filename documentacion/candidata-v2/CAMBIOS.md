@@ -133,6 +133,21 @@ Sin cambios en el código de AIRI. Un único cambio en una prueba:
   en menos de 600 ms y falló una vez con poca memoria libre (F22). No cambia ninguna comprobación, y se verificó que
   sigue fallando si AIRI lee con la lectura desactivada. Detalle en `PRUEBAS.md`.
 
+## Cierre (2026-11-29/30)
+
+- `interfaz/prototipo/index.html` (interfaz de Paola, adaptada): «Chat con AIRI» pasa a estar justo después de
+  «Inicio» (propuesta del equipo), se añade «Soporte» al final y la sección activa lleva además `aria-current="page"`.
+  Los botones, estilos y `aria-selected` existentes se conservan.
+- Nuevo: `interfaz/explicaciones/soporte.js` y `soporte.css` (José). La sección Soporte reutiliza `AIRICapacidades`
+  para las capacidades y los componentes `.airi-nivel` para las preguntas.
+- `documentacion/GUIA_USO_INTERFAZ.md` (guía de Paola, adaptada): siete secciones en el nuevo orden, sección 10
+  «Soporte» y dos correcciones de datos que ya no eran ciertos («seis fichas preliminares» → 79 fichas; la
+  compatibilidad ya está probada en navegador).
+- PR #20 (`fix/accesos-personales-airi-v0.7`, códigos de acceso v0.7.4) fusionada en la candidata con un commit de
+  fusión, sin conflictos y conservando sus tres commits. **Por qué:** sin ella, `main` quedaría por detrás de la
+  versión que usa el piloto.
+- Detalle y auditoría: `CIERRE.md`.
+
 ## Sin cambios
 
 Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,

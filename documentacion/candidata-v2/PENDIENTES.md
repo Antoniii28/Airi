@@ -36,3 +36,15 @@
   se detuvo una vez por falta de memoria.
 - «Detroit: Become Human» se usó solo como referencia conceptual (la mascota comunica su estado sin palabras: brillo y señal). No se copió
   ningún elemento.
+
+## Cierre (2026-11-29/30)
+
+- **Bloqueante para integrar:** la regresión E2E sobre el código final (véase `PRUEBAS.md`, quinta revisión).
+- Antes de un despliegue, subir `publico/version.mjs`: la interfaz cambió (candidata v2 y cierre) y la versión sigue en
+  0.7.4.
+- La mascota no exporta su `VERSION`: Soporte la omite.
+- Instrucciones del chat: no prohíben de forma expresa los cálculos de dosificación, que son un error frecuente de
+  los chatbots según los foros de aficionados. Cambiarlas exige validarlo con Gemini real.
+- El menú conserva `aria-selected` junto a `aria-current` (lo usan los estilos de Paola). Lo ideal sería usar solo
+  `aria-current`.
+- En móvil, la mascota flotante y «Arriba» quedan sobre el texto mientras se desplaza la página (diseño ya existente).

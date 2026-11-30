@@ -1,0 +1,802 @@
+[
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] tema aplicado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] menú: Inicio, Chat con AIRI y después las demás secciones, con Soporte al final",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] al cargar, solo Inicio está marcada como actual",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] el menú lateral muestra el mismo orden",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Chat con AIRI» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Parámetros del agua» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Fichas de especies» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Compatibilidad» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Próximas versiones» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Soporte» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Inicio» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Soporte tiene el apartado «Guía de uso»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Soporte tiene el apartado «Preguntas frecuentes»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Soporte tiene el apartado «Solución de problemas»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Soporte tiene el apartado «Capacidades y limitaciones»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Soporte tiene el apartado «Sobre AIRI»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] solución de problemas del chat, el micrófono, la voz y la navegación",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] capacidades y limitaciones generadas con AIRICapacidades (idénticas, 4 grupos)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] versiones de los módulos leídas de los módulos cargados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin correos, teléfonos ni enlaces externos inventados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] dice claramente que no hay servicio de atención",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] la mascota da su mensaje propio al abrir Soporte",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] las preguntas frecuentes se abren y cierran con el teclado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] el índice lleva a cada apartado y el título queda visible",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Soporte: texto legible (contraste WCAG AA)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] botones, enlaces y desplegables de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] foco visible en «Ir a…»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] el chat se abre desde su nueva posición e indica su estado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] tema aplicado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] menú: Inicio, Chat con AIRI y después las demás secciones, con Soporte al final",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] al cargar, solo Inicio está marcada como actual",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] el menú lateral muestra el mismo orden",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Chat con AIRI» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Parámetros del agua» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Fichas de especies» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Compatibilidad» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Próximas versiones» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Soporte» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Inicio» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Soporte tiene el apartado «Guía de uso»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Soporte tiene el apartado «Preguntas frecuentes»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Soporte tiene el apartado «Solución de problemas»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Soporte tiene el apartado «Capacidades y limitaciones»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Soporte tiene el apartado «Sobre AIRI»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] solución de problemas del chat, el micrófono, la voz y la navegación",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] capacidades y limitaciones generadas con AIRICapacidades (idénticas, 4 grupos)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] versiones de los módulos leídas de los módulos cargados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin correos, teléfonos ni enlaces externos inventados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] dice claramente que no hay servicio de atención",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] la mascota da su mensaje propio al abrir Soporte",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] las preguntas frecuentes se abren y cierran con el teclado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] el índice lleva a cada apartado y el título queda visible",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Soporte: texto legible (contraste WCAG AA)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] botones, enlaces y desplegables de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] foco visible en «Ir a…»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] el chat se abre desde su nueva posición e indica su estado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] tema aplicado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] menú: Inicio, Chat con AIRI y después las demás secciones, con Soporte al final",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] al cargar, solo Inicio está marcada como actual",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] el menú lateral muestra el mismo orden",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Chat con AIRI» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Parámetros del agua» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Fichas de especies» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Compatibilidad» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Próximas versiones» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Soporte» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Inicio» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Soporte tiene el apartado «Guía de uso»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Soporte tiene el apartado «Preguntas frecuentes»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Soporte tiene el apartado «Solución de problemas»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Soporte tiene el apartado «Capacidades y limitaciones»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Soporte tiene el apartado «Sobre AIRI»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] solución de problemas del chat, el micrófono, la voz y la navegación",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] capacidades y limitaciones generadas con AIRICapacidades (idénticas, 4 grupos)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] versiones de los módulos leídas de los módulos cargados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin correos, teléfonos ni enlaces externos inventados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] dice claramente que no hay servicio de atención",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] la mascota da su mensaje propio al abrir Soporte",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] las preguntas frecuentes se abren y cierran con el teclado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] el índice lleva a cada apartado y el título queda visible",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Soporte: texto legible (contraste WCAG AA)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] botones, enlaces y desplegables de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] foco visible en «Ir a…»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] el chat se abre desde su nueva posición e indica su estado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] tema aplicado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] menú: Inicio, Chat con AIRI y después las demás secciones, con Soporte al final",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] al cargar, solo Inicio está marcada como actual",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] el menú lateral muestra el mismo orden",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Chat con AIRI» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Parámetros del agua» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Fichas de especies» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Compatibilidad» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Próximas versiones» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Soporte» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Inicio» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Soporte tiene el apartado «Guía de uso»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Soporte tiene el apartado «Preguntas frecuentes»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Soporte tiene el apartado «Solución de problemas»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Soporte tiene el apartado «Capacidades y limitaciones»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Soporte tiene el apartado «Sobre AIRI»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] solución de problemas del chat, el micrófono, la voz y la navegación",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] capacidades y limitaciones generadas con AIRICapacidades (idénticas, 4 grupos)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] versiones de los módulos leídas de los módulos cargados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin correos, teléfonos ni enlaces externos inventados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] dice claramente que no hay servicio de atención",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] la mascota da su mensaje propio al abrir Soporte",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] las preguntas frecuentes se abren y cierran con el teclado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] el índice lleva a cada apartado y el título queda visible",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Soporte: texto legible (contraste WCAG AA)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] botones, enlaces y desplegables de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] foco visible en «Ir a…»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] el chat se abre desde su nueva posición e indica su estado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] tema aplicado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] menú: Inicio, Chat con AIRI y después las demás secciones, con Soporte al final",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] al cargar, solo Inicio está marcada como actual",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] el menú lateral muestra el mismo orden",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Chat con AIRI» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Parámetros del agua» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Fichas de especies» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Compatibilidad» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Próximas versiones» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Soporte» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Inicio» abre su sección, queda como actual y el menú se cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Soporte tiene el apartado «Guía de uso»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Soporte tiene el apartado «Preguntas frecuentes»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Soporte tiene el apartado «Solución de problemas»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Soporte tiene el apartado «Capacidades y limitaciones»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Soporte tiene el apartado «Sobre AIRI»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] solución de problemas del chat, el micrófono, la voz y la navegación",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] capacidades y limitaciones generadas con AIRICapacidades (idénticas, 4 grupos)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] versiones de los módulos leídas de los módulos cargados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin correos, teléfonos ni enlaces externos inventados",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] dice claramente que no hay servicio de atención",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] la mascota da su mensaje propio al abrir Soporte",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] las preguntas frecuentes se abren y cierran con el teclado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] el índice lleva a cada apartado y el título queda visible",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Soporte: texto legible (contraste WCAG AA)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] botones, enlaces y desplegables de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] foco visible en «Ir a…»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Ir a Compatibilidad» abre la sección y lleva el foco a su título",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] el chat se abre desde su nueva posición e indica su estado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin peticiones externas",
+  "detalle": ""
+ }
+]
