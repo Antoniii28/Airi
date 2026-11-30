@@ -1,0 +1,40 @@
+/* AIRI · Sección «Soporte» (cierre). Misma paleta que «Resumen de tu acuario» (.airi-r) y los niveles (.airi-nivel).
+   Contraste ≥ 4.5:1 en ambos temas y objetivos táctiles de al menos 24 px (WCAG 2.2, 2.5.8). */
+#soporte h3 { margin: 22px 0 8px; color: #09284D; scroll-margin-top: 136px; }  /* el encabezado fijo mide hasta 114 px en tableta */
+#soporte p, #soporte li { line-height: 1.55; }
+#soporte code { background: #e0f0f6; color: #0b3c5a; border-radius: 5px; padding: 1px 5px; font-size: .92em; overflow-wrap: anywhere; }
+.soporte-indice { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 4px; }
+.soporte-indice a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid #b6d9e8; background: #eaf6fb; color: #075a8f; font-weight: 700; text-decoration: none; }
+.soporte-indice a:hover { background: #d6eef8; }
+.soporte-pasos { padding-left: 22px; }
+.soporte-pasos li { margin: 8px 0; }
+.soporte-ir { display: inline-block; min-height: 32px; margin: 4px 0 0; padding: 4px 12px; border-radius: 9px; border: 1px solid #0873b0;
+  background: #fff; color: #075a8f; font-weight: 700; cursor: pointer; font: inherit; font-size: .92rem; }
+.soporte-ir:hover { background: #eaf6fb; }
+#soporte .airi-nivel ul { margin: 4px 0 6px; padding-left: 20px; }
+#soporte .airi-nivel li { margin: 6px 0; }
+.soporte-caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.soporte-cap { border: 1px solid #c4dce8; border-left-width: 6px; border-radius: 10px; padding: 8px 14px; background: #fff; }
+.soporte-cap h4 { margin: 4px 0 6px; color: #09284D; }
+.soporte-cap ul { margin: 0; padding-left: 20px; }
+.soporte-cap li { margin: 5px 0; }
+.soporte-cap-disponible { border-left-color: #1e7a45; }
+.soporte-cap-limitada { border-left-color: #b45309; }
+.soporte-cap-prevista { border-left-color: #5b7183; }
+.soporte-cap-nunca { border-left-color: #b3261e; }
+.soporte-versiones { padding-left: 20px; }
+.soporte-indice a:focus-visible, .soporte-ir:focus-visible { outline: 3px solid #C25A10; outline-offset: 2px; }
+
+html[data-theme="dark"] #soporte h3, html[data-theme="dark"] .soporte-cap h4 { color: #eef6fc; }
+html[data-theme="dark"] #soporte code { background: #29485f; color: #d8efff; }
+html[data-theme="dark"] .soporte-indice a { background: #1d3448; border-color: #3c5c75; color: #8fd2ff; }
+html[data-theme="dark"] .soporte-indice a:hover { background: #24425a; }
+html[data-theme="dark"] .soporte-ir { background: #17293b; border-color: #4aa6dc; color: #8fd2ff; }
+html[data-theme="dark"] .soporte-ir:hover { background: #1d3448; }
+html[data-theme="dark"] .soporte-cap { background: #17293b; border-color: #3b566d; }
+html[data-theme="dark"] .soporte-cap-disponible { border-left-color: #4cc27d; }
+html[data-theme="dark"] .soporte-cap-limitada { border-left-color: #f0a24b; }
+html[data-theme="dark"] .soporte-cap-prevista { border-left-color: #9bb1c3; }
+html[data-theme="dark"] .soporte-cap-nunca { border-left-color: #f08a80; }
+@media (max-width: 640px) { .soporte-caps { grid-template-columns: 1fr; } }
