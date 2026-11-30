@@ -81,7 +81,7 @@ procesos ajenos a AIRI.
 
 ## 6. Decisión de integración
 
-**No se integró todavía en `main`**: la regresión E2E sobre el código final no pudo ejecutarse por falta de memoria. Detalle y lo que falta: `PRUEBAS.md`, sección «Decisión».
+El 2026-11-29 no se integró porque la regresión E2E se había detenido por falta de memoria. El 2026-11-30, con el equipo liberado, la regresión completa pasó (12 suites, `PRUEBAS.md`, sexta revisión) y la candidata se integró en `main` con una fusión `--no-ff` (§7).
 
 ## Fuentes consultadas
 

@@ -250,3 +250,34 @@ afectan a toda la navegación, que es justo lo que comprueban esas pruebas. Las 
 
 Para integrar falta solo esto: con memoria suficiente (sin el emulador; al menos ~1 GB libre), ejecutar las 11 E2E de
 una en una y, si pasan, fusionar la candidata en `main` con `--no-ff` y repetir las pruebas críticas sobre `main`.
+
+## Sexta revisión: regresión completa sobre el código final (2026-11-30)
+
+Sobre `fc406fc` (cierre + PR #20). Con el emulador ya cerrado, cada suite se ejecutó sola y en primer plano. Antes de
+cada una se comprobó que hubiera al menos 600 MB libres y después se cerraron los navegadores automatizados. La
+memoria libre antes de cada suite estuvo entre 819 MB y 2019 MB; ninguna se detuvo.
+
+| Suite | Resultado |
+|---|---|
+| Cierre (menú y Soporte) | **160/160** |
+| Resumen integral | **316/316** |
+| Uso real de la v2 | **356/356** |
+| Uso real de la v1 | **319/319** |
+| Explicaciones v1.1 | **255/255** |
+| Análisis del agua | **60/60** |
+| Mascota | **76/76** |
+| Piloto con la CSP de producción | **37/37** |
+| Chat | **35/35** |
+| Micrófono | **41/41** |
+| «Pensando» | **17/17** |
+| Voz del chat | **24/24** |
+
+Sin fallos intermitentes en esta ejecución: F16 y F21 no aparecieron. Siguen sin declararse corregidos (véase
+`CIERRE.md`, §5). Las capturas de la v2 se regeneraron con esta ejecución y las de la v1 y la v1.1 se restauraron.
+
+### Decisión final
+
+**Se cumplen los criterios de integración**: regresión completa correcta, unitarias correctas (Worker con accesos
+77/77) y ningún defecto conocido abierto. La candidata se integra en `main` mediante una fusión `--no-ff`, que
+conserva todos los commits de los integrantes. Los resultados de las pruebas críticas sobre `main` se registran en
+`CIERRE.md` después de la fusión.
