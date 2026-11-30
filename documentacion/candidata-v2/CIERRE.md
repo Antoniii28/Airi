@@ -96,3 +96,20 @@ El 2026-11-29 no se integró porque la regresión E2E se había detenido por fal
 
 Las reseñas y los foros son experiencias aisladas, no estudios. Se usaron para buscar problemas que AIRI pudiera
 tener, no como prueba de que los tenga.
+
+## 7. Integración en `main` (2026-11-30)
+
+- Fusión `git merge --no-ff integracion/airi-candidata-v2` en `main` local: commit `93778ca`. Se hizo en el worktree
+  `Airi-candidata`, porque `main` no estaba activa en ningún worktree. El worktree `Airi-oficial` (rama
+  `fix/accesos-personales-airi-v0.7` y cambios locales del propietario) no se tocó.
+- Comprobaciones: la candidata no tiene ningún commit fuera de `main` y los árboles son idénticos. `main` contiene
+  `origin/main`, las ramas de José, Paola, Yair y Brayan, y la PR #20. El historial y la autoría se conservan.
+- Pruebas sobre `main`:
+  - Worker 77/77, mascota 43/43, integración 36/36, motor Node 11/11, compatibilidad 26/26, 79 fichas validadas,
+    chat Python 32/32 y `tests` 8/8.
+  - E2E: cierre 160/160, resumen 316/316, piloto 37/37 y chat 35/35.
+- Ejecución: `node publico/preparar-estaticos.mjs` y `node publico/dev/servidor-dev.mjs` sirven AIRI en
+  http://127.0.0.1:8787/ (`/api/estado`: versión 0.7.4). Se revisó en un navegador real en escritorio, tableta y
+  móvil: menú en el nuevo orden, Soporte con sus 4 grupos de capacidades, chat del piloto pidiendo el código, sin
+  errores de consola y sin desplazamiento horizontal.
+- Sin push, PR ni despliegue. Al publicar `main`, GitHub marcaría como fusionadas las PR #17, #19, #20 y #21.
