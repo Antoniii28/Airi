@@ -170,3 +170,38 @@ test("mensaje de la mascota: ejemplo ficticio rotulado, errores recuperables y e
   for (const x of [null, {}, X.explicarAgua(Motor.evaluar({ temperatura: { valor: "26", unidad: "°C" } }))])
     assert.throws(() => X.mensajeMascota(x), TypeError);
 });
+
+// ── Defectos encontrados en la demostración del 2026-12-02 ────────────────────────────────────────────────────
+const UNIDADES = { temperatura: "°C", ph: "pH", salinidad: "ppt", amoniaco: "mg/L (NH₃/NH₄⁺ total)", nitritos: "mg/L (NO₂⁻)", nitratos: "mg/L (NO₃⁻)" };
+const medir = (v) => Object.fromEntries(Object.keys(UNIDADES).map((k) => [k, { valor: v[k] == null ? "" : String(v[k]), unidad: UNIDADES[k] }]));
+
+test("agua: «¿Qué puedo hacer ahora?» nunca queda vacío, aunque todo lo evaluado esté en rango", () => {
+  const casos = [
+    { temperatura: 25, ph: 8.2, salinidad: 35, amoniaco: 0, nitritos: 0, nitratos: 10 },   // R3 solo por «sin referencia»
+    { ph: 8.2, amoniaco: 0, nitritos: 0 },                                                  // faltan los demás
+    { temperatura: 25, ph: 8.2, salinidad: 35, amoniaco: 0.8, nitritos: 0.1, nitratos: 10 } // alertas
+  ];
+  for (const v of casos) {
+    const inf = Motor.evaluar(medir(v), null, "MANUAL"), x = X.explicarAgua(inf);
+    assert.ok(x.que_hacer.length > 0, inf.clasificacion + " sin pasos: " + JSON.stringify(v));
+    for (const h of x.que_hacer) assert.doesNotMatch(h.texto, PROHIBIDO);
+  }
+  // «Mi acuario» compara la temperatura, no la salinidad ni los nitratos: el paso no debe decir lo contrario
+  const x = X.explicarAgua(Motor.evaluar(medir(casos[0]), null, "MANUAL"));
+  assert.match(x.que_hacer[0].texto, /temperatura puede compararse/i);
+  assert.doesNotMatch(x.que_hacer[0].texto, /salinidad|nitratos/i);
+});
+
+test("el panel no dibuja un «¿Qué puedo hacer ahora?» vacío", () => {
+  const x = X.explicarAgua(Motor.evaluar(medir({ ph: 8.2, amoniaco: 0, nitritos: 0 }), null, "MANUAL"));
+  const vacio = Object.assign({}, x, { que_hacer: [] });
+  assert.doesNotMatch(X.renderResumen(vacio, { sinAviso: true }), /airi-x-hacer/);
+  assert.match(X.renderResumen(x, { sinAviso: true }), /<details class="airi-x-hacer" open>.*<li>/s);
+});
+
+test("compatibilidad: el aviso solo menciona tus datos cuando la comparación usó un acuario", () => {
+  const solo = X.explicarCompatibilidad(C.evaluar({ especies: [IDS[0], IDS[1]] }, CAT));
+  const conAcuario = X.explicarCompatibilidad(C.evaluar({ especies: [IDS[0]], acuario: { volumen_l: 300 } }, CAT));
+  assert.doesNotMatch(solo.aviso, /mediciones|tu acuario/);
+  assert.match(conAcuario.aviso, /datos de tu acuario/);
+});

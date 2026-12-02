@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIRI · Prototipo v0.6</title>
+<title>AIRI · Prototipo v0.8</title>
 <style>
 :root{font-family:Inter,system-ui,sans-serif;color:#09284D;background:#eef9fc}*{box-sizing:border-box}body{margin:0}header{background:#09284D;color:white;padding:16px 5%;display:flex;align-items:center;gap:16px}header img{width:62px;height:62px;object-fit:cover;border-radius:50%}.logo-home{display:inline-flex;flex:0 0 auto;padding:0;border:0;background:transparent;border-radius:50%;line-height:0}.logo-home:focus-visible{outline:3px solid #C25A10;outline-offset:4px}.logo-home img{display:block}header h1{margin:0;font-size:27px}header p{margin:2px 0;color:#80EAF2}nav{display:flex;gap:8px;padding:15px 5%;background:white;flex-wrap:wrap}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:700;background:#e0f6fa;color:#09284D}button[aria-selected=true],button.primary{background:#0982C7;color:white}main{max-width:1100px;margin:25px auto;padding:0 18px}.panel{background:white;border:1px solid #d6eaf1;border-radius:16px;padding:23px;margin-bottom:18px;box-shadow:0 3px 12px #09284D0a}.hidden{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#f1fbfd;border-radius:12px;padding:15px;border:1px solid #ccebf1}.card h3{margin:0 0 5px}.muted{color:#47667b}.tag{display:inline-block;padding:5px 8px;background:#e0f4f9;border-radius:8px;font-size:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{padding:10px;width:100%;border:1px solid #a5cbd6;border-radius:8px;font:inherit}.status{padding:10px;border-radius:8px;margin-top:9px}.ok{background:#e1f6e8}.warn{background:#fff1df}.unknown{background:#eaf0f3}footer{text-align:center;color:#47667b;padding:20px}small{line-height:1.5}a{color:#076caa}
 
@@ -250,6 +250,8 @@ html[data-theme="dark"] #volver-arriba:hover,html[data-theme="dark"] #volver-arr
 #compatibilidad .compat-ayuda{padding:18px;line-height:1.6;}
 #compatibilidad .compat-ayuda h3{margin-top:0;}
 #compatibilidad .compat-panel-derecho{min-width:0;}
+/* Demostración (2026-12-02): un botón desactivado debe verse desactivado */
+#compatibilidad button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
 #compatibilidad .compat-sugerencias{position:relative;z-index:5;display:grid;gap:5px;margin-top:5px;padding:6px;border:1px solid #a5cbd6;border-radius:10px;background:#fff;box-shadow:0 8px 18px #09284d18;}
 #compatibilidad .compat-sugerencias[hidden]{display:none;}
 #compatibilidad .compat-sugerencia{width:100%;text-align:left;background:#f0f8fc;color:#09284d;border-radius:7px;padding:10px;}
@@ -362,7 +364,7 @@ html[data-theme="dark"] #volver-arriba .va-texto{background:#172638;color:#8bd3f
 <option value="arrecife_300">Acuario de arrecife · 300 litros y mediciones de ejemplo</option>
 <option value="mi_acuario">Mi acuario (volumen, tipo y mis mediciones)</option>
 </select>
-<p><small>El escenario de arrecife incorpora el volumen, tipo de acuario y condiciones de agua del ejemplo real. La evaluación se realizará con las especies que selecciones.</small></p>
+<p><small id="compat-escenario-ayuda">Elige cómo comparar: solo con las fichas, con el acuario de arrecife de ejemplo o con los datos de tu acuario. La evaluación se realizará con las especies que selecciones.</small></p>
 <fieldset id="compat-mi-acuario" class="compat-mi-acuario" hidden>
 <legend>Datos de mi acuario <small>(opcionales: los que falten aparecerán como «información que falta»)</small></legend>
 <label for="compat-volumen">Volumen (litros)</label>
@@ -450,7 +452,7 @@ html[data-theme="dark"] #volver-arriba .va-texto{background:#172638;color:#8bd3f
 <p>Versión de la interfaz: candidata v2 (noviembre de 2026). Versiones de los módulos cargados:</p>
 <ul id="soporte-versiones" class="soporte-versiones"></ul>
 </section>
-</main><button type="button" id="volver-arriba" aria-label="Volver arriba" title="Volver arriba" hidden><span aria-hidden="true">↑</span><span class="va-texto" aria-hidden="true">Arriba</span></button><footer>AIRI v0.6 · Motor de análisis v0.4 · Chat con voz v0.6 (experimental) · Prototipo de interfaz · Los resultados no sustituyen la revisión humana.</footer>
+</main><button type="button" id="volver-arriba" aria-label="Volver arriba" title="Volver arriba" hidden><span aria-hidden="true">↑</span><span class="va-texto" aria-hidden="true">Arriba</span></button><footer>AIRI v0.8 · Motor de análisis v0.4 · Chat con voz v0.6 (experimental) · Prototipo de interfaz · Los resultados no sustituyen la revisión humana.</footer>
 <script>
 const params=[["Temperatura","°C"],["pH","pH"],["Salinidad","ppt"],["Amoníaco total","mg/L (NH₃/NH₄⁺ total)"],["Nitritos","mg/L (NO₂⁻)"],["Nitratos","mg/L (NO₃⁻)"]];
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

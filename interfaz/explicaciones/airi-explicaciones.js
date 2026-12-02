@@ -19,6 +19,11 @@
   var VERSION = "1.2.0";   // candidata v2: mensajeMascota, mensajeMascotaError y «comparaciones» (para AIRIResumen)
   var AVISO = "Orientación basada en datos documentados y en tus mediciones. No es un diagnóstico ni garantiza la " +
     "convivencia o el bienestar de los organismos: la decisión la toma una persona.";
+  // Demostración (2026-12-02): la comparación solo con fichas no usa mediciones; el aviso no debe decir que sí.
+  var AVISO_ESPECIES = "Orientación basada en las fichas y sus fuentes. No es un diagnóstico ni garantiza la " +
+    "convivencia o el bienestar de los organismos: la decisión la toma una persona.";
+  var AVISO_ACUARIO = "Orientación basada en las fichas, sus fuentes y los datos de tu acuario. No es un diagnóstico ni garantiza la " +
+    "convivencia o el bienestar de los organismos: la decisión la toma una persona.";
 
   function lista(x) { return Array.isArray(x) ? x : []; }
   function unicos(arr, clave) {
@@ -154,7 +159,7 @@
     });
     return { tipo: "compatibilidad", version: VERSION, estado: estado, etiqueta: etiqueta,
       que_significa: SIGNIFICA[estado] || "", contradiccion: contradiccion,
-      por_que: porQue, falta: falta, que_hacer: hacer, aviso: AVISO,
+      por_que: porQue, falta: falta, que_hacer: hacer, aviso: lista(salida.acuario).length ? AVISO_ACUARIO : AVISO_ESPECIES,
       evaluaciones: res.length, comparaciones: comparaciones };
   }
 
@@ -193,6 +198,10 @@
     if (medir.length) hacer.push({ texto: "Si puedes, mide " + unirNombres(medir) + " y vuelve a validar para completar la evaluación.", base: "faltante" });
     if (lista(inf.alertas).length) hacer.push({ texto: "No hagas correcciones químicas ni cambios bruscos solo por este resultado: primero confirma la medición.", base: "prudencia" });
     if (inf.clasificacion === "R1") hacer.push({ texto: "Conserva estas mediciones para compararlas con las próximas. Estar dentro de las referencias no garantiza la salud del acuario.", base: "R1" });
+    // Demostración (2026-12-02): con todo lo evaluado en rango y solo parámetros sin referencia (R3), la lista quedaba vacía.
+    if (!hacer.length && sinRef.length) hacer.push({ texto: "Conserva estas mediciones para compararlas con las próximas." +
+      (porId.temperatura && porId.temperatura.estado === "EP3" ? " Tu temperatura puede compararse con los rangos de tus especies en «Compatibilidad», con «Mi acuario»." : "") +
+      " Estar dentro de las referencias no garantiza la salud del acuario.", base: "sin_referencia" });
     return { tipo: "agua", version: VERSION, estado: ESTADO_AGUA[inf.clasificacion], clasificacion: inf.clasificacion,
       etiqueta: ETIQUETA_AGUA[inf.clasificacion], que_significa: inf.resumen, contradiccion: false,
       por_que: porQue, falta: falta, que_hacer: unicos(hacer, function (h) { return h.texto; }), aviso: inf.aviso || AVISO };
@@ -223,8 +232,10 @@
     }
     if (x.falta.length) h.push('<h4>¿Qué información falta?</h4><ul class="airi-x-falta">' + x.falta.map(function (f) {
       return "<li>" + esc(f.texto) + ' <span class="airi-x-ayuda">' + esc(f.ayuda) + "</span></li>"; }).join("") + "</ul>");
-    h.push('<details class="airi-x-hacer" open><summary>¿Qué puedo hacer ahora?</summary><ul>' + x.que_hacer.map(function (r) {
-      return "<li>" + esc(r.texto) + "</li>"; }).join("") + "</ul>" + (opciones.sinAviso ? "" : '<p class="airi-x-aviso">' + esc(x.aviso) + "</p>") + "</details>");
+    // Sin pasos ni aviso no se dibuja un desplegable vacío
+    if (x.que_hacer.length || !opciones.sinAviso)
+      h.push('<details class="airi-x-hacer" open><summary>¿Qué puedo hacer ahora?</summary>' + (x.que_hacer.length ? '<ul>' + x.que_hacer.map(function (r) {
+        return "<li>" + esc(r.texto) + "</li>"; }).join("") + "</ul>" : "") + (opciones.sinAviso ? "" : '<p class="airi-x-aviso">' + esc(x.aviso) + "</p>") + "</details>");
     h.push("</section>");
     return h.join("");
   }

@@ -78,10 +78,10 @@
       return r;
     }
     var viejos = [];
-    if (r.bloques.agua && r.bloques.agua.desactualizado) viejos.push("el agua");
-    if (r.bloques.compatibilidad && r.bloques.compatibilidad.desactualizado) viejos.push("la compatibilidad");
+    if (r.bloques.agua && r.bloques.agua.desactualizado) viejos.push("del agua");
+    if (r.bloques.compatibilidad && r.bloques.compatibilidad.desactualizado) viejos.push("de la compatibilidad");
     if (viejos.length) h.push('<p class="airi-r-aviso-viejo" role="note"><strong>Resultado desactualizado:</strong> ' +
-      (viejos.length > 1 ? "los datos de " + viejos.join(" y de ") + " cambiaron" : "los datos de " + viejos[0] + " cambiaron") +
+      "los datos " + viejos.join(" y ") + " cambiaron" +
       " después de calcularse. Lo que ves abajo corresponde a los datos anteriores.</p>");
     h.push('<div class="airi-r-bloques">' +
       bloque("Parámetros del agua", "agua", r.bloques.agua, "Todavía no has validado mediciones.") +

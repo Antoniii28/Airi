@@ -196,8 +196,10 @@
     actualizarBoton();revisarVigencia();
   }
   function pintarSugerencias(){
-    const q=buscar.value.trim().toLocaleLowerCase("es");
-    const coincidencias=listaEspecies.filter(e=>!seleccionadas.has(e.id)&&(!q||(e.nombre+" "+e.cientifico).toLocaleLowerCase("es").includes(q)));
+    // Demostración (2026-12-02): sin distinguir tildes, igual que el buscador de «Fichas de especies» («camaron» encuentra «Camarón»).
+    const sinTildes=s=>String(s).toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const q=sinTildes(buscar.value.trim());
+    const coincidencias=listaEspecies.filter(e=>!seleccionadas.has(e.id)&&(!q||sinTildes(e.nombre+" "+e.cientifico).includes(q)));
     sugerencias.innerHTML=coincidencias.map(e=>'<button type="button" role="option" aria-selected="false" class="compat-sugerencia" data-especie="'+esc(e.id)+'">'+esc(e.nombre)+(e.cientifico?' <em>('+esc(e.cientifico)+')</em>':"")+'</button>').join("")||'<p class="muted">No hay más coincidencias.</p>';
     sugerencias.hidden=!q||!coincidencias.length;buscar.setAttribute("aria-expanded",String(!sugerencias.hidden));
   }
@@ -207,7 +209,7 @@
     const boton=ev.target.closest("[data-especie]");if(!boton)return;
     const e=listaEspecies.find(x=>x.id===boton.dataset.especie);if(!e)return;
     seleccionadas.set(e.id,{...e,cantidad:1});pintarEtiquetas();buscar.value="";sugerencias.hidden=true;buscar.setAttribute("aria-expanded","false");buscar.focus();
-    estadoSeleccion.textContent=seleccionadas.size+" especie(s) seleccionada(s).";
+    estadoSeleccion.textContent=seleccionadas.size+" especie(s) seleccionada(s)."+faltaParaComparar();
     actualizarBoton();revisarVigencia();
   });
   etiquetas.addEventListener("click",ev=>{
@@ -216,7 +218,7 @@
     const boton=ev.target.closest("[data-quitar]");if(!boton)return;
     const quitada=seleccionadas.get(boton.dataset.quitar);
     seleccionadas.delete(boton.dataset.quitar);pintarEtiquetas();
-    estadoSeleccion.textContent=(quitada?quitada.nombre+" retirada. ":"")+"Quedan "+seleccionadas.size+" especie(s).";
+    estadoSeleccion.textContent=(quitada?quitada.nombre+" retirada. ":"")+"Quedan "+seleccionadas.size+" especie(s)."+faltaParaComparar();
     (etiquetas.querySelector("[data-quitar]")||buscar).focus();   // el foco no se pierde al quitar
     actualizarBoton();revisarVigencia();
   });
@@ -250,6 +252,13 @@
   function minimoEspecies(){
     const varios=Array.from(seleccionadas.values()).some(e=>Number(e.cantidad)>1);
     return (escenario.value&&escenario.value!=="solo_especies")||varios?1:2;
+  }
+  // Demostración (2026-12-02): el botón desactivado no explicaba por qué; esto dice qué falta.
+  function faltaParaComparar(){
+    if(!escenario.value)return " Para comparar, elige un escenario en el paso 2.";
+    const min=minimoEspecies();
+    if(seleccionadas.size<min)return min===2?" Elige al menos dos especies (o varios ejemplares de una).":" Elige al menos una especie.";
+    return "";
   }
   function actualizarBoton(){
     const cantidad=seleccionadas.size;
@@ -296,7 +305,14 @@
       return {salida:u.salida,usaMediciones:u.usaMediciones,desactualizado,motivo:desactualizado?(cambioAgua?"mediciones":"seleccion"):null};
     }
   };
+  // Demostración (2026-12-02): la ayuda bajo el selector hablaba siempre del arrecife de ejemplo.
+  const ayudaEscenario=document.getElementById("compat-escenario-ayuda");
+  const AYUDA_ESCENARIO={"":ayudaEscenario?ayudaEscenario.textContent:"",
+    solo_especies:"Compara las especies solo con sus fichas y fuentes; no usa datos de ningún acuario.",
+    arrecife_300:"El escenario de arrecife incorpora el volumen, tipo de acuario y condiciones de agua del ejemplo real. La evaluación se realizará con las especies que selecciones.",
+    mi_acuario:"Usa el volumen y el tipo que indiques y, si lo marcas, tus mediciones validadas en «Parámetros del agua»."};
   escenario.addEventListener("change",()=>{
+    if(ayudaEscenario)ayudaEscenario.textContent=AYUDA_ESCENARIO[escenario.value]||AYUDA_ESCENARIO[""];
     estadoSeleccion.textContent=escenario.value
       ?(escenario.value==="solo_especies"?"Escenario seleccionado. Ahora elige al menos dos especies (o varios ejemplares de una).":"Escenario seleccionado. Elige una o más especies.")
       :"Selecciona un escenario y al menos dos especies.";

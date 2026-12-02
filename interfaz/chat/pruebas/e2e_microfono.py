@@ -154,10 +154,11 @@ def main():
         # Candidata v2: el texto de Inicio ya no menciona la versión del motor desde el rediseño de Paola (c2838f4);
         # la comprobación de ese párrafo fallaba ya en la v1.1. Las versiones siguen en el pie, el título y el chat.
         pie = pg.inner_text("footer")
-        comprobar("AIRI v0.6" in pie and "Motor de análisis v0.4" in pie and "Chat con voz v0.6" in pie
-                  and pg.title() == "AIRI · Prototipo v0.6"
+        # 2026-12-02: el prototipo publicado es la v0.8 (interfaz integrada); el chat sigue en v0.6 y el motor en v0.4.
+        comprobar("AIRI v0.8" in pie and "Motor de análisis v0.4" in pie and "Chat con voz v0.6" in pie
+                  and pg.title() == "AIRI · Prototipo v0.8"
                   and "v0.6" in pg.inner_text("#chat h2"),
-                  "textos de versión: prototipo y chat v0.6, motor de análisis v0.4")
+                  "textos de versión: prototipo v0.8, chat v0.6, motor de análisis v0.4")
         # AIRI empieza a hablar mientras escucha: deja de escuchar (no se oye a sí misma)
         ctx.close(); ctx, pg = nueva({"retraso": 3000})
         gemini.retraso = 0; gemini.respuesta = respuesta("Respuesta para escuchar.")
