@@ -113,3 +113,38 @@ tener, no como prueba de que los tenga.
   móvil: menú en el nuevo orden, Soporte con sus 4 grupos de capacidades, chat del piloto pidiendo el código, sin
   errores de consola y sin desplazamiento horizontal.
 - Sin push, PR ni despliegue. Al publicar `main`, GitHub marcaría como fusionadas las PR #17, #19, #20 y #21.
+
+## 8. Galería de fichas y publicación (2026-12-01)
+
+- **Galería y recorrido entre especies** (`fichas.js`/`fichas.css`, commit `2f123ec`): detalle en `CAMBIOS.md` y
+  `PRUEBAS.md` (séptima revisión). La galería recorre las especies visibles, porque cada especie tiene una sola
+  imagen (decisión del propietario).
+- **Versión** `publico/version.mjs`: 0.8.0 (`803f9ed`).
+- **Push:** `main` 2f52b2e → 803f9ed en GitHub, por avance directo. Con él, las PR #17, #19, #20 y #21 quedan
+  incluidas en `main`.
+- **Alojamiento verificado:**
+  - El servicio que ejecuta AIRI completa es el **Cloudflare Worker `airi`** (`publico/worker.js` + recursos
+    estáticos de `publico/dist` + Durable Object de cuotas).
+  - No hay archivo `CNAME` ni dominio propio: el subdominio es el de Cloudflare, `airi.florescuamatzijoseantonio.workers.dev`.
+  - GitHub Pages está activo en `antoniii28.github.io/Airi`, publicado desde la rama antigua
+    `feature/motor-analisis-airi-v0.4`. Solo sirve archivos estáticos (sin Worker ni chat) y **se dejó como estaba**
+    por decisión del propietario.
+- **Secretos:** se comprobaron solo sus nombres (`GEMINI_API_KEY`, `TURNSTILE_SECRET`, `AIRI_CODIGOS`, `AIRI_SAL`).
+  Ningún valor se mostró ni se versionó. La sitekey de Turnstile, que es pública, procede de la configuración local
+  del propietario (`wrangler.produccion.jsonc`, sin versionar).
+- **Despliegue:** se siguió el procedimiento de `PILOTO_v0.7.md`: pruebas del Worker 77/77, `--dry-run` correcto
+  (la protección del paso `build` revisó la configuración) y `wrangler deploy`. Id. de versión de Cloudflare:
+  `822e0bb4-373e-47c8-a7f6-431d5c848d01`.
+- **Verificación del sitio publicado:**
+  - `verificar-despliegue.mjs`: 20/22. Versión 0.8.0, archivos idénticos a `dist` local, sin secretos, cabeceras y
+    rechazos correctos.
+  - Las 2 restantes no son defectos de AIRI. Cloudflare redirige `/interfaz/prototipo/index.html` a
+    `/interfaz/prototipo/` (307, comportamiento predeterminado de sus recursos estáticos) y el verificador no sigue
+    redirecciones. Se comprobó a mano que la página final (200) es idéntica a la local y que su CSP coincide
+    exactamente.
+- **Chrome sobre el sitio publicado** (escritorio, tableta y móvil):
+  - Menú de 7 secciones, 79 fichas, recorrido 3→4, galería 4→5 con la imagen cargada, Escape cierra solo la
+    galería, Soporte con 4 grupos, y el chat del piloto activo pidiendo el código.
+  - Sin desplazamiento horizontal. Capturas `publicado_*.jpg`.
+  - Los avisos de consola y el 401 proceden del widget de Turnstile (sonda de Private Access Token), no de AIRI.
+  - No se envió ninguna pregunta al chat ni se usó ningún código.
