@@ -165,3 +165,20 @@ Sin cambios en el código de AIRI. Un único cambio en una prueba:
 
 Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,
 `publico/wrangler.produccion.jsonc`. `publico/dist` se regenera y no se versiona.
+
+## Demostración como usuario nuevo (2026-12-02)
+
+- `airi-explicaciones.js` (José): «¿Qué puedo hacer ahora?» ya no queda vacío cuando todo lo evaluado está en rango.
+  El aviso de compatibilidad solo menciona los datos del acuario si se usaron.
+- `compatibilidad.js` e `index.html` (interfaz de Paola, adaptada):
+  - El buscador ignora las tildes.
+  - El botón desactivado se ve desactivado y el estado dice qué falta.
+  - La ayuda del escenario corresponde a la opción elegida.
+  - Título y pie pasan a v0.8.
+- `resumen-prototipo.js` (José): «los datos del agua» (antes «de el agua»).
+- `e2e_microfono.py`: la expectativa de versión pasa a v0.8. Es un cambio intencionado de la versión visible, no un
+  fallo oculto.
+- Observaciones para el equipo, sin cambios de reglas científicas:
+  - «Mi acuario» da «Faltan datos» mientras la salinidad no se pueda comparar.
+  - Un ballesta agresivo de 50 cm con un payaso de 11 cm sale «Precaución», porque el módulo reserva «Incompatible»
+    para conflictos documentados.

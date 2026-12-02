@@ -300,3 +300,20 @@ original después de cada uno:
   especie», las circulares y el recorrido completo, en todas las vistas.
 
 Evidencias: `galeria_*.jpg` y `resultados_e2e_galeria.json` en `evidencias/`.
+
+## Octava revisión: demostración como usuario nuevo (2026-12-02)
+
+Recorrido en Chrome sobre el sitio publicado, sin usar el chat: agua en orden, con alerta y con un dato inválido;
+fichas y galería; compatibilidad compatible, con precaución, incompatible y con «Mi acuario»; resumen integral,
+mascota, resultado desactualizado, Próximas versiones, Soporte y modo claro. Se encontraron 7 defectos de interfaz
+(detalle en `CAMBIOS.md`) y se corrigieron en `3bdb947`.
+
+| Suite | Resultado |
+|---|---|
+| **Demostración (nueva)** `python integracion/pruebas/e2e_demo.py --chrome <ruta>` | **24/24** (escritorio claro y móvil oscuro); falla con el código anterior |
+| Explicaciones (unitarias, con 3 nuevas) | 39/39; las nuevas fallan con el código anterior |
+| Mascota (unitarias) | 43/43 |
+| E2E: explicaciones 255/255 · resumen 316/316 · micrófono 41/41 · v2 356/356 · análisis 60/60 · cierre 160/160 · galería 172/172 · v1 319/319 · piloto 37/37 | todas correctas |
+
+El primer lote de las cinco últimas se detuvo por falta de memoria. Se repitió, de una en una y en primer plano,
+cuando el propietario liberó memoria.
