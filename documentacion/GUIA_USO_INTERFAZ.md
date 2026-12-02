@@ -64,7 +64,7 @@ El resultado puede incluir valores que conviene revisar, explicaciones, fuentes 
 
 Esta sección contiene 79 fichas de especies, cada una con sus fuentes. Puedes buscar por nombre común o científico; por ejemplo, escribe «payaso» o «Amphiprion ocellaris».
 
-Selecciona una ficha para ampliarla. Cuando está abierta puedes:
+Selecciona una ficha para ampliarla. En la ficha, «‹» y «›» (o las flechas ← → del teclado) pasan a la especie anterior o siguiente en el orden del catálogo, respetando la búsqueda. Al pulsar la imagen se abre una vista ampliada que recorre las imágenes de las especies visibles («Imagen 2 de 79»), con flechas, ← →, de forma circular; se cierra con ×, con Escape o pulsando fuera de la imagen. Cuando está abierta puedes:
 
 - Cambiar las fotografías con las flechas.
 - Consultar el enlace de la fuente de la fotografía.

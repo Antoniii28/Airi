@@ -281,3 +281,22 @@ Sin fallos intermitentes en esta ejecución: F16 y F21 no aparecieron. Siguen si
 77/77) y ningún defecto conocido abierto. La candidata se integra en `main` mediante una fusión `--no-ff`, que
 conserva todos los commits de los integrantes. Los resultados de las pruebas críticas sobre `main` se registran en
 `CIERRE.md` después de la fusión.
+
+## Séptima revisión: galería de fichas (2026-12-01, sobre `main`)
+
+| Suite | Resultado |
+|---|---|
+| **Galería y recorrido (nueva)** `python integracion/pruebas/e2e_galeria.py --chrome <ruta>` | **172/172** en 5 vistas (escritorio claro y oscuro, tableta, móvil claro y oscuro). En escritorio recorre las 79 imágenes, en orden y con su especie, y comprueba que todas cargan |
+| Fichas de Brayan | 79 validadas |
+| Unitarias Node (mascota, integración, capacidades, resumen, explicaciones) | 79/79 |
+| Worker (con la versión 0.8.0) | 77/77 |
+| E2E: v1 319/319 · v2 356/356 · cierre 160/160 · resumen 316/316 · explicaciones 255/255 · mascota 76/76 · piloto 37/37 · análisis 60/60 · chat 35/35 · micrófono 41/41 · pensando 17/17 · voz 24/24 | todas correctas |
+
+**Comprobación de que la prueba nueva detecta errores.** Se introdujeron dos defectos en `fichas.js` y se restauró el
+original después de cada uno:
+
+- Sin recorrido circular: la ficha falla al abrirse y la prueba se detiene en las primeras comprobaciones.
+- Con la galería abierta, las flechas cambian de especie: fallan las comprobaciones «→ cambia de imagen y no de
+  especie», las circulares y el recorrido completo, en todas las vistas.
+
+Evidencias: `galeria_*.jpg` y `resultados_e2e_galeria.json` en `evidencias/`.

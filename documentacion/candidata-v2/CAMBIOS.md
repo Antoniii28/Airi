@@ -148,6 +148,19 @@ Sin cambios en el código de AIRI. Un único cambio en una prueba:
   versión que usa el piloto.
 - Detalle y auditoría: `CIERRE.md`.
 
+## Galería de fichas (2026-12-01)
+
+- `interfaz/prototipo/fichas/fichas.js` y `fichas.css` (módulo de Brayan, adaptado; petición del equipo):
+  - La imagen de la ficha abre una galería: «Imagen i de n», flechas, ← →, recorrido circular y cierre con ×, Escape
+    o clic fuera. Recorre las imágenes de las especies visibles en el orden del catálogo, porque cada especie tiene una
+    sola imagen (decisión del propietario).
+  - Recorrido entre especies dentro de la ficha: anterior y siguiente, «Especie i de n», ← → (no se interceptan en
+    campos de texto ni con modificadores) y anuncio para lectores de pantalla.
+  - Al cerrar, el foco vuelve a la tarjeta de la especie vista. Se conservan la estructura del diálogo, el crédito de
+    la imagen, las notas y la búsqueda.
+- `publico/version.mjs`: 0.7.4 → **0.8.0** (interfaz integrada).
+- Nueva prueba: `integracion/pruebas/e2e_galeria.py`.
+
 ## Sin cambios
 
 Motor (Python y JS), Worker del piloto (`publico/`), secretos, controles de acceso, restricciones de edad y región,

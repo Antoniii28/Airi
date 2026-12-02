@@ -1,0 +1,862 @@
+[
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] catálogo completo (79 especies)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] la ficha muestra «Especie 1 de 79» y su nombre",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] botones anterior/siguiente con nombres accesibles (circulares)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] «Especie siguiente» pasa a la 2.ª y el foco sigue en el botón",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] ← desde la primera va a la última (circular) y el foco queda en la ventana",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] el cambio de especie se anuncia a los lectores de pantalla",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Mayús+→ no cambia de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] la imagen abre la galería en «Imagen 1 de 79» con la imagen, el nombre y el texto alternativo correctos",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] el foco pasa al botón «Cerrar galería»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] la galería cabe en la pantalla, controles de 44 px que no tapan la imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] galería: texto y controles con contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] flecha «siguiente» → imagen 2 de la especie 2",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] con la galería abierta, → cambia de imagen y no de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] ← desde la primera imagen va a la última (circular)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] recorrido completo: las 79 imágenes en el orden del catálogo, cada una con su especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] las 79 imágenes cargan",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] un clic sobre la imagen no cierra la galería",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] un clic fuera cierra solo la galería; la ficha muestra la especie vista y el foco vuelve a su imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Escape cierra la galería y deja la ficha abierta",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] el botón «Cerrar galería» la cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] foco visible en la imagen ampliable",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] ficha con recorrido: contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] controles de la ficha de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] Escape cierra la ficha y el foco vuelve a la tarjeta de la especie vista",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] en el buscador, ← mueve el cursor y no abre ni cambia fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] la búsqueda «payaso» muestra 4 fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] con búsqueda, el recorrido usa solo las fichas encontradas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] con búsqueda, → desde la última vuelve a la primera encontrada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] con búsqueda, la galería recorre solo esas 4 imágenes",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] al cerrar se conservan la búsqueda y el catálogo filtrado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin ficha abierta, las flechas no abren nada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · claro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] catálogo completo (79 especies)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] la ficha muestra «Especie 1 de 79» y su nombre",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] botones anterior/siguiente con nombres accesibles (circulares)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] «Especie siguiente» pasa a la 2.ª y el foco sigue en el botón",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] ← desde la primera va a la última (circular) y el foco queda en la ventana",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] el cambio de especie se anuncia a los lectores de pantalla",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Mayús+→ no cambia de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] la imagen abre la galería en «Imagen 1 de 79» con la imagen, el nombre y el texto alternativo correctos",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] el foco pasa al botón «Cerrar galería»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] la galería cabe en la pantalla, controles de 44 px que no tapan la imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] galería: texto y controles con contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] flecha «siguiente» → imagen 2 de la especie 2",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] con la galería abierta, → cambia de imagen y no de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] ← desde la primera imagen va a la última (circular)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] un clic sobre la imagen no cierra la galería",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] un clic fuera cierra solo la galería; la ficha muestra la especie vista y el foco vuelve a su imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Escape cierra la galería y deja la ficha abierta",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] el botón «Cerrar galería» la cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] foco visible en la imagen ampliable",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] ficha con recorrido: contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] controles de la ficha de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] Escape cierra la ficha y el foco vuelve a la tarjeta de la especie vista",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] en el buscador, ← mueve el cursor y no abre ni cambia fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] la búsqueda «payaso» muestra 4 fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] con búsqueda, el recorrido usa solo las fichas encontradas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] con búsqueda, → desde la última vuelve a la primera encontrada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] con búsqueda, la galería recorre solo esas 4 imágenes",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] al cerrar se conservan la búsqueda y el catálogo filtrado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin ficha abierta, las flechas no abren nada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[escritorio · oscuro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] catálogo completo (79 especies)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] la ficha muestra «Especie 1 de 79» y su nombre",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] botones anterior/siguiente con nombres accesibles (circulares)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] «Especie siguiente» pasa a la 2.ª y el foco sigue en el botón",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] ← desde la primera va a la última (circular) y el foco queda en la ventana",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] el cambio de especie se anuncia a los lectores de pantalla",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Mayús+→ no cambia de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] la imagen abre la galería en «Imagen 1 de 79» con la imagen, el nombre y el texto alternativo correctos",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] el foco pasa al botón «Cerrar galería»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] la galería cabe en la pantalla, controles de 44 px que no tapan la imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] galería: texto y controles con contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] flecha «siguiente» → imagen 2 de la especie 2",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] con la galería abierta, → cambia de imagen y no de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] ← desde la primera imagen va a la última (circular)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] un clic sobre la imagen no cierra la galería",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] un clic fuera cierra solo la galería; la ficha muestra la especie vista y el foco vuelve a su imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Escape cierra la galería y deja la ficha abierta",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] el botón «Cerrar galería» la cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] foco visible en la imagen ampliable",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] ficha con recorrido: contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] controles de la ficha de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] Escape cierra la ficha y el foco vuelve a la tarjeta de la especie vista",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] en el buscador, ← mueve el cursor y no abre ni cambia fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] la búsqueda «payaso» muestra 4 fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] con búsqueda, el recorrido usa solo las fichas encontradas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] con búsqueda, → desde la última vuelve a la primera encontrada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] con búsqueda, la galería recorre solo esas 4 imágenes",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] al cerrar se conservan la búsqueda y el catálogo filtrado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin ficha abierta, las flechas no abren nada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[tableta · claro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] catálogo completo (79 especies)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] la ficha muestra «Especie 1 de 79» y su nombre",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] botones anterior/siguiente con nombres accesibles (circulares)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] «Especie siguiente» pasa a la 2.ª y el foco sigue en el botón",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] ← desde la primera va a la última (circular) y el foco queda en la ventana",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] el cambio de especie se anuncia a los lectores de pantalla",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Mayús+→ no cambia de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] la imagen abre la galería en «Imagen 1 de 79» con la imagen, el nombre y el texto alternativo correctos",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] el foco pasa al botón «Cerrar galería»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] la galería cabe en la pantalla, controles de 44 px que no tapan la imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] galería: texto y controles con contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] flecha «siguiente» → imagen 2 de la especie 2",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] con la galería abierta, → cambia de imagen y no de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] ← desde la primera imagen va a la última (circular)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] un clic sobre la imagen no cierra la galería",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] un clic fuera cierra solo la galería; la ficha muestra la especie vista y el foco vuelve a su imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Escape cierra la galería y deja la ficha abierta",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] el botón «Cerrar galería» la cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] foco visible en la imagen ampliable",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] ficha con recorrido: contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] controles de la ficha de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] Escape cierra la ficha y el foco vuelve a la tarjeta de la especie vista",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] en el buscador, ← mueve el cursor y no abre ni cambia fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] la búsqueda «payaso» muestra 4 fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] con búsqueda, el recorrido usa solo las fichas encontradas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] con búsqueda, → desde la última vuelve a la primera encontrada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] con búsqueda, la galería recorre solo esas 4 imágenes",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] al cerrar se conservan la búsqueda y el catálogo filtrado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin ficha abierta, las flechas no abren nada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · claro] sin peticiones externas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] catálogo completo (79 especies)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] la ficha muestra «Especie 1 de 79» y su nombre",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] botones anterior/siguiente con nombres accesibles (circulares)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] «Especie siguiente» pasa a la 2.ª y el foco sigue en el botón",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] ← desde la primera va a la última (circular) y el foco queda en la ventana",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] el cambio de especie se anuncia a los lectores de pantalla",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Mayús+→ no cambia de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] la imagen abre la galería en «Imagen 1 de 79» con la imagen, el nombre y el texto alternativo correctos",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] el foco pasa al botón «Cerrar galería»",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] la galería cabe en la pantalla, controles de 44 px que no tapan la imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] galería: texto y controles con contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] flecha «siguiente» → imagen 2 de la especie 2",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] con la galería abierta, → cambia de imagen y no de especie",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] ← desde la primera imagen va a la última (circular)",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] → desde la última vuelve a la primera",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] un clic sobre la imagen no cierra la galería",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] un clic fuera cierra solo la galería; la ficha muestra la especie vista y el foco vuelve a su imagen",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Escape cierra la galería y deja la ficha abierta",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] el botón «Cerrar galería» la cierra",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] foco visible en la imagen ampliable",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] ficha con recorrido: contraste WCAG AA",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] controles de la ficha de al menos 24 px",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] Escape cierra la ficha y el foco vuelve a la tarjeta de la especie vista",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] en el buscador, ← mueve el cursor y no abre ni cambia fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] la búsqueda «payaso» muestra 4 fichas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] con búsqueda, el recorrido usa solo las fichas encontradas",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] con búsqueda, → desde la última vuelve a la primera encontrada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] con búsqueda, la galería recorre solo esas 4 imágenes",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] al cerrar se conservan la búsqueda y el catálogo filtrado",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin ficha abierta, las flechas no abren nada",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin desplazamiento horizontal",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin errores de consola",
+  "detalle": ""
+ },
+ {
+  "ok": true,
+  "prueba": "[movil · oscuro] sin peticiones externas",
+  "detalle": ""
+ }
+]
