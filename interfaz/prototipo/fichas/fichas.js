@@ -138,31 +138,181 @@
   dialogo.setAttribute("aria-labelledby", "ficha-dialogo-titulo");
   document.body.appendChild(dialogo);
   var abridor = null;
+  // Cierre (galería y recorrido): especies visibles con la búsqueda actual, en el orden del catálogo, y la abierta.
+  var visibles = [], actual = null;
 
-  function abrirFicha(id) {
-    var e = datos.especies.filter(function (x) { return x.id === id; })[0];
+  function porId(id) { return datos.especies.filter(function (x) { return x.id === id; })[0]; }
+  function nombreDe(e) { return (e.ficha_airi && e.ficha_airi.nombre_comun) || e.nombre_comun; }
+  // Posición circular dentro de las especies visibles (de la última se pasa a la primera y viceversa).
+  function vecina(id, paso) {
+    var i = visibles.indexOf(id);
+    if (i < 0 || !visibles.length) return null;
+    return visibles[(i + paso + visibles.length) % visibles.length];
+  }
+
+  // Imagen de la ficha como botón que abre la galería (el crédito sigue en el pie, fuera del botón).
+  function imagenFicha(e) {
+    var html = imagenHtml(e);
+    if (!e.imagen || !e.imagen.ruta_web) return html;
+    return html.replace(/(<img [^>]*>)/, '<button type="button" class="ficha-ampliar" aria-haspopup="dialog" aria-label="Ampliar la imagen de ' +
+      safe(nombreDe(e)) + '">$1<span class="ficha-ampliar-icono" aria-hidden="true">⤢</span></button>');
+  }
+
+  // Recorrido entre especies dentro de la ficha: anterior / siguiente y posición.
+  function navegacion(id) {
+    if (visibles.length < 2) return "";
+    var ant = porId(vecina(id, -1)), sig = porId(vecina(id, 1));
+    return '<div class="ficha-navegar" role="group" aria-label="Recorrer las fichas">' +
+      '<button type="button" class="ficha-nav" data-paso="-1" aria-label="Especie anterior: ' + safe(nombreDe(ant)) + '">' +
+      '<span aria-hidden="true">‹</span> <span class="ficha-nav-texto">' + safe(nombreDe(ant)) + "</span></button>" +
+      '<span class="ficha-posicion">Especie ' + (visibles.indexOf(id) + 1) + " de " + visibles.length + "</span>" +
+      '<button type="button" class="ficha-nav" data-paso="1" aria-label="Especie siguiente: ' + safe(nombreDe(sig)) + '">' +
+      '<span class="ficha-nav-texto">' + safe(nombreDe(sig)) + '</span> <span aria-hidden="true">›</span></button></div>';
+  }
+
+  function abrirFicha(id, enfocar) {
+    var e = porId(id);
     if (!e) return;
     var f = e.ficha_airi || {};
+    actual = id;
     dialogo.innerHTML =
       '<button type="button" class="ficha-cerrar" aria-label="Cerrar ficha">×</button>' +
-      imagenHtml(e) +
+      imagenFicha(e) +
       '<div class="ficha-cuerpo">' +
-      '<h3 id="ficha-dialogo-titulo">' + safe(f.nombre_comun || e.nombre_comun) + "</h3>" +
+      navegacion(id) +
+      '<h3 id="ficha-dialogo-titulo" tabindex="-1">' + safe(f.nombre_comun || e.nombre_comun) + "</h3>" +
       '<p class="ficha-cientifico"><em>' + safe(f.nombre_cientifico || e.nombre_cientifico) + "</em> " + safe(e.autoridad || "") +
       (GRUPOS[e.grupo] ? ' · ' + safe(GRUPOS[e.grupo]) : "") + "</p>" +
-      mosaico(f) + descripcion(f) + notas(f) + "</div>";
+      mosaico(f) + descripcion(f) + notas(f) + "</div>" +
+      '<p class="ficha-anuncio" aria-live="polite"></p>';
     dialogo.querySelector(".ficha-cerrar").addEventListener("click", function () { dialogo.close(); });
-    if (typeof dialogo.showModal === "function") dialogo.showModal(); else dialogo.setAttribute("open", "");
+    if (!dialogo.open) {
+      if (typeof dialogo.showModal === "function") dialogo.showModal(); else dialogo.setAttribute("open", "");
+    }
     dialogo.scrollTop = 0;
+    if (enfocar) {
+      var b = dialogo.querySelector(enfocar);
+      if (b) b.focus();
+    }
+  }
+
+  // Cambia a la especie anterior (-1) o siguiente (+1) sin cerrar la ventana, y lo anuncia a los lectores de pantalla.
+  function cambiarEspecie(paso, enfocar) {
+    var id = vecina(actual, paso);
+    if (!id) return;
+    abrirFicha(id, enfocar || "#ficha-dialogo-titulo");   // el contenido se vuelve a pintar: el foco no se pierde
+    var anuncio = dialogo.querySelector(".ficha-anuncio");
+    if (anuncio) anuncio.textContent = "Especie " + (visibles.indexOf(id) + 1) + " de " + visibles.length + ": " + nombreDe(porId(id));
   }
 
   // Cerrar al pulsar fuera de la ficha (sobre el fondo oscuro).
   dialogo.addEventListener("click", function (ev) {
-    if (ev.target === dialogo) dialogo.close();
+    if (ev.target === dialogo) { dialogo.close(); return; }
+    var nav = ev.target.closest && ev.target.closest(".ficha-nav");
+    if (nav) { var p = Number(nav.getAttribute("data-paso")); cambiarEspecie(p, '.ficha-nav[data-paso="' + p + '"]'); return; }
+    if (ev.target.closest && ev.target.closest(".ficha-ampliar")) abrirGaleria(actual);
   });
-  // Al cerrar, devolver el foco a la tarjeta que se abrió (accesibilidad con teclado).
+  // Al cerrar, devolver el foco a la tarjeta de la especie que se estaba viendo (accesibilidad con teclado).
   dialogo.addEventListener("close", function () {
-    if (abridor && document.body.contains(abridor)) abridor.focus();
+    if (galeria.open) galeria.close();
+    var tarjetaActual = actual && contenedor.querySelector('.ficha-abrir[data-id="' + actual + '"]');
+    var destino = tarjetaActual || abridor;
+    if (destino && document.body.contains(destino)) {
+      destino.focus();
+      if (tarjetaActual && tarjetaActual !== abridor && tarjetaActual.scrollIntoView) tarjetaActual.scrollIntoView({ block: "nearest" });
+    }
+  });
+
+  // ── Galería (vista ampliada): recorre las imágenes de las especies visibles, en el orden del catálogo ──
+  var galeria = document.createElement("dialog");
+  galeria.className = "ficha-galeria";
+  galeria.setAttribute("aria-label", "Galería de imágenes de especies");
+  galeria.innerHTML =
+    '<div class="galeria-escenario">' +
+    '<button type="button" class="galeria-cerrar" aria-label="Cerrar galería">×</button>' +
+    '<button type="button" class="galeria-flecha galeria-anterior" aria-label="Imagen anterior"><span aria-hidden="true">‹</span></button>' +
+    '<figure class="galeria-figura"><img class="galeria-img" alt=""><figcaption class="galeria-pie">' +
+    '<span class="galeria-nombre"></span> <span class="galeria-cientifico"></span>' +
+    '<span class="galeria-credito"></span></figcaption></figure>' +
+    '<button type="button" class="galeria-flecha galeria-siguiente" aria-label="Imagen siguiente"><span aria-hidden="true">›</span></button>' +
+    '<p class="galeria-posicion" aria-live="polite"></p></div>';
+  document.body.appendChild(galeria);
+  var galeriaId = null;
+
+  function mostrarImagen(id) {
+    var e = porId(id);
+    if (!e || !e.imagen || !e.imagen.ruta_web) return;
+    galeriaId = id;
+    var img = e.imagen, f = e.ficha_airi || {};
+    var credito = img.origen === "ia" ? "Imagen ilustrativa generada con IA" : "Foto: " + img.autor + " · " + img.licencia;
+    if (img.especie_confirmada === false) credito += " · especie de la imagen no confirmada";
+    var el = galeria.querySelector(".galeria-img");
+    el.src = img.ruta_web;
+    el.alt = nombreDe(e) + " (" + (f.nombre_cientifico || e.nombre_cientifico) + ")";
+    el.setAttribute("data-especie", id);
+    galeria.querySelector(".galeria-nombre").textContent = nombreDe(e);
+    galeria.querySelector(".galeria-cientifico").textContent = f.nombre_cientifico || e.nombre_cientifico;
+    galeria.querySelector(".galeria-credito").textContent = credito;
+    var conImagen = visibles.filter(function (v) { var x = porId(v); return x && x.imagen && x.imagen.ruta_web; });
+    galeria.querySelector(".galeria-posicion").textContent = "Imagen " + (conImagen.indexOf(id) + 1) + " de " + conImagen.length;
+    var varias = conImagen.length > 1;
+    galeria.querySelectorAll(".galeria-flecha").forEach(function (b) { b.hidden = !varias; });
+    // Precarga de las vecinas para que el cambio sea fluido
+    [vecinaConImagen(id, 1), vecinaConImagen(id, -1)].forEach(function (v) {
+      var x = v && porId(v);
+      if (x && x.imagen && x.imagen.ruta_web) { var pre = new Image(); pre.src = x.imagen.ruta_web; }
+    });
+  }
+  function vecinaConImagen(id, paso) {
+    var v = id;
+    for (var n = 0; n < visibles.length; n++) {
+      v = vecina(v, paso);
+      var x = v && porId(v);
+      if (x && x.imagen && x.imagen.ruta_web) return v;
+    }
+    return null;
+  }
+  function cambiarImagen(paso) {
+    var v = vecinaConImagen(galeriaId, paso);
+    if (v) mostrarImagen(v);
+  }
+  function abrirGaleria(id) {
+    mostrarImagen(id);
+    if (typeof galeria.showModal === "function") galeria.showModal(); else galeria.setAttribute("open", "");
+    galeria.querySelector(".galeria-cerrar").focus();
+  }
+
+  galeria.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.closest(".galeria-anterior")) { cambiarImagen(-1); return; }
+    if (t.closest(".galeria-siguiente")) { cambiarImagen(1); return; }
+    if (t.closest(".galeria-cerrar")) { galeria.close(); return; }
+    // Fuera de la imagen, del pie y de los controles: cierra
+    if (!t.closest(".galeria-figura") && !t.closest("button")) galeria.close();
+  });
+  // Al cerrar la galería, la ficha muestra la especie de la última imagen vista y el foco vuelve a su imagen.
+  galeria.addEventListener("close", function () {
+    if (!dialogo.open) return;
+    if (galeriaId && galeriaId !== actual) abrirFicha(galeriaId, ".ficha-ampliar");
+    else { var b = dialogo.querySelector(".ficha-ampliar"); if (b) b.focus(); }
+  });
+
+  // Teclado: con la galería abierta, ← → cambian de imagen; con solo la ficha abierta, cambian de especie.
+  // No se interceptan cuando el foco está en un campo o control que usa esas teclas, ni con modificadores.
+  function usaFlechas(el) {
+    if (!el || el === document.body) return false;
+    if (el.isContentEditable) return true;
+    var tag = el.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT") return true;
+    if (tag === "INPUT" && !/^(button|submit|reset|checkbox|radio|image|file|color)$/i.test(el.type || "")) return true;
+    return !!(el.closest && el.closest('[role="slider"],[role="listbox"],[role="combobox"],[role="spinbutton"],[role="tablist"],[role="menu"],[role="radiogroup"],[role="tree"],[role="grid"]'));
+  }
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.defaultPrevented) return;
+    var paso = ev.key === "ArrowLeft" ? -1 : 1;
+    if (galeria.open) { ev.preventDefault(); cambiarImagen(paso); return; }
+    if (dialogo.open && !usaFlechas(ev.target)) { ev.preventDefault(); cambiarEspecie(paso); }
   });
 
   contenedor.addEventListener("click", function (ev) {
@@ -174,7 +324,9 @@
 
   function pintar() {
     var q = normalizar(buscador.value.trim());
-    var html = datos.especies.filter(function (e) { return textoBusqueda(e).indexOf(q) !== -1; }).map(tarjeta).join("");
+    var lista = datos.especies.filter(function (e) { return textoBusqueda(e).indexOf(q) !== -1; });
+    visibles = lista.map(function (e) { return e.id; });
+    var html = lista.map(tarjeta).join("");
     contenedor.innerHTML = html || "<p>No hay coincidencias.</p>";
   }
 
